@@ -1,6 +1,21 @@
 <!-- start custom footer snippets -->
 
 <!-- Support for MathJax -->
+<script>
+  window.MathJax = {
+    tex: {
+      macros: {
+        NN: "\\mathbb{N}", ZZ: "\\mathbb{Z}", QQ: "\\mathbb{Q}",
+        RR: "\\mathbb{R}", CC: "\\mathbb{C}",
+        set: ["\\left\\{#1 \\middle| #2\\right\\}", 2],
+        abs: ["\\left|#1\\right|", 1],
+        norm: ["\\left\\lVert#1\\right\\rVert", 1],
+        floor: ["\\left\\lfloor#1\\right\\rfloor", 1],
+        ceil: ["\\left\\lceil#1\\right\\rceil", 1]
+      }
+    }
+  };
+</script>
 <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script>
 
 <!-- end custom footer snippets -->

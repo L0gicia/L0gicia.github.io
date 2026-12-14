@@ -3,6 +3,8 @@ layout: single
 title: "Coursework"
 permalink: /coursework/
 author_profile: true
+section_id: coursework
+home_eyebrow: Academic Record
 ---
 
 <div class="academic-collection academic-coursework">

@@ -1,0 +1,62 @@
+---
+layout: default
+---
+<div id="main" class="styleguide" role="main">
+  <article class="page">
+    <h1 class="page__title">{{ page.title | escape }}</h1>
+    <p class="academic-collection__intro">{{ content | strip_html | strip_newlines }}</p>
+    <p>Use the theme control above to compare the light and dark token mappings.</p>
+
+    <section aria-labelledby="styleguide-colors">
+      <h2 id="styleguide-colors">Theme Tokens</h2>
+      <div class="styleguide-swatches"><span>Canvas</span><span>Surface</span><span>Text</span><span>Accent</span><span>Border</span><span>Focus</span></div>
+    </section>
+
+    <section aria-labelledby="styleguide-states">
+      <h2 id="styleguide-states">Content States</h2>
+      {% include academic/empty-state.html title="Synthetic empty state" message="No synthetic records are available for this preview." %}
+      <div class="academic-collection">
+        {% include academic/presentation/card-grid.html records=site.data.styleguide.single_records %}
+        {% include academic/presentation/card-grid.html records=site.data.styleguide.multiple_records %}
+        {% include academic/presentation/card-grid.html records=site.data.styleguide.long_records %}
+      </div>
+    </section>
+
+    <section aria-labelledby="styleguide-page-structures">
+      <h2 id="styleguide-page-structures">Page Structures and Mathematical Writing</h2>
+      <header class="academic-page-header"><h3>Section page header</h3><p class="academic-page-header__description">Short explanatory text aligned to the shared reading measure.</p></header>
+      <div class="academic-collection__summary"><span><strong>3</strong> synthetic entries</span><span><strong>2</strong> resources</span></div>
+      <div class="academic-math">
+        <p class="math-statement"><span class="math-statement__label">Definition.</span> A sample set may be written \(A = \set{x}{x \in \NN}\).</p>
+        <p class="math-statement"><span class="math-statement__label">Theorem.</span> \(\abs{x+y} \leq \norm{(x,y)}\).</p>
+        <p class="math-proof"><strong>Proof.</strong> This synthetic statement is included only to preview the shared proof treatment. \(\floor{x} \leq x \leq \ceil{x}\). \(\square\)</p>
+        <p><strong>Remark.</strong> Shared macros include \(\ZZ\), \(\QQ\), \(\RR\), and \(\CC\).</p>
+      </div>
+      {% include academic/pdf-embed.html src="/files/cv.pdf" title="Synthetic styleguide PDF preview of the existing CV" download_label="Open the PDF component example" %}
+    </section>
+
+    <section aria-labelledby="styleguide-variants">
+      <h2 id="styleguide-variants">Presentation Variants</h2>
+      <section aria-labelledby="styleguide-future-section">
+        <h3 id="styleguide-future-section">Configured future section example</h3>
+        <p>This synthetic Publications section uses the standard section dispatcher, registry-shaped configuration, and shared record component.</p>
+        {% include academic/section.html section=site.data.styleguide.representative_section records=site.data.styleguide.multiple_records %}
+      </section>
+      {% include academic/presentation/timeline.html records=site.data.styleguide.multiple_records %}
+      {% include academic/presentation/structured-records.html records=site.data.styleguide.multiple_records %}
+    </section>
+
+    <section aria-labelledby="styleguide-controls">
+      <h2 id="styleguide-controls">Controls and Inline Components</h2>
+      <form class="course-filters">
+        <h3>Filter sample records</h3>
+        <div class="course-filters__controls"><div><label for="styleguide-filter">Type</label><select id="styleguide-filter"><option>All sample records</option><option>Fixture</option></select></div><button class="academic-button" type="reset">Reset</button></div>
+      </form>
+      <nav class="academic-resources" aria-label="Synthetic resource links">
+        <a class="academic-button academic-button--primary" href="#styleguide-controls">Primary resource</a>
+        <a class="academic-button" href="#styleguide-controls">Secondary resource</a>
+      </nav>
+      {% include academic/tags.html tags=site.data.styleguide.tags label="Synthetic topics" %}
+    </section>
+  </article>
+</div>

@@ -1,0 +1,4 @@
+<figure class="academic-pdf-embed">
+  <iframe src="{{ include.src | relative_url }}" title="{{ include.title | default: 'PDF document preview' | escape }}" loading="lazy"></iframe>
+  <figcaption><a href="{{ include.src | relative_url }}">{{ include.download_label | default: "Open or download PDF" | escape }}</a></figcaption>
+</figure>

@@ -239,6 +239,9 @@ collections:
   talks:
     output: true
     permalink: /:collection/:path/
+  academic_records:
+    output: true
+    permalink: /:collection/:path/
 
 
 # These settings control how pages and collections are included in the site
@@ -295,6 +298,14 @@ defaults:
     values:
       layout: talk
       author_profile: false
+      share: true
+  # _academic_records (new optional sections reuse this one collection)
+  - scope:
+      path: ""
+      type: academic_records
+    values:
+      layout: academic-record
+      author_profile: true
       share: true
 
 

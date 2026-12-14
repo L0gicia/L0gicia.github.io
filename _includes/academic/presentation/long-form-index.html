@@ -1,0 +1,13 @@
+{% assign records = include.records %}
+{% if records.size > 0 %}
+  <ol class="academic-long-form-index">
+    {% for record in records %}
+      <li><h2><a href="{{ record.url | relative_url }}">{{ record.title | escape }}</a></h2>
+        {% include academic/record-meta.html record=record %}
+        {% if record.summary or record.excerpt %}<p>{{ record.summary | default: record.excerpt | markdownify | strip_html | strip_newlines | escape }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+{% else %}
+  {% include academic/empty-state.html title=include.empty_title message=include.empty_message %}
+{% endif %}

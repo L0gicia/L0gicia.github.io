@@ -1,0 +1,8 @@
+{% assign records = include.records | sort: "date" | reverse %}
+{% if records.size > 0 %}
+  <ol class="academic-timeline">
+    {% for record in records %}<li>{% include academic/record-card.html record=record %}</li>{% endfor %}
+  </ol>
+{% else %}
+  {% include academic/empty-state.html title=include.empty_title message=include.empty_message %}
+{% endif %}

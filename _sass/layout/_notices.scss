@@ -13,13 +13,13 @@
 @mixin notice($notice-color) {
   margin: 2em 0 !important;  /* override*/
   padding: 1em;
-  font-family: $global-font-family;
-  font-size: $type-size-6 !important;
+  font-family: var(--font-body);
+  font-size: var(--type-sm) !important;
   text-indent: initial; /* override*/
   background-color: mix(#fff, $notice-color, 90%);
-  border-radius: $border-radius;
+  border-radius: var(--radius-control);
   box-shadow: 0 1px 1px rgba($notice-color, 0.25);
-  color: var(--global-code-text-color);
+  color: var(--color-code-text);
 
   h4 {
     margin-top: 0 !important; /* override*/

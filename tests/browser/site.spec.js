@@ -60,6 +60,24 @@ test("responsive routes have no overflow, duplicate IDs, or overlapping masthead
   }
 });
 
+test("development styleguide exposes the documented component variants and synthetic fixture states", async ({ page }) => {
+  await page.setViewportSize({ width: 1180, height: 900 });
+  await page.goto("/__dev/style-guide/");
+  await expect(page.getByRole("heading", { name: "Design System Showcase" })).toBeVisible();
+  for (const label of ["Theme Tokens", "Content States", "Presentation Variants", "Page Structures and Mathematical Writing", "Controls and Inline Components"]) {
+    await expect(page.getByRole("heading", { name: label })).toBeVisible();
+  }
+  for (const fixture of ["Synthetic single entry", "Synthetic entry Alpha", "Synthetic Long Title"]) {
+    await expect(page.getByText(fixture, { exact: false }).first()).toBeVisible();
+  }
+  await expect(page.locator(".academic-empty-state")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Configured future section example" }).locator("..").locator(".academic-publication-list")).toBeVisible();
+  await expect(page.locator(".academic-timeline")).toBeVisible();
+  await expect(page.locator(".academic-record-list")).toBeVisible();
+  await expect(page.locator(".academic-pdf-embed iframe")).toHaveAttribute("title", /styleguide PDF/);
+  await expect(page.locator(".math-statement").first()).toBeVisible();
+});
+
 test("teaching cards adapt to available width and retain a narrow-screen timeline", async ({ page }) => {
   const timeline = page.locator(".teaching-timeline");
   const cardColumns = async () => page.locator(".teaching-timeline").evaluate((element) =>

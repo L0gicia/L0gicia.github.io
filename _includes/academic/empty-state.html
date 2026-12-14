@@ -1,0 +1,4 @@
+<div class="academic-empty-state" role="status">
+  <h2 class="academic-empty-state__title">{{ include.title | default: "No entries yet" | escape }}</h2>
+  {% if include.message %}<p>{{ include.message | escape }}</p>{% endif %}
+</div>

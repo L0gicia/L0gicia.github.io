@@ -7,13 +7,17 @@ ROOT = File.expand_path("..", __dir__)
 COLLECTION_REQUIREMENTS = {
   "_portfolio" => %w[title permalink date project_type academic_context completion_term excerpt paperurl],
   "_talks" => %w[title permalink date type venue summary],
-  "_teaching" => %w[title permalink date term role course venue summary]
+  "_teaching" => %w[title permalink date term role course venue summary],
+  "_academic_records" => %w[title permalink section_ids]
 }.freeze
 COURSE_STATUSES = %w[planned ongoing completed].freeze
+WORK_STAGES = %w[project preprint publication].freeze
 CV_CODE_PATTERN = /\b(?:MATH|EDSTEM|EDUC|HIST)\s+[A-Z]?\d+[A-Z]*\b/
 errors = []
 permalinks = {}
 pdf_references = {}
+work_ids = {}
+redirects = {}
 
 def front_matter(path)
   source = File.read(path)
@@ -40,7 +44,7 @@ def add_local_pdf_reference(refs, path, value)
 end
 
 COLLECTION_REQUIREMENTS.each do |directory, required|
-  Dir.glob(File.join(ROOT, directory, "*.md")).sort.each do |path|
+  Dir.glob(File.join(ROOT, directory, "**", "*.md")).sort.each do |path|
     relative = path.delete_prefix("#{ROOT}/")
     metadata, parse_error = front_matter(path)
     if parse_error
@@ -70,6 +74,30 @@ COLLECTION_REQUIREMENTS.each do |directory, required|
     end
 
     %w[paperurl pdfurl].each { |key| add_local_pdf_reference(pdf_references, relative, metadata[key]) }
+
+    if directory == "_academic_records"
+      sections = Array(metadata["section_ids"]).map(&:to_s)
+      errors << "#{relative}: provide at least one section id" if sections.empty?
+      if metadata["work_id"]
+        work_id = metadata["work_id"].to_s.strip
+        errors << "#{relative}: duplicate work_id #{work_id} (also #{work_ids[work_id]})" if work_ids.key?(work_id)
+        work_ids[work_id] = relative
+      end
+      Array(metadata["lifecycle"]).each do |stage|
+        next unless stage.is_a?(Hash)
+        value = stage["stage"].to_s
+        errors << "#{relative}: unsupported lifecycle stage '#{value}' (use #{WORK_STAGES.join(', ')})" unless WORK_STAGES.include?(value)
+      end
+    end
+
+    Array(metadata["redirect_from"]).each do |old_path|
+      normalized = "/#{old_path.to_s.sub(%r{\A/+}, "").sub(%r{/+\z}, "")}/"
+      if redirects.key?(normalized)
+        errors << "#{relative}: duplicate redirect #{normalized} (also #{redirects[normalized]})"
+      else
+        redirects[normalized] = relative
+      end
+    end
   end
 end
 
@@ -87,7 +115,7 @@ Dir.glob(File.join(ROOT, "_posts", "*.md")).sort.each do |path|
   end
 end
 
-Dir.glob(File.join(ROOT, "_pages", "*.{md,html}")).sort.each do |path|
+Dir.glob(File.join(ROOT, "_pages", "**", "*.{md,html}")).sort.each do |path|
   metadata, parse_error = front_matter(path)
   next if parse_error # Pages without a permalink still participate in PDF checks below.
 
@@ -101,10 +129,24 @@ Dir.glob(File.join(ROOT, "_pages", "*.{md,html}")).sort.each do |path|
     end
   end
   %w[paperurl pdfurl].each { |key| add_local_pdf_reference(pdf_references, relative, metadata[key]) }
+  Array(metadata["redirect_from"]).each do |old_path|
+    normalized = "/#{old_path.to_s.sub(%r{\A/+}, "").sub(%r{/+\z}, "")}/"
+    if redirects.key?(normalized)
+      errors << "#{relative}: duplicate redirect #{normalized} (also #{redirects[normalized]})"
+    else
+      redirects[normalized] = relative
+    end
+  end
 end
 
-%w[_portfolio _talks _teaching _pages _posts].each do |directory|
-  Dir.glob(File.join(ROOT, directory, "*.{md,html}")).each do |path|
+redirects.each do |old_route, source|
+  if permalinks.key?(old_route)
+    errors << "#{source}: redirect #{old_route} conflicts with canonical route from #{permalinks[old_route]}"
+  end
+end
+
+%w[_portfolio _talks _teaching _academic_records _pages _posts].each do |directory|
+  Dir.glob(File.join(ROOT, directory, "**", "*.{md,html}")).each do |path|
     relative = path.delete_prefix("#{ROOT}/")
     source = File.read(path)
     source.scan(%r!/files/([^?\s"'<>}]+\.pdf)(?:[?#][^\s"'<>}]*)?!i) do |match|
@@ -112,6 +154,49 @@ end
       pdf_references[match.first] << relative
     end
   end
+end
+
+sections_path = File.join(ROOT, "_data", "academic_sections.yml")
+begin
+  sections = YAML.safe_load_file(sections_path, permitted_classes: [Date, Time], aliases: true)
+  sections = [] unless sections.is_a?(Array)
+  ids = sections.map { |section| section.is_a?(Hash) ? section["id"].to_s : "" }
+  errors << "_data/academic_sections.yml: section ids must be nonempty and unique" if ids.any?(&:empty?) || ids.uniq.size != ids.size
+  pages_by_section = Hash.new { |hash, key| hash[key] = [] }
+  Dir.glob(File.join(ROOT, "_pages", "**", "*.{md,html}")).each do |path|
+    metadata, parse_error = front_matter(path)
+    next if parse_error || metadata["section_id"].nil?
+    pages_by_section[metadata["section_id"].to_s] << path.delete_prefix("#{ROOT}/")
+  end
+  nav_orders = []
+  sections.each do |section|
+    next unless section.is_a?(Hash)
+    id = section["id"].to_s
+    if section["active"] == true
+      errors << "_data/academic_sections.yml: active section '#{id}' must map to exactly one page with section_id" unless pages_by_section[id].size == 1
+      if section["nav_order"]
+        nav_orders << section["nav_order"].to_i
+        page_metadata, = front_matter(File.join(ROOT, pages_by_section[id].first)) unless pages_by_section[id].empty?
+        errors << "_data/academic_sections.yml: navigable section '#{id}' needs a page title or navigation_label" if pages_by_section[id].empty? || (page_metadata["title"].to_s.empty? && page_metadata["navigation_label"].to_s.empty?)
+      end
+    elsif pages_by_section.key?(id)
+      errors << "_data/academic_sections.yml: inactive section '#{id}' must not have a production page"
+    end
+    errors << "_data/academic_sections.yml: unsupported source for '#{id}'" unless %w[portfolio talks teaching coursework cv academic_records].include?(section["source"].to_s)
+  end
+  errors << "_data/academic_sections.yml: navigation order values must be unique" unless nav_orders.uniq.size == nav_orders.size
+  sections_by_id = sections.select { |section| section.is_a?(Hash) }.to_h { |section| [section["id"].to_s, section] }
+  Dir.glob(File.join(ROOT, "_academic_records", "**", "*.md")).each do |path|
+    metadata, parse_error = front_matter(path)
+    next if parse_error
+    Array(metadata["section_ids"]).each do |id|
+      entry = sections_by_id[id.to_s]
+      errors << "#{path.delete_prefix("#{ROOT}/")}: unknown section id '#{id}'" unless entry
+      errors << "#{path.delete_prefix("#{ROOT}/")}: section '#{id}' is not active" if entry && entry["active"] != true
+    end
+  end
+rescue Psych::Exception => e
+  errors << "_data/academic_sections.yml: invalid YAML: #{e.message.lines.first.strip}"
 end
 
 coursework_path = File.join(ROOT, "_data", "coursework.yml")

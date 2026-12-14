@@ -13,7 +13,7 @@
   margin-bottom: 0;
   padding-left: 2em;
   padding-right: 2em;
-  font-family: $sans-serif;
+  font-family: var(--font-body);
   -webkit-animation: intro 0.3s both;
           animation: intro 0.3s both;
   -webkit-animation-delay: 0.30s;
@@ -31,7 +31,7 @@
   ol {
     padding: 0;
     list-style: none;
-    font-size: $type-size-6;
+    font-size: var(--type-sm);
 
     @include breakpoint($large) {
       @include span(10 of 12 last);
@@ -66,7 +66,7 @@
     margin: 0;
     padding: 0;
     list-style-type: none;
-    font-family: $sans-serif;
+    font-family: var(--font-body);
   }
 
   li {
@@ -77,27 +77,27 @@
     a {
       margin-bottom: 0.25em;
       padding: 0.5em 1em;
-      font-family: $sans-serif;
+      font-family: var(--font-body);
       font-size: 14px;
       font-weight: bold;
       line-height: 1.5;
       text-align: center;
       text-decoration: none;
-      color: var(--global-text-color-light);
-      border: 1px solid var(--global-border-color);
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
       border-radius: 0;
 
       &:hover {
-        color: var(--global-link-color-hover);
+        color: var(--color-accent-hover);
       }
 
       &.current {
         color: #fff;
-        background: var(--global-base-color);
+        background: var(--color-brand-accent);
       }
 
       &.disabled {
-        color: var(--global-text-color-light);
+        color: var(--color-text-muted);
         pointer-events: none;
         cursor: not-allowed;
       }
@@ -107,15 +107,15 @@
       margin-left: 0;
 
       a {
-        border-top-left-radius: $border-radius;
-        border-bottom-left-radius: $border-radius;
+        border-top-left-radius: var(--radius-control);
+        border-bottom-left-radius: var(--radius-control);
       }
     }
 
     &:last-child {
       a {
-        border-top-right-radius: $border-radius;
-        border-bottom-right-radius: $border-radius;
+        border-top-right-radius: var(--radius-control);
+        border-bottom-right-radius: var(--radius-control);
       }
     }
   }
@@ -126,17 +126,17 @@
     padding: 1em 2em;
     float: left;
     width: 50%;
-    font-family: $sans-serif;
-    font-size: $type-size-5;
+    font-family: var(--font-body);
+    font-size: var(--type-base);
     font-weight: bold;
     text-align: center;
     text-decoration: none;
-    color: var(--global-text-color-light);
-    border: 1px solid var(--global-border-color);
-    border-radius: $border-radius;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
 
     &:hover {
-      color: var(--global-link-color-hover);
+      color: var(--color-accent-hover);
     }
 
     &:first-child {
@@ -151,7 +151,7 @@
     }
 
     &.disabled {
-      color: var(--global-text-color-light);
+      color: var(--color-text-muted);
       pointer-events: none;
       cursor: not-allowed;
     }
@@ -164,7 +164,7 @@
 .page__comments + .pagination {
   margin-top: 2em;
   padding-top: 2em;
-  border-top: 1px solid var(--global-border-color);
+  border-top: 1px solid var(--color-border);
 }
 
 
@@ -179,17 +179,17 @@
   min-width: 0;
   align-items: center;
   gap: 0.25rem;
-  background: var(--global-bg-color);
+  background: var(--color-canvas);
 
   a {
     display: block;
     margin: 0 1rem;
     padding: 0.5rem 0;
-    color: var(--global-masthead-link-color);
+    color: var(--color-masthead-text);
     text-decoration: none;
 
     &:hover {
-      color: var(--global-masthead-link-color-hover);
+      color: var(--color-masthead-hover);
     }
   }
 
@@ -231,10 +231,10 @@
         left: 0;
         bottom: 0;
         height: 4px;
-        background: var(--global-border-color);
+        background: var(--color-border);
         width: 100%;
-        -webkit-transition: $global-transition;
-        transition: $global-transition;
+        -webkit-transition: all var(--motion-standard) var(--motion-ease);
+        transition: all var(--motion-standard) var(--motion-ease);
         -webkit-transform: scaleX(0);
             -ms-transform: scaleX(0);
                 transform: scaleX(0); /* hide*/
@@ -263,20 +263,20 @@
     overflow: auto;
     margin-top: 0.4rem;
     padding: 0.35rem;
-    border: 1px solid var(--global-border-color);
-    border-radius: $border-radius;
-    background: var(--global-bg-color);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-canvas);
     box-shadow: 0 0 10px rgba(#000, 0.25);
     z-index: 30;
 
     a {
       margin: 0;
       padding: 10px 20px;
-      font-size: $type-size-5;
+      font-size: var(--type-base);
 
       &:hover {
-        color: var(--global-masthead-link-color-hover);
-        background: var(--global-border-color);
+        color: var(--color-masthead-hover);
+        background: var(--color-border);
       }
     }
 
@@ -288,7 +288,7 @@
       width: 0;
       border-style: solid;
       border-width: 0 10px 10px;
-      border-color: var(--global-border-color) transparent;
+      border-color: var(--color-border) transparent;
       display: block;
       z-index: 0;
     }
@@ -301,14 +301,14 @@
       width: 0;
       border-style: solid;
       border-width: 0 10px 10px;
-      border-color: var(--global-bg-color) transparent;
+      border-color: var(--color-canvas) transparent;
       display: block;
       z-index: 1;
     }
 
     li {
       display: block;
-      border-bottom: 1px solid var(--global-border-color);
+      border-bottom: 1px solid var(--color-border);
 
       &:last-child {
         border-bottom: none;
@@ -317,7 +317,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: #{$small}) {
   .greedy-nav .visible-links a { margin: 0 0.45rem; }
   .greedy-nav .visible-links li:first-child a { margin-left: 0; }
 }
@@ -350,8 +350,8 @@
     padding-right: 0.5em;
     color: #fff;
     font-weight: bold;
-    background: var(--global-base-color);
-    border-radius: $border-radius;
+    background: var(--color-brand-accent);
+    border-radius: var(--radius-control);
 
     &:hover {
       color: #fff;
@@ -362,8 +362,8 @@
 .nav__title {
   margin: 0;
   padding: 0.5rem 1rem;
-  font-family: $sans-serif-narrow;
-  font-size: $type-size-5;
+  font-family: var(--font-heading);
+  font-size: var(--type-base);
   font-weight: bold;
 }
 
@@ -371,11 +371,11 @@
   display: block;
   margin: 0.5rem 0;
   padding: 0.5rem 0;
-  font-family: $sans-serif-narrow;
-  font-size: $type-size-6;
+  font-family: var(--font-heading);
+  font-size: var(--type-sm);
   font-weight: bold;
   text-transform: uppercase;
-  border-bottom: 1px solid var(--global-border-color);
+  border-bottom: 1px solid var(--color-border);
 }
 
 
@@ -384,21 +384,21 @@
    ========================================================================== */
 
 .toc {
-  font-family: $sans-serif-narrow;
-  color: var(--global-text-color-light);
+  font-family: var(--font-heading);
+  color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 1px;
   background-color: #fff;
-  border: 1px solid var(--global-border-color);
-  border-radius: $border-radius;
-  box-shadow: $box-shadow;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-subtle);
 
   .nav__title {
     color: #fff;
-    font-size: $type-size-6;
-    background: var(--global-base-color);
-    border-top-left-radius: $border-radius;
-    border-top-right-radius: $border-radius;
+    font-size: var(--type-sm);
+    background: var(--color-brand-accent);
+    border-top-left-radius: var(--radius-control);
+    border-top-right-radius: var(--radius-control);
   }
 }
 
@@ -412,16 +412,16 @@
   a {
     display: block;
     padding: 0.5rem 1rem;
-    color: var(--global-code-text-color);
-    font-size: $type-size-7;
+    color: var(--color-code-text);
+    font-size: var(--type-xs);
     font-weight: bold;
     line-height: 1.5;
-    border-bottom: 1px solid var(--global-border-color);
+    border-bottom: 1px solid var(--color-border);
     text-decoration-line: none !important;
 
     &:hover {
       color: #000;
-      background: var(--global-link-color-hover);
+      background: var(--color-accent-hover);
     }
   }
 

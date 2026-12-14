@@ -1,0 +1,5 @@
+{% if include.tags and include.tags.size > 0 %}
+  <ul class="academic-tags" aria-label="{{ include.label | default: 'Subject tags' | escape }}">
+    {% for tag in include.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+  </ul>
+{% endif %}

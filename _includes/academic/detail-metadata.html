@@ -1,0 +1,10 @@
+{% if page.context or page.venue or page.date or page.status or page.work_id %}
+  <dl class="academic-detail-meta">
+    {% if page.record_type %}<div><dt>Type</dt><dd>{{ page.record_type | escape }}</dd></div>{% endif %}
+    {% if page.context %}<div><dt>Context</dt><dd>{{ page.context | escape }}</dd></div>{% endif %}
+    {% if page.venue %}<div><dt>Venue</dt><dd>{{ page.venue | escape }}</dd></div>{% endif %}
+    {% if page.date %}<div><dt>Date</dt><dd><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></dd></div>{% endif %}
+    {% if page.status %}<div><dt>Status</dt><dd>{{ page.status | replace: "-", " " | capitalize | escape }}</dd></div>{% endif %}
+    {% if page.work_id %}<div><dt>Work ID</dt><dd>{{ page.work_id | escape }}</dd></div>{% endif %}
+  </dl>
+{% endif %}

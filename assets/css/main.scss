@@ -15,6 +15,9 @@
     "theme/{{ site.site_theme | default: 'default' | append: '_light' }}",
     "theme/{{ site.site_theme | default: 'default' | append: '_dark' }}",
 
+    "design-system/tokens",
+    "design-system/math",
+
     "include/mixins",
     "vendor/susy/susy",
 
@@ -36,5 +39,6 @@
     "layout/archive",
     "layout/sidebar",
     "layout/json_cv",
-    "layout/academic-collections"
+    "layout/academic-collections",
+    "design-system/components"
 ;

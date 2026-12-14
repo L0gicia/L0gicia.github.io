@@ -1,0 +1,13 @@
+{% assign sections = site.data.academic_sections | where: "active", true | sort: "nav_order" %}
+{% for section in sections %}
+  {% if section.nav_order %}
+    {% assign target_page = site.pages | where: "section_id", section.id | first %}
+    {% if target_page %}
+      {% assign is_current = false %}
+      {% if include.current_url == target_page.url or include.current_url contains target_page.url %}{% assign is_current = true %}{% endif %}
+      <li class="{{ include.item_class }}{% if is_current %} selected{% endif %}">
+        <a href="{{ target_page.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ target_page.navigation_label | default: target_page.title | escape }}</a>
+      </li>
+    {% endif %}
+  {% endif %}
+{% endfor %}

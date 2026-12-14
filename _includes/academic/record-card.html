@@ -1,0 +1,9 @@
+{% assign record = include.record %}
+<article class="academic-card academic-record-card">
+  {% if record.record_type %}<p class="academic-card__eyebrow">{{ record.record_type | escape }}</p>{% endif %}
+  <h2 class="academic-card__title"><a href="{{ record.url | relative_url }}">{{ record.title | escape }}</a></h2>
+  {% include academic/record-meta.html record=record %}
+  {% if record.summary or record.excerpt %}<p class="academic-card__summary">{{ record.summary | default: record.excerpt | markdownify | strip_html | strip_newlines | escape }}</p>{% endif %}
+  {% include academic/tags.html tags=record.tags label="Topics" %}
+  {% include academic/resources.html resources=record.resources title=record.title %}
+</article>
