@@ -235,6 +235,9 @@ html[data-theme="dark"] .academic-button--primary {
 }
 
 .teaching-timeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8em;
   margin: 0;
   padding: 0 0 0 1.1em;
   border-left: 1px solid var(--global-border-color);
@@ -242,7 +245,8 @@ html[data-theme="dark"] .academic-button--primary {
 
   &__item {
     position: relative;
-    margin: 0 0 1.2em;
+    min-width: 0;
+    margin: 0;
 
     &::before {
       position: absolute;
@@ -555,7 +559,17 @@ html[data-theme="dark"] .academic-button--primary {
   .course-group { padding: 0.5em 0.65em; }
   .course-row { padding: 0.35em 0; }
   .course-row__details { column-gap: 0.4em; }
-  .academic-cv-navigation ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .academic-cv-navigation ul { display: flex; flex-wrap: wrap; gap: 0.15em 0.45em; padding-left: 0; list-style: none; }
+  .academic-cv-navigation li { display: flex; }
+  .academic-cv-navigation li > a {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.35em;
+    text-align: center;
+  }
   .academic-cv-download .academic-button { width: auto; }
 }
 
@@ -563,7 +577,6 @@ html[data-theme="dark"] .academic-button--primary {
   .academic-card { padding: 0.9em; }
   .academic-resources > a { flex: 1 1 auto; }
   .academic-cv-download .academic-button { width: 100%; }
-  .academic-cv-navigation ul { display: block; }
 }
 
 /* Responsive modular grids. The academic collection is the query container so
@@ -634,6 +647,14 @@ html[data-theme="dark"] .academic-button--primary {
   .academic-navigation-cards,
   .academic-highlight-list,
   .course-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .teaching-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    border: 0;
+  }
+
+  .teaching-timeline__item::before { content: none; }
 }
 
 @container academic-layout (min-width: 70rem) {
@@ -642,6 +663,7 @@ html[data-theme="dark"] .academic-button--primary {
   .academic-highlight-list,
   .course-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
+  .teaching-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @container academic-layout (min-width: 58rem) {

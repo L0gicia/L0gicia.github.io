@@ -60,6 +60,65 @@ test("responsive routes have no overflow, duplicate IDs, or overlapping masthead
   }
 });
 
+test("teaching cards adapt to available width and retain a narrow-screen timeline", async ({ page }) => {
+  const timeline = page.locator(".teaching-timeline");
+  const cardColumns = async () => page.locator(".teaching-timeline").evaluate((element) =>
+    getComputedStyle(element).gridTemplateColumns.split(" ").length
+  );
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/teaching/");
+  expect(await cardColumns()).toBe(1);
+  expect(await timeline.evaluate((element) => getComputedStyle(element).borderLeftWidth)).not.toBe("0px");
+
+  await page.setViewportSize({ width: 1180, height: 900 });
+  await page.goto("/teaching/");
+  const sidebarVisibleWidth = await timeline.evaluate((element) => element.getBoundingClientRect().width);
+  const sidebarVisibleColumns = await cardColumns();
+  expect(sidebarVisibleColumns).toBeGreaterThanOrEqual(1);
+  expect(sidebarVisibleColumns).toBeLessThanOrEqual(3);
+
+  await page.locator("#profile-sidebar-toggle button").click();
+  await expect(page.locator("#profile-sidebar")).toBeHidden();
+  const sidebarHiddenWidth = await timeline.evaluate((element) => element.getBoundingClientRect().width);
+  const sidebarHiddenColumns = await cardColumns();
+  expect(sidebarHiddenWidth).toBeGreaterThan(sidebarVisibleWidth);
+  expect(sidebarHiddenColumns).toBeGreaterThanOrEqual(sidebarVisibleColumns);
+  expect(sidebarHiddenColumns).toBeLessThanOrEqual(3);
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const wideColumns = await cardColumns();
+  expect(wideColumns).toBe(3);
+  const sizes = await page.locator(".teaching-card").evaluateAll((cards) => cards.map((card) => ({
+    card: card.getBoundingClientRect().width,
+    container: card.parentElement.parentElement.getBoundingClientRect().width
+  })));
+  expect(sizes.length).toBeGreaterThan(1);
+  for (const size of sizes) expect(size.card).toBeLessThan(size.container / 2);
+});
+
+test("other academic collections keep the shared width-aware card grids", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const route of ["/", "/portfolio/", "/talks/", "/coursework/"]) {
+    await page.goto(route);
+    const profile = page.locator("#profile-sidebar-toggle button");
+    if (await page.locator("#profile-sidebar").isVisible()) await profile.click();
+    await expect(page.locator("#profile-sidebar")).toBeHidden();
+    const grids = await page.locator(".academic-card-list, .course-groups, .academic-navigation-cards").evaluateAll((elements) => elements.map((element) => {
+      const width = element.getBoundingClientRect().width;
+      const columns = getComputedStyle(element).gridTemplateColumns.split(" ").length;
+      const children = [...element.children].filter((child) => child.getBoundingClientRect().width > 0);
+      const widestChild = Math.max(0, ...children.map((child) => child.getBoundingClientRect().width));
+      return { width, columns, widestChild };
+    }));
+    expect(grids.length, `${route} should have an academic card grid`).toBeGreaterThan(0);
+    for (const grid of grids) {
+      expect(grid.columns, `${route} columns`).toBe(3);
+      if (grid.columns > 1) expect(grid.widestChild, `${route} card should not fill all grid columns`).toBeLessThan(grid.width / 1.5);
+    }
+  }
+});
+
 test("JavaScript-disabled mobile navigation exposes every primary destination", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
   const page = await context.newPage();
@@ -185,6 +244,20 @@ test("mobile menu opens from a touch or pointer, exposes every primary page, and
   await page.locator('#site-nav-hidden-links a[href$="/talks/"]').click();
   await expect(page).toHaveURL(/\/talks\/$/);
   await expect(menuButton).toHaveAttribute("aria-expanded", "false");
+});
+
+test("mobile CV section links retain 44px touch targets", async ({ page }) => {
+  await page.setViewportSize({ width: 402, height: 874 });
+  await page.goto("/cv/");
+  const targets = await page.locator(".academic-cv-navigation li > a").evaluateAll((links) => links.map((link) => {
+    const rect = link.getBoundingClientRect();
+    return { label: link.textContent.trim(), width: rect.width, height: rect.height };
+  }));
+  expect(targets.length).toBeGreaterThan(0);
+  for (const target of targets) {
+    expect(target.width, `${target.label} width`).toBeGreaterThanOrEqual(44);
+    expect(target.height, `${target.label} height`).toBeGreaterThanOrEqual(44);
+  }
 });
 
 test("coursework filters remain functional and report the visible count", async ({ page }) => {
