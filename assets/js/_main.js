@@ -27,17 +27,21 @@ function determineComputedTheme() {
 
 // Set the theme on page load or when explicitly called
 function setTheme(theme) {
-  const use_theme = theme ||
-    localStorage.getItem("theme") ||
-    $("html").attr("data-theme") ||
-    browserPref;
+  const storedTheme = localStorage.getItem("theme");
+  const explicitTheme = theme === "dark" || theme === "light";
+  const storedThemeIsExplicit = storedTheme === "dark" || storedTheme === "light";
+  const use_theme = explicitTheme ? theme :
+    (storedThemeIsExplicit ? storedTheme :
+      ($("html").attr("data-theme") === "dark" || browserPref ? "dark" : "light"));
 
   if (use_theme === "dark") {
     $("html").attr("data-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
     $("#theme-icon").removeClass("fa-sun").addClass("fa-moon");
     $("#theme-toggle button").attr("aria-label", "Switch to light mode").attr("aria-pressed", "true");
   } else if (use_theme === "light") {
     $("html").removeAttr("data-theme");
+    document.documentElement.style.colorScheme = "light";
     $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
     $("#theme-toggle button").attr("aria-label", "Switch to dark mode").attr("aria-pressed", "false");
   }
@@ -148,7 +152,7 @@ $(document).ready(function () {
   setTheme();
   window.matchMedia('(prefers-color-scheme: dark)')
         .addEventListener("change", (e) => {
-          if (!localStorage.getItem("theme")) {
+          if (!localStorage.getItem("theme") || localStorage.getItem("theme") === "system") {
             setTheme(e.matches ? "dark" : "light");
           }
         });
