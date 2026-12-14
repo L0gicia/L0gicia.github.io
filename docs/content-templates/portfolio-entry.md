@@ -13,6 +13,9 @@ tags:
   - Subject
 paperurl: /files/descriptive-paper-filename.pdf
 published: true
+homepage: false # Set true to include this project in the homepage preview.
+cv: false # Set true to include this project in both CV presentations.
+# Optional: cv_title and cv_summary customize the CV display without changing the project page.
 ---
 
 ## Abstract

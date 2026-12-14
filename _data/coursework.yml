@@ -3,6 +3,7 @@
   status: "planned"
   courses:
     - code: "MATH 236"
+      cv: true
       name: "Metamathematics of Set Theory"
       term: "Spring 2027"
       instructor: "Gabriel Goldberg"
@@ -11,12 +12,15 @@
   status: "ongoing"
   courses:
     - code: "MATH H104"
+      cv: true
       name: "Honors Introduction to Analysis"
       term: "Fall 2026"
     - code: "MATH H113"
+      cv: true
       name: "Honors Introduction to Abstract Algebra"
       term: "Fall 2026"
     - code: "MATH 125A"
+      cv: true
       name: "Mathematical Logic"
       term: "Fall 2026"
 - category: "Upper-Division Mathematics"
@@ -24,6 +28,7 @@
   status: "completed"
   courses:
     - code: "MATH 128A"
+      cv: true
       name: "Numerical Analysis"
       term: "Summer 2026"
 - category: "Upper-Division Mathematics"
@@ -31,9 +36,11 @@
   status: "planned"
   courses:
     - code: "MATH 110"
+      cv: true
       name: "Abstract Linear Algebra"
       term: "Spring 2027"
     - code: "MATH H185"
+      cv: true
       name: "Honors Introduction to Complex Analysis"
       term: "Spring 2027"
 - category: "Lower-Division Mathematics"
@@ -41,12 +48,15 @@
   status: "completed"
   courses:
     - code: "MATH 53"
+      cv: true
       name: "Multivariable Calculus"
       term: "Fall 2025"
     - code: "MATH 54"
+      cv: true
       name: "Linear Algebra and Differential Equations"
       term: "Spring 2026"
     - code: "MATH 55"
+      cv: true
       name: "Discrete Mathematics"
       term: "Spring 2026"
 - category: "STEM Education"

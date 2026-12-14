@@ -17,6 +17,7 @@ date: 2026-09-21
 location: "Oakland, California"
 grade_levels:
   - Sixth Grade
+cv: true
 ---
 
 Fall 2026 fieldwork for EDSTEM 131AC. Assisted Owen Konsmo in his sixth-grade mathematics classroom, using the Interactive Mathematics curriculum, for 2–3 hours per week. Implemented a lesson in which students compared buy-one-get-one deals and determined which offers were more economical.

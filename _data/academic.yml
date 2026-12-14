@@ -1,0 +1,60 @@
+# Canonical facts used by the homepage and both CV presentations.
+# Collection facts remain in _portfolio, _talks, and _teaching; courses remain
+# in coursework.yml. Opt-in flags on those records control homepage/CV selection.
+profile:
+  headline: "Mathematics undergraduate, University of California, Berkeley"
+  cv_updated: "December 2026"
+
+homepage:
+  eyebrow: "Undergraduate Mathematics · UC Berkeley"
+  title: "Mathematics, Logic, and Education"
+  introduction: "I am a second-year undergraduate studying mathematics at the University of California, Berkeley, with a CalTeach minor in progress."
+  focus: "Completing mathematics coursework and CalTeach fieldwork, preparing for planned Spring 2027 graduate coursework in MATH 236: Metamathematics of Set Theory, and exploring how students share and revise mathematical conjectures."
+  interests:
+    - "Number Theory"
+    - "Model Theory"
+    - "Set Theory"
+    - "Mathematical Logic"
+  personal_interests: "Outside mathematics, I enjoy chess and competing with the Berkeley Chess Team in the Collegiate Chess League, piano, philosophy, and making videos."
+
+education:
+  - institution: "University of California, Berkeley"
+    dates: "2025–present"
+    qualification: "B.A. in Mathematics"
+    details: "Expected May 2029; CalTeach minor in progress."
+  - institution: "Montgomery Bell Academy"
+    dates: "2025"
+    qualification: "High School Diploma"
+    details: ""
+
+interests_summary: "Number theory, model theory, set theory, and connections between number theory and mathematical logic."
+
+honors:
+  - "Runner-up, UC Berkeley Integration Bee (2026)."
+  - "Participant, William Lowell Putnam Mathematical Competition (2025, 2026)."
+
+service:
+  - title: "Problem Writer and Volunteer"
+    organization: "Berkeley Math Tournament"
+    dates: "Fall 2025–present"
+    summary: "Write, revise, and test problems in calculus, discrete mathematics, and the Integration Bee."
+    homepage: true
+    cv: true
+
+skills:
+  summary: "LaTeX, Python, Java, MATLAB; mathematical problem writing and testing."
+
+cv:
+  coursework_groups:
+    - label: "Ongoing · Fall 2026"
+      status: "ongoing"
+      levels: [upper-division]
+    - label: "Completed · Summer 2026 and Earlier"
+      status: "completed"
+      levels: [upper-division, lower-division]
+    - label: "Planned · Spring 2027 · Graduate Mathematics"
+      status: "planned"
+      levels: [graduate]
+    - label: "Planned · Spring 2027 · Upper-Division Mathematics"
+      status: "planned"
+      levels: [upper-division]

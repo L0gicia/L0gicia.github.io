@@ -15,6 +15,7 @@ permalink: /teaching/2026-summer-teaching-2/
 venue: "Montgomery Bell Academy"
 date: 2026-06-22
 location: "Nashville, Tennessee"
+cv: true
 ---
 
 Four weeks of fieldwork in June and July 2026 for EDUC 130.

@@ -167,6 +167,7 @@ include:
   - files
 exclude:
   - README.md
+  - requirements-cv.txt
   - AGENTS.md
   - CONTENT_GUIDE.md
   - scripts/
