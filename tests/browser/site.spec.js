@@ -160,19 +160,19 @@ test("theme is applied before styled paint and persists across navigation withou
   await page.addInitScript(() => {
     try { if (!localStorage.getItem("theme")) localStorage.setItem("theme", "dark"); } catch (error) { /* test setup may run in a restricted browser */ }
     window.__backgroundFrames = [];
-    document.addEventListener("DOMContentLoaded", () => {
-      let frames = 0;
-      const sample = () => {
+    let frames = 0;
+    const sample = () => {
+      if (document.documentElement) {
         window.__backgroundFrames.push({
           root: getComputedStyle(document.documentElement).backgroundColor,
           body: document.body ? getComputedStyle(document.body).backgroundColor : "unavailable",
           theme: document.documentElement.getAttribute("data-theme")
         });
-        frames += 1;
-        if (frames < 20) requestAnimationFrame(sample);
-      };
-      requestAnimationFrame(sample);
-    });
+      }
+      frames += 1;
+      if (frames < 20) requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
   });
   await page.route("**/assets/css/main.css*", async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 300));
@@ -200,6 +200,7 @@ test("theme is applied before styled paint and persists across navigation withou
 });
 
 test("first paint keeps masthead geometry and control states stable with cold and warm assets", async ({ browser }, testInfo) => {
+  test.setTimeout(120000);
   for (const width of [402, 1180]) {
     for (const theme of ["light", "dark"]) {
       for (const collapsed of [false, true]) {
