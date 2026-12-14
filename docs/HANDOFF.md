@@ -3,7 +3,7 @@
 ## Current State
 
 - Latest `master`: `c3ed0b1c48fee8072043cefebe6f6a8b368074f9`; PR #16 merged. Its deployment run `49411872864` and validation run `49411872883` succeeded.
-- Current task: DESIGN-001, site-wide academic design system and reusable section architecture. Branch `site/design-system-migration` is based on the latest approved master. PR is not open yet.
+- Current task: DESIGN-001, site-wide academic design system and reusable section architecture. PR #17 is open from `site/design-system-migration`; head `522ce4e`; base is the latest approved master.
 
 ## Recently Completed
 
@@ -13,8 +13,8 @@
 ## Current Implementation and Validation
 
 - DESIGN-001 adds semantic design tokens, composable academic layouts and presentation includes, a single active/future section registry that also drives navigation and homepage cards, shared math-writing conventions, section/record templates, and a development-only synthetic component showcase. The showcase demonstrates a representative configured Publications section through the shared dispatcher.
-- Production strict Jekyll, style-guide overlay build, production fixture exclusion, content/CV synchronization, JavaScript bundle consistency, generated PDF consistency, and 933 internal links passed locally. Chromium passed 17/17 browser tests, including the showcase and light/dark accessibility checks.
-- Local WebKit and Firefox execution is unavailable because this workspace lacks their system libraries; the PR’s hosted cross-browser workflow is required before considering those checks complete. Real iPhone testing remains a separate limitation.
+- Production strict Jekyll, style-guide overlay build, production fixture exclusion, content/CV synchronization, JavaScript bundle consistency, generated PDF consistency, 933 internal links, and Chromium 17/17 browser tests passed locally. Desktop/mobile screenshots were inspected in light and dark themes.
+- PR #17 awaits hosted validation. Local WebKit and Firefox execution is unavailable because this workspace lacks their system libraries; do not merge until the required Chromium/WebKit/Firefox CI checks pass. Real iPhone testing remains a separate limitation.
 
 ## Outstanding
 
