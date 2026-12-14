@@ -155,7 +155,9 @@ latex_path = File.join(ROOT, "files/cv.tex")
 if !File.file?(latex_path)
   errors << "files/cv.tex: generated CV source is missing"
 else
-  pdf_codes = File.read(latex_path).scan(CV_CODE_PATTERN).map { |code| code.gsub(/\s+/, " ").strip }.uniq.sort
+  latex_source = File.read(latex_path)
+  coursework_section = latex_source[/\\section\{Selected Mathematics Coursework\}(.*?)\\section\{Talks\}/m, 1].to_s
+  pdf_codes = coursework_section.scan(CV_CODE_PATTERN).map { |code| code.gsub(/\s+/, " ").strip }.uniq.sort
   selected_codes = selected_course_codes.uniq.sort
   errors << "CV selected course-code mismatch: source data #{selected_codes.join(', ')}; LaTeX #{pdf_codes.join(', ')}" unless selected_codes == pdf_codes
   unknown = selected_codes - coursework_codes
