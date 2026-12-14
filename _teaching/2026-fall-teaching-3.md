@@ -2,7 +2,7 @@
 title: "Classroom Assistant at Westlake Middle School"
 collection: teaching
 type: "Teaching"
-permalink: /teaching/2026-fall-teaching-3
+permalink: /teaching/2026-fall-teaching-3/
 venue: "Westlake Middle School"
 date: 2026-09-21
 location: "Oakland, CA, USA"
