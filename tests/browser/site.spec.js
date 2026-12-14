@@ -246,6 +246,20 @@ test("mobile menu opens from a touch or pointer, exposes every primary page, and
   await expect(menuButton).toHaveAttribute("aria-expanded", "false");
 });
 
+test("mobile CV section links retain 44px touch targets", async ({ page }) => {
+  await page.setViewportSize({ width: 402, height: 874 });
+  await page.goto("/cv/");
+  const targets = await page.locator(".academic-cv-navigation li > a").evaluateAll((links) => links.map((link) => {
+    const rect = link.getBoundingClientRect();
+    return { label: link.textContent.trim(), width: rect.width, height: rect.height };
+  }));
+  expect(targets.length).toBeGreaterThan(0);
+  for (const target of targets) {
+    expect(target.width, `${target.label} width`).toBeGreaterThanOrEqual(44);
+    expect(target.height, `${target.label} height`).toBeGreaterThanOrEqual(44);
+  }
+});
+
 test("coursework filters remain functional and report the visible count", async ({ page }) => {
   await page.goto("/coursework/");
   await page.locator("#course-level-filter").selectOption("graduate");

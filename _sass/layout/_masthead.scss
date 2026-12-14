@@ -101,10 +101,11 @@
 
 .masthead__control {
   display: inline-flex;
-  width: 2.75rem;
-  min-width: 2.75rem;
-  height: 2.75rem;
-  min-height: 2.75rem;
+  /* Keep rendered bounds above the 44px minimum despite fractional layout rounding. */
+  width: 2.8rem;
+  min-width: 2.8rem;
+  height: 2.8rem;
+  min-height: 2.8rem;
   align-items: center;
   justify-content: center;
   padding: 0;
@@ -140,8 +141,8 @@
 
   html.no-js .masthead__fallback-nav summary {
     display: flex;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
+    min-width: 2.8rem;
+    min-height: 2.8rem;
     align-items: center;
     justify-content: center;
     padding: 0 0.65rem;

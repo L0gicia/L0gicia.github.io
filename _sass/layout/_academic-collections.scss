@@ -559,7 +559,14 @@ html[data-theme="dark"] .academic-button--primary {
   .course-group { padding: 0.5em 0.65em; }
   .course-row { padding: 0.35em 0; }
   .course-row__details { column-gap: 0.4em; }
-  .academic-cv-navigation ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .academic-cv-navigation ul { display: flex; flex-wrap: wrap; gap: 0.15em 0.45em; padding-left: 0; list-style: none; }
+  .academic-cv-navigation li { display: flex; }
+  .academic-cv-navigation li > a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 0.35em;
+  }
   .academic-cv-download .academic-button { width: auto; }
 }
 
@@ -567,7 +574,6 @@ html[data-theme="dark"] .academic-button--primary {
   .academic-card { padding: 0.9em; }
   .academic-resources > a { flex: 1 1 auto; }
   .academic-cv-download .academic-button { width: 100%; }
-  .academic-cv-navigation ul { display: block; }
 }
 
 /* Responsive modular grids. The academic collection is the query container so
