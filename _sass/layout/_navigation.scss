@@ -173,8 +173,12 @@
    ========================================================================== */
 
 .greedy-nav {
-  position: relative;
-  min-width: 250px;
+  position: static;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 0.25rem;
   background: var(--global-bg-color);
 
   a {
@@ -189,29 +193,22 @@
     }
   }
 
-  button {
-    position: absolute;
-    height: 2.5rem;
-    right: 0;
-    padding: 0 0.5rem;
-    border: 0;
-    outline: none;
-    background-color: var(--global-bg-color);
-    color: var(--global-text-color);
-    cursor: pointer;
-    z-index: 100;
-  }
-
   .visible-links {
-    display: table;
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    overflow: hidden;
 
     li {
-      display: table-cell;
-      vertical-align: middle;
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      white-space: nowrap;
 
       &:first-child {
         font-weight: bold;
-        text-wrap: wrap;
+        text-wrap: nowrap;
 
         a {
           margin-left: 0;
@@ -221,25 +218,6 @@
       &:last-child {
         a {
           margin-right: 0;
-        }
-      }
-    }
-
-    #theme-toggle {
-      button {
-        width: 25px;
-        display: flex;
-        justify-content: center;
-        cursor: pointer;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: inherit;
-        font: inherit;
-
-        &:focus-visible {
-          outline: 2px solid var(--global-link-color);
-          outline-offset: 3px;
         }
       }
     }
@@ -279,12 +257,17 @@
     position: absolute;
     top: 100%;
     right: 0;
-    margin-top: 15px;
-    padding: 5px;
+    width: max-content;
+    max-width: calc(100vw - 1.1rem);
+    max-height: calc(100vh - 4rem);
+    overflow: auto;
+    margin-top: 0.4rem;
+    padding: 0.35rem;
     border: 1px solid var(--global-border-color);
     border-radius: $border-radius;
     background: var(--global-bg-color);
     box-shadow: 0 0 10px rgba(#000, 0.25);
+    z-index: 30;
 
     a {
       margin: 0;
@@ -332,6 +315,11 @@
       }
     }
   }
+}
+
+@media (max-width: 600px) {
+  .greedy-nav .visible-links a { margin: 0 0.45rem; }
+  .greedy-nav .visible-links li:first-child a { margin-left: 0; }
 }
 
 

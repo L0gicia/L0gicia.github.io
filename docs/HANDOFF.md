@@ -2,17 +2,20 @@
 
 ## Current State
 
-- Latest `master`: `762eb1b701bcfd3cbc4b18e8c3f19bf28a0e0b3c`, merge of PR #7. GitHub reports PR #7 merged and its deployment build passed. This corrects the older handoff state.
-- Latest relevant PR: [#9, SITE-009 responsive modular layout and collapsible sidebar](https://github.com/L0gicia/L0gicia.github.io/pull/9), open from `site-009-modular-layout-sidebar` at `1615ebc`. It carries forward SITE-008 compactness changes and is awaiting design review. It has not been merged or deployed.
-- PR #8 remains open with overlapping compactness changes; those changes are included in PR #9. The PDF CV is unchanged.
+- Latest `master`: `e439dc20ee31e9344749946e4059fdb2f183c92b`, merging PR #9. PR #9 is merged; PR #8 is closed without merging and superseded by the SITE-008 compactness work included in #9.
+- Latest relevant PR: [#10, SITE-010 mobile layout corrections and authorization policy](https://github.com/L0gicia/L0gicia.github.io/pull/10), open from `site-010-mobile-layout-authorization`, based on current master. Implementation commit `e939e5b`; GitHub reports the PR clean and mergeable. It must remain unmerged until user approval.
+- SITE-009 deployment status and live-site rendering were not independently confirmed during this task.
+- Preserve the approved academic information, URLs, publication dates, PDFs, footer disclosure, preferences, and modular layouts.
 
-## Validation
+## SITE-010 Validation
 
-- Strict production Jekyll build and strict local-URL build passed; internal link, asset, and fragment scan found 0 errors across 28 generated pages and 124 local references.
-- Playwright checked 468 combinations across 13 routes, nine widths (375–1920px), light/dark themes, and expanded/collapsed sidebar states. No horizontal overflow or sidebar/content overlap. Keyboard Enter/Space, persistent preference, mobile Follow menu, filters, no-JavaScript course visibility, and exact Research & Writing dates passed. The main layout reaches the 1600px maximum at a 1920px viewport.
-- Matched before/after screenshots and heights are in `.github/review-screenshots/site-009/`. Against the SITE-008 pre-compaction baseline, six primary pages with the sidebar visible are 25.4% shorter at 1180px and 18.8% at 375px; collapsed, 36.4% and 33.2%. The prior baseline captures and heights are in `.github/review-screenshots/site-008/before/`.
-- JS bundle rebuilt; `git diff --check` passed. Local checks are not live-site checks.
+- Strict production and local Jekyll builds passed. Internal-link, asset, and fragment validation found 0 errors across 28 generated pages and 124 local references; `AGENTS.md` and `docs/` remain excluded from output.
+- Playwright mobile touch emulation checked 360 page/width/theme/sidebar combinations across 10 routes and widths 320, 375, 390, 393, 430, 768, 925, 1180, and 1440. There were no masthead-control intersections (1,008 pairwise checks), horizontal overflow, or footer/content overlap. Touch tested menu, profile, theme, Follow, and a navigation link at widths through 925px. Keyboard Enter/Space, Escape-close/focus return, and visible focus rings passed.
+- The profile panel measures 158.2px at 375px and 158.8px at 390px, down 62.8% and 62.7% from 425.7px. Orientation-size round trips kept the masthead offset correct. Before/after light/dark captures and measurements are in `.github/review-screenshots/site-010/`.
+- `npm run build:js`, strict builds, `git diff --check`, course filters, modular cards, saved preferences, and the original project dates passed. The PDF CV is unchanged.
+- GitHub Jekyll build check run #25 on the implementation commit passed. This task did not verify live deployment.
+- Playwright WebKit was unavailable because its browser executable is not installed. Live-site checks have not been performed.
 
 ## Outstanding
 
-- Review PR #9 before merge. After approval and merge, verify deployment and repeat checks on the live site.
+- Review PR #10; verify deployment and live behavior only after a later approved merge.

@@ -1,0 +1,12 @@
+{
+  "viewport": "375 and 390 CSS px wide, 844 px high",
+  "browser": "Playwright Chromium mobile touch emulation (iPhone 13 viewport settings)",
+  "profileHeights": {
+    "375": 425.71875,
+    "390": 425.71875
+  },
+  "authorPersonDisplay": "block",
+  "profileGridTemplateColumns": "64px minmax(0, 1fr)",
+  "authorContentWidth": 64,
+  "documentHorizontalOverflow": false
+}

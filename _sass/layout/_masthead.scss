@@ -27,7 +27,7 @@
   &__inner-wrap {
     @include container;
     @include clearfix;
-    padding: 0.5em 1em;
+    padding: 0.35em 0.9em;
     font-family: $sans-serif-narrow;
 
     @include breakpoint($x-large) {
@@ -64,11 +64,13 @@
 }
 
 .masthead__menu {
+  position: relative;
+  width: 100%;
 
   ul {
     margin: 0;
     padding: 0;
-    clear: both;
+    clear: none;
     list-style-type: none;
   }
 }
@@ -85,6 +87,47 @@
   }
 }
 
+.masthead__site-name--short { display: none; }
+
+.masthead__toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.2rem;
+  white-space: nowrap;
+}
+
+.masthead__toolbar-control { display: flex; }
+
+.masthead__control {
+  display: inline-flex;
+  width: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: $border-radius;
+  background: transparent;
+  color: var(--global-masthead-link-color);
+  font: inherit;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover { color: var(--global-masthead-link-color-hover); }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-link-color);
+    outline-offset: 2px;
+  }
+}
+
+.masthead__control--profile { gap: 0.35rem; }
+.masthead__control--theme i { font-size: 1rem; }
+
 .masthead__menu-item.selected a {
   color: var(--global-text-color);
   font-weight: 700;
@@ -97,4 +140,16 @@
   color: var(--global-text-color);
   border-bottom: 2px solid var(--global-text-color);
   /* No need to repeat pointer-events and cursor here */
+}
+
+@media (max-width: 600px) {
+  .masthead__inner-wrap { padding: 0.3rem 0.55rem; }
+  .masthead__site-name--full { display: none; }
+  .masthead__site-name--short { display: inline; }
+  .masthead__menu-item--lg { padding-right: 0.25rem; font-size: 0.84rem; }
+  .masthead__control-label { display: none; }
+}
+
+@media (min-width: 601px) {
+  .masthead__control--profile { width: auto; padding: 0 0.55rem; }
 }

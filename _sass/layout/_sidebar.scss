@@ -374,32 +374,90 @@
 
 @include breakpoint(max-width $large) {
   .profile-sidebar {
-    display: grid;
-    grid-template-columns: 4rem minmax(0, 1fr);
-    align-items: center;
-    column-gap: 0.8em;
+    display: block;
+    margin-top: 0.45rem;
+    margin-bottom: 0.7rem;
+    padding: clamp(0.5rem, 2.2vw, 0.7rem);
 
-    .author__avatar { grid-column: 1; grid-row: 1 / span 2; width: 4rem; margin: 0; }
-    .author__avatar img { width: 4rem; max-width: 4rem; }
-    .author__content { grid-column: 2; text-align: left; }
-    .author__name { margin: 0; }
-    .author__pronouns { margin: 0.1em 0 0; }
-    .author__bio { grid-column: 1 / -1; margin: 0.65em 0 0; }
-    .author__urls-wrapper { grid-column: 1 / -1; margin-top: 0.55em; }
-    .author__urls-wrapper button { display: inline-flex; }
+    /* The schema.org Person wrapper contains the avatar, text, and Follow
+       control, so put the compact mobile grid on that wrapper. */
+    .author-profile {
+      display: grid;
+      width: 100%;
+      grid-template-columns: clamp(3rem, 14vw, 3.75rem) minmax(0, 1fr) auto;
+      grid-template-areas: "avatar content follow";
+      align-items: center;
+      column-gap: clamp(0.45rem, 2vw, 0.75rem);
+      row-gap: 0;
+    }
+
+    .author__avatar {
+      grid-area: avatar;
+      width: clamp(3rem, 14vw, 3.75rem);
+      margin: 0;
+      text-align: left;
+    }
+
+    .author__avatar img {
+      width: 100%;
+      max-width: none;
+      padding: 2px;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    .author__content {
+      grid-area: content;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      line-height: 1.35;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .author__name { margin: 0; font-size: 1rem; }
+    .author__pronouns { margin: 0.12em 0 0; font-size: 0.8rem; }
+    .author__bio { margin: 0.25em 0 0; font-size: 0.86rem; line-height: 1.4; }
+
+    .author__urls-wrapper {
+      grid-area: follow;
+      display: block;
+      align-self: center;
+      margin: 0;
+      cursor: default;
+    }
+
+    .author__urls-wrapper button {
+      display: inline-flex;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 0 0.55rem;
+      white-space: nowrap;
+    }
+
     .author__urls {
       display: none;
       position: absolute;
       top: 100%;
       right: 0;
-      left: 0;
-      z-index: 5;
+      left: auto;
+      width: max-content;
+      max-width: calc(100vw - 1rem);
+      max-height: min(55vh, 18rem);
+      overflow: auto;
+      margin: 0.3rem 0 0;
+      z-index: 30;
       padding: 0.6em 0.75em;
       border: 1px solid var(--global-border-color);
       border-radius: $border-radius;
       background: var(--global-bg-color);
       box-shadow: 0 4px 14px rgba(#000, 0.12);
     }
+
     .author__urls.open { display: grid; }
   }
 }
