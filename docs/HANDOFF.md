@@ -4,7 +4,7 @@
 
 - Latest `master`: `6e6433f4a73d74b63c9fe96bd755911783a04f45`.
 - Latest merged PR: [#6, Talks and Teaching redesign](https://github.com/L0gicia/L0gicia.github.io/pull/6). [PR #7](https://github.com/L0gicia/L0gicia.github.io/pull/7) remains open for SITE-007 and shared context.
-- SITE-008 is implemented on `site-008-compactness`, stacked on PR #7 because it refines the unmerged academic page redesign. PR #8 is to be opened for review; neither branch is deployed.
+- SITE-008 is implemented on `site-008-compactness` at `aca6d50` and open as [PR #8](https://github.com/L0gicia/L0gicia.github.io/pull/8), stacked on PR #7 because it refines the unmerged academic page redesign. Neither branch is deployed.
 - Production remains at the latest master deployment. No PDF CV changes were made.
 
 ## SITE-008 Changes and Validation
@@ -16,4 +16,4 @@
 
 ## Outstanding
 
-- SITE-007/OPS-001 await review of PR #7. SITE-008 needs PR #8 submitted and user review. Do not merge or describe these changes as live until approved.
+- SITE-007/OPS-001 await review of PR #7. SITE-008 awaits review on PR #8; its production-config build rerun remains limited by container Docker storage. Do not merge or describe these changes as live until approved.
