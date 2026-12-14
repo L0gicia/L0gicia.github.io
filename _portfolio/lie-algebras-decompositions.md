@@ -5,16 +5,22 @@ collection: portfolio
 permalink: /portfolio/lie-algebras-decompositions/
 date: 2026-12-13
 project_order: 1
+project_type: "Expository Report"
+academic_context: "UC Berkeley Mathematics Directed Reading Program"
+mentor: "Sai Sanjeev Balakrishnan"
+completion_term: "Fall 2026"
+completed_on: 2026-12-11
+tags:
+  - Lie Algebras
+  - Representation Theory
+  - Weyl's Theorem
 paperurl: "/files/David_Ni_Lie_Algebras_Decompositions_of_V_n_otimes_V_m_as_Irreducible_sl_2_C__Modules.pdf"
 published: true
 ---
 
-**Context:** UC Berkeley Mathematics Directed Reading Program (Lie Algebras)  
-**Mentor:** Sai Sanjeev Balakrishnan  
-**Date:** December 11, 2026  
-**Type:** Expository report
-
-[Download PDF](/files/David_Ni_Lie_Algebras_Decompositions_of_V_n_otimes_V_m_as_Irreducible_sl_2_C__Modules.pdf){: .btn .btn--primary }
+<nav class="academic-resources" aria-label="Project resources">
+  <a class="academic-button academic-button--primary" href="{{ page.paperurl | relative_url }}">Download PDF</a>
+</nav>
 
 ## Abstract
 

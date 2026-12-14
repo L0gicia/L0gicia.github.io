@@ -6,7 +6,8 @@ author_profile: true
 ---
 
 {% include base_path %}
-{% include group-by-array collection=site.posts field="tags" %}
+{% assign tagged_documents = site.posts | concat: site.talks | concat: site.teaching | concat: site.portfolio %}
+{% include group-by-array collection=tagged_documents field="tags" %}
 
 {% for tag in group_names %}
   {% assign posts = group_items[forloop.index0] %}

@@ -5,15 +5,20 @@ collection: portfolio
 permalink: /portfolio/Education-130-Paper/
 date: 2026-08-20
 project_order: 2
+project_type: "Course Research Paper"
+academic_context: "EDUC 130, UC Berkeley"
+completion_term: "Summer 2026"
+tags:
+  - Mathematics Education
+  - Group Dynamics
+  - Student Conjectures
 paperurl: /files/Education_130_Research_Paper.pdf
 published: true
 ---
 
-**Course / Context:** STEM Education Research (EDUC 130)  
-**Date:** Summer 2026  
-**Type:** Course research paper
-
-[Download PDF](/files/Education_130_Research_Paper.pdf){: .btn .btn--primary }
+<nav class="academic-resources" aria-label="Project resources">
+  <a class="academic-button academic-button--primary" href="{{ page.paperurl | relative_url }}">Download PDF</a>
+</nav>
 
 ## Research Question
 

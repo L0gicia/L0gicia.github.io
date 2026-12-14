@@ -35,6 +35,11 @@
 - Visually inspect the compiled PDF.
 - Prioritize readability over an arbitrary page limit.
 
+## AI Assistance Disclosure
+
+- Preserve this exact disclosure in the website footer: “This website is developed and maintained with assistance from OpenAI's ChatGPT and Codex. All academic information and website content are reviewed and approved by me.”
+- Preserve the AcademicPages attribution alongside the disclosure.
+
 ## Implementation
 
 - Make targeted changes instead of unnecessary rewrites.
@@ -69,3 +74,4 @@
 - Record changes and test outcomes in `docs/HANDOFF.md`.
 - Use commit SHAs and PR numbers instead of duplicating code or lengthy reports.
 - Never treat a design suggestion as an approved task unless the user authorizes it.
+- Preserve the approved AI assistance disclosure in the footer and the AcademicPages attribution; see “AI Assistance Disclosure” above.

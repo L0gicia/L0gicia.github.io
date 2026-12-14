@@ -1,0 +1,29 @@
+{% assign project = include.project %}
+<article class="academic-card portfolio-card{% if include.compact %} portfolio-card--compact{% endif %}">
+  <div class="academic-card__body">
+    <p class="academic-card__eyebrow">{{ project.project_type | default: "Academic Project" | escape }}</p>
+    <h3 class="academic-card__title"><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h3>
+    {% unless include.compact %}
+      {% if project.academic_context %}<p class="portfolio-card__context">{{ project.academic_context | escape }}{% if project.mentor %}<span aria-hidden="true"> · </span>Mentor: {{ project.mentor | escape }}{% endif %}</p>{% endif %}
+      <dl class="academic-metadata">
+        {% if project.completion_term %}<div><dt>Completed</dt><dd>{{ project.completion_term | escape }}</dd></div>{% endif %}
+        {% if project.date %}<div><dt>Originally Posted</dt><dd><time datetime="{{ project.date | date: '%Y-%m-%d' }}">{{ project.date | date: "%B %-d, %Y" }}</time></dd></div>{% endif %}
+      </dl>
+    {% endunless %}
+    {% if project.excerpt %}<p class="academic-card__summary">{{ project.excerpt | markdownify | strip_html | strip_newlines | escape }}</p>{% endif %}
+    {% if project.tags and include.compact != true %}
+      <ul class="academic-tags" aria-label="Project subject tags">
+        {% for tag in project.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    <nav class="academic-resources" aria-label="Resources for {{ project.title | escape }}">
+      {% if include.compact %}
+        <a class="academic-button" href="{{ project.url | relative_url }}">Project Details</a>
+      {% else %}
+        {% if project.paperurl %}<a class="academic-button academic-button--primary" href="{{ project.paperurl | relative_url }}">Download PDF</a>{% endif %}
+        <a class="academic-button" href="{{ project.url | relative_url }}">Project Details</a>
+        {% if project.talkurl %}<a class="academic-button" href="{{ project.talkurl | relative_url }}">Related Talk</a>{% endif %}
+      {% endif %}
+    </nav>
+  </div>
+</article>

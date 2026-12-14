@@ -35,9 +35,11 @@ function setTheme(theme) {
   if (use_theme === "dark") {
     $("html").attr("data-theme", "dark");
     $("#theme-icon").removeClass("fa-sun").addClass("fa-moon");
+    $("#theme-toggle button").attr("aria-label", "Switch to light mode").attr("aria-pressed", "true");
   } else if (use_theme === "light") {
     $("html").removeAttr("data-theme");
     $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
+    $("#theme-toggle button").attr("aria-label", "Switch to dark mode").attr("aria-pressed", "false");
   }
 }
 
@@ -158,6 +160,7 @@ $(document).ready(function () {
   $(".author__urls-wrapper button").on("click", function () {
     $(".author__urls").fadeToggle("fast", function () { });
     $(".author__urls-wrapper button").toggleClass("open");
+    $(".author__urls-wrapper button").attr("aria-expanded", String($(".author__urls-wrapper button").hasClass("open")));
   });
 
   // Restore the follow menu if toggled on a window resize

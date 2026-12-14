@@ -50,6 +50,15 @@ layout: default
             {% if page.venue %}<div><dt>Institution</dt><dd>{{ page.venue | escape }}</dd></div>{% endif %}
             {% if page.location %}<div><dt>Location</dt><dd>{{ page.location | escape }}</dd></div>{% endif %}
           </dl>
+        {% elsif page.collection == 'portfolio' %}
+          <dl class="academic-detail-meta">
+            {% if page.project_type %}<div><dt>Project Type</dt><dd>{{ page.project_type | escape }}</dd></div>{% endif %}
+            {% if page.academic_context %}<div><dt>Academic Context</dt><dd>{{ page.academic_context | escape }}</dd></div>{% endif %}
+            {% if page.mentor %}<div><dt>Mentor</dt><dd>{{ page.mentor | escape }}</dd></div>{% endif %}
+            {% if page.completion_term %}<div><dt>Completed</dt><dd>{{ page.completion_term | escape }}</dd></div>{% endif %}
+            {% if page.completed_on %}<div><dt>Project Completion Date</dt><dd><time datetime="{{ page.completed_on | date: '%Y-%m-%d' }}">{{ page.completed_on | date: "%B %-d, %Y" }}</time></dd></div>{% endif %}
+            {% if page.date %}<div><dt>Originally Posted</dt><dd><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></dd></div>{% endif %}
+          </dl>
         {% elsif page.venue and page.date %}
           <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.date %}

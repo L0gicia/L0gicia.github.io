@@ -3,17 +3,24 @@
 ## Current State
 
 - Latest `master`: `6e6433f4a73d74b63c9fe96bd755911783a04f45` (December 14, 2026).
-- Latest relevant merged PR: [#6, Talks and Teaching redesign](https://github.com/L0gicia/L0gicia.github.io/pull/6). Current context setup: [PR #7](https://github.com/L0gicia/L0gicia.github.io/pull/7), open for review.
-- Deployment: GitHub Pages run [49219336605](https://github.com/L0gicia/L0gicia.github.io/actions/runs/49219336605) succeeded for current `master`; Jekyll check [49219337774](https://github.com/L0gicia/L0gicia.github.io/actions/runs/49219337774) passed.
+- Latest merged PR: [#6, Talks and Teaching redesign](https://github.com/L0gicia/L0gicia.github.io/pull/6).
+- Active review PR: [#7](https://github.com/L0gicia/L0gicia.github.io/pull/7), expanded with shared project context, the site-wide visual cohesion work, and the AI assistance footer disclosure. Awaiting user review; not merged.
+- Production: latest master deployment run [49219336605](https://github.com/L0gicia/L0gicia.github.io/actions/runs/49219336605) succeeded. PR #7 changes are not deployed.
 
-## Recent Changes and Validation
+## Completed in PR #7
 
-- PR #7 adds the shared instructions, task tracker, handoff, and Jekyll exclusions. A local strict build passed and confirmed `AGENTS.md` and `docs/` are absent from `_site`; GitHub has not reported PR checks.
-- PR #6 introduced a data-driven Talks showcase, a reverse-chronological Teaching timeline, standardized detail metadata, and scoped styles. Local Playwright covered 375, 768, 1180, and 1440px in light and dark modes; internal links and resource URLs were checked. Strict Jekyll and JavaScript builds passed.
-- PR #5 fixed footer and sidebar overlap. PR #4 established the three portfolio publication dates and `America/Los_Angeles` timezone.
-- The successful Pages deployment is verified. A visual browser check against the live site after PR #6 was not performed; local viewport results are not live-site results.
+- Redesigned the homepage, Research & Writing showcase, Coursework dashboard, and web CV using the Talks/Teaching academic card system. Kept Talks and Teaching content intact.
+- Preserved portfolio order and displayed dates: December 13, 2026; August 20, 2026; August 29, 2026.
+- Corrected independent-study source references to Kenneth Kunen and Thomas Jech. Classified only MATH 236 as planned graduate mathematics; MATH 110 and MATH H185 are upper-division. Rebuilt the synchronized PDF CV.
+- Added accessible theme, mobile navigation, and Follow controls; retained AcademicPages attribution. Added the exact AI assistance disclosure to the footer and AGENTS.md.
 
-## Outstanding Work
+## Validation
 
-- OPS-001: PR #7 contains the committed project context files and Jekyll exclusions; awaiting review/merge.
-- No next website task is approved. Recheck live Talks and Teaching pages if live visual confirmation is needed.
+- Strict production Jekyll build passed; AGENTS.md and docs/ are excluded from output.
+- Internal-link check passed: 648 local links/assets across 28 generated HTML pages.
+- Playwright checked 11 pages (including Talks, Teaching, 404, and sitemap) at 9 widths in light and dark themes (198 combinations): no horizontal overflow, sidebar/footer overlap, or clipped profile links. Publication dates, filters (including reset and no-JavaScript visibility), keyboard controls, profile links, and the CV PDF response passed.
+- `npm run build:js` passed. Compiled PDF CV is two pages and both pages were visually inspected. Captured 16 review screenshots in `.github/review-screenshots/`.
+
+## Outstanding
+
+- SITE-007 and OPS-001: awaiting user review of PR #7. Do not merge or report PR changes as live until approved. A live visual check is pending deployment after approval.
