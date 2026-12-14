@@ -14,6 +14,9 @@ tags:
   - Student Conjectures
 paperurl: /files/Education_130_Research_Paper.pdf
 published: true
+homepage: true
+cv: true
+cv_title: "Effects of Group Dynamics on Student Conjectures"
 ---
 
 <nav class="academic-resources" aria-label="Project resources">

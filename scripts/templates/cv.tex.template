@@ -1,0 +1,48 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{heading}{HTML}{173B58}
+\hypersetup{colorlinks=true,urlcolor=heading,pdftitle={@@PDF_TITLE@@},pdfauthor={@@AUTHOR@@}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\pagestyle{empty}
+\titleformat{\section}{\large\bfseries\color{heading}}{}{0pt}{}[\vspace{-3pt}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt}
+\newcommand{\cventry}[4]{%
+  \Needspace{7\baselineskip}%
+  \begin{minipage}{\linewidth}%
+    \begin{tabular*}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.78\linewidth}@{\extracolsep{\fill}}r@{}}%
+      \textbf{#1} & \textit{#2}%
+    \end{tabular*}\par
+    \vspace{1pt}%
+    {\itshape #3\par}%
+    {\leftskip=1em #4\par}%
+  \end{minipage}\par\vspace{6pt}%
+}
+\begin{document}
+\begin{center}
+@@HEADER@@
+\end{center}
+\vspace{-5pt}
+@@EDUCATION@@
+@@INTERESTS@@
+@@PROJECTS@@
+@@COURSEWORK@@
+@@TALKS@@
+@@HONORS@@
+@@TEACHING@@
+@@SERVICE@@
+@@SKILLS@@
+\vfill
+@@FOOTER@@
+\end{document}

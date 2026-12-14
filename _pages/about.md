@@ -7,15 +7,16 @@ redirect_from:
   - /about.html
 ---
 
+{% assign academic = site.data.academic %}
 <div class="academic-collection academic-home">
   <section class="academic-card academic-home__intro" aria-labelledby="home-intro-heading">
-    <p class="academic-card__eyebrow">Undergraduate Mathematics · UC Berkeley</p>
-    <h2 class="academic-home__title" id="home-intro-heading">Mathematics, Logic, and Education</h2>
-    <p>I am a second-year undergraduate studying mathematics at the University of California, Berkeley, with a CalTeach minor in progress.</p>
-    <p>My interests include number theory, model theory, and set theory, especially their connections with mathematical logic.</p>
-    <p class="academic-home__focus-inline"><strong>Current focus:</strong> Completing mathematics coursework and CalTeach fieldwork, preparing for planned Spring 2027 graduate coursework in MATH 236: Metamathematics of Set Theory, and exploring how students share and revise mathematical conjectures.</p>
+    <p class="academic-card__eyebrow">{{ academic.homepage.eyebrow | escape }}</p>
+    <h2 class="academic-home__title" id="home-intro-heading">{{ academic.homepage.title | escape }}</h2>
+    <p>{{ academic.homepage.introduction | escape }}</p>
+    <p>{{ academic.interests_summary | escape }}</p>
+    <p class="academic-home__focus-inline"><strong>Current focus:</strong> {{ academic.homepage.focus | escape }}</p>
     <ul class="academic-tags" aria-label="Mathematical interests">
-      <li>Number Theory</li><li>Model Theory</li><li>Set Theory</li><li>Mathematical Logic</li>
+      {% for interest in academic.homepage.interests %}<li>{{ interest | escape }}</li>{% endfor %}
     </ul>
     <nav class="academic-resources academic-home__links" aria-label="Featured links">
       <a class="academic-button academic-button--primary" href="{{ '/files/cv.pdf' | relative_url }}">Download PDF CV</a>
@@ -37,25 +38,22 @@ redirect_from:
   <section class="academic-home__highlights" aria-labelledby="home-highlights-heading">
     <h2 id="home-highlights-heading">Academic Activities and Recognition</h2>
     <ul class="academic-highlight-list">
-      <li>Runner-up, UC Berkeley Integration Bee (2026).</li>
-      <li>Participant, William Lowell Putnam Mathematical Competition (2025, 2026).</li>
-      <li>Problem writer and volunteer for the Berkeley Math Tournament, contributing to calculus and discrete mathematics problems and the Integration Bee.</li>
+      {% for honor in academic.honors %}<li>{{ honor | escape }}</li>{% endfor %}
+      {% for activity in academic.service %}{% if activity.homepage %}<li>{{ activity.title | escape }} for the {{ activity.organization | escape }}, {{ activity.summary | escape }}</li>{% endif %}{% endfor %}
     </ul>
   </section>
 
   <section class="academic-home__projects" aria-labelledby="home-projects-heading">
     <h2 id="home-projects-heading">Selected Projects</h2>
     <div class="academic-card-list">
-      {% assign featured_projects = site.portfolio | sort: "project_order" | slice: 0, 2 %}
-      {% for project in featured_projects %}
-        {% include portfolio-card.html project=project compact=true %}
-      {% endfor %}
+      {% assign featured_projects = site.portfolio | where: "homepage", true | sort: "project_order" %}
+      {% for project in featured_projects %}{% include portfolio-card.html project=project compact=true %}{% endfor %}
     </div>
     <p><a class="academic-card__detail-link" href="{{ '/portfolio/' | relative_url }}">View all research and writing</a></p>
   </section>
 
   <section class="academic-home__personal" aria-labelledby="home-personal-heading">
     <h2 id="home-personal-heading">Other Interests</h2>
-    <p>Outside mathematics, I enjoy chess and competing with the Berkeley Chess Team in the Collegiate Chess League, piano, philosophy, and making videos.</p>
+    <p>{{ academic.homepage.personal_interests | escape }}</p>
   </section>
 </div>
