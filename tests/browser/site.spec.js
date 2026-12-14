@@ -428,9 +428,9 @@ test("navigation destinations stay reachable through page changes, resize, zoom,
 
     // Browser zoom shortcuts and a portrait/landscape viewport swap must leave
     // all links reachable through the layout selected by the effective width.
-    await page.keyboard.press("Control+Plus");
+    await page.keyboard.press("Control+Shift+Equal");
     await checkDestinations(await page.evaluate(() => window.innerWidth));
-    await page.keyboard.press("Control+0");
+    await page.keyboard.press("Control+Digit0");
     await page.setViewportSize({ width: 900, height: width });
     await checkDestinations(900);
     await page.setViewportSize({ width, height: 900 });
