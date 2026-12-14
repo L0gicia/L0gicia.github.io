@@ -16,8 +16,8 @@
 ## Validation
 
 - Generated LaTeX consistency, shared-data checks, LaTeX compilation, PDF text parity, and `npm run check:js` passed locally. The two-page PDF was rendered and visually inspected.
-- Hosted quality job passed `npm run validate:content`, JavaScript bundle check, LaTeX/PDF consistency, strict Jekyll build, and internal-link validation in run `49379305580`.
-- The same run's Chromium/WebKit/Firefox suite completed 38/40 tests. The two failures are the existing Firefox 44px touch-target rounding assertion (`43.9999847px`) and iPhone-sized WebKit Axe `target-size` findings on the CV section navigation. These do not overlap the shared-data changes; do not weaken or skip either check. Local Ruby/Jekyll validation could not run because this environment has no Ruby, Bundler, or Jekyll executable.
+- Hosted quality job passed `npm run validate:content`, JavaScript bundle check, LaTeX/PDF consistency, strict Jekyll build, and internal-link validation in run `49382996496`.
+- The last completed Chromium/WebKit/Firefox suite (run `49381556026`, same website code) completed 38/40 tests. The two failures are the existing Firefox 44px touch-target rounding assertion (`43.9999847px`) and iPhone-sized WebKit Axe `target-size` findings on the CV section navigation. These do not overlap the shared-data changes; do not weaken or skip either check. A docs-only branch update has started a new CI run. Local Ruby/Jekyll validation could not run because this environment has no Ruby, Bundler, or Jekyll executable.
 - Real iPhone testing remains outstanding. PR #14’s hosted Firefox/WebKit failures and environment limitations remain tracked under AUDIT-001/SITE-012.
 
 ## Next Step
