@@ -3,7 +3,7 @@
 ## Current State
 
 - Latest `master`: `2215406926da75c7aeead9dfd8154e00015cea84` (PR #13 merged). Pages deployment `49367856601` succeeded.
-- Current branch: `site/teaching-responsive-grid`; Teaching correction PR is being prepared separately.
+- Current branch: `site/teaching-responsive-grid`; PR #14 is open for review and not merged.
 - PR #8 remains superseded by PR #9. PR #13 introduced AUDIT-001 fixes and browser regression infrastructure.
 
 ## Recent Validation and Outstanding Issue
