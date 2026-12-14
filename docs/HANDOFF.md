@@ -3,7 +3,7 @@
 ## Current State
 
 - Latest `master`: `510fecbd32ac48dd95799247ee182d9fd9f57591`, merging PR #11. PR #9, #10, and #11 are merged; PR #8 remains superseded by PR #9.
-- Current branch: `audit/site-stability-accessibility`, based on latest master. GitHub Jekyll build run `49347690991` and Pages deployment run `49347689426` succeeded for `510fecb`.
+- Current branch: `audit/site-stability-accessibility`, PR #12 open as draft from latest master. GitHub Jekyll build run `49347690991` and Pages deployment run `49347689426` succeeded for `510fecb`.
 - Live CSS/JS URLs carry the deployment SHA. Retrieved assets match the production build and tracked JavaScript bundle; live CV PDF returns HTTP 200.
 
 ## Maintenance and SITE-011
