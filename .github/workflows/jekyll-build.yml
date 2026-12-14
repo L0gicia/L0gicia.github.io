@@ -40,7 +40,7 @@ jobs:
       - name: Install LaTeX and PDF verification tools
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended poppler-utils
+          sudo apt-get install --no-install-recommends -y lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended poppler-utils
       - name: Install pinned JavaScript dependencies
         run: npm ci
       - name: Validate academic content

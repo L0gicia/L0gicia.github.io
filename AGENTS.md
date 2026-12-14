@@ -52,6 +52,7 @@
 - Treat `_portfolio/`, `_talks/`, `_teaching/`, `_data/coursework.yml`, and `_data/academic.yml` as the approved canonical sources for their respective academic records. Use `homepage` and `cv` inclusion flags for optional collections and course records.
 - Keep web CV markup in `_pages/cv.md` and PDF formatting in `scripts/templates/cv.tex.template`; update source facts rather than copying them into either presentation. Generate the LaTeX and PDF with `npm run build:cv`, then visually inspect the PDF. Use balanced `$...$` or `\\(...\\)` for intentional LaTeX math in shared prose; ordinary text is escaped by the generator.
 - Run `npm run check:cv` and `npm run validate:content` to confirm generated LaTeX, compiled PDF text, and selected course codes remain synchronized. CI must compile and check the PDF; production deployment must regenerate the PDF before the Jekyll site artifact is created.
+- Local CV generation uses Python 3.12 plus `python3 -m pip install -r requirements-cv.txt`, `pdflatex`, and `pdftotext`. On Ubuntu, install the TeX/PDF tools with `sudo apt-get install --no-install-recommends lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended poppler-utils`.
 - Do not undertake additional structured-data migration without presenting the approach for approval.
 - Do not renumber existing portfolio entries when adding one; preserve the current display order and follow the ordering guidance in `CONTENT_GUIDE.md`.
 
