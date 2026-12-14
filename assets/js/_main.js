@@ -29,6 +29,13 @@ function writePreference(key, value) {
   }
 }
 
+function updateThemeControl(isDark) {
+  const button = document.querySelector("#theme-toggle button");
+  if (!button) return;
+  button.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  button.setAttribute("aria-pressed", String(isDark));
+}
+
 // Determine the computed theme, which can be "dark" or "light".
 function determineComputedTheme() {
   // Determine the expected state of the theme toggle, which can be "dark", "light", or default "system"
@@ -55,14 +62,12 @@ function setTheme(theme) {
     $("html").attr("data-theme", "dark");
     document.documentElement.style.colorScheme = "dark";
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#474747");
-    $("#theme-icon").removeClass("fa-sun").addClass("fa-moon");
-    $("#theme-toggle button").attr("aria-label", "Switch to light mode").attr("aria-pressed", "true");
+    updateThemeControl(true);
   } else if (use_theme === "light") {
     $("html").removeAttr("data-theme");
     document.documentElement.style.colorScheme = "light";
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#ffffff");
-    $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
-    $("#theme-toggle button").attr("aria-label", "Switch to dark mode").attr("aria-pressed", "false");
+    updateThemeControl(false);
   }
 }
 

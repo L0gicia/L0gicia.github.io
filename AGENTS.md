@@ -67,8 +67,13 @@
 ## Accessibility, Motion, and Theme Initialization
 
 - Read a saved light/dark preference synchronously before the first paint. Initialize the root theme and matching HTML/body backgrounds before loading page styles.
+- Reserve fixed masthead space in CSS before first paint. Do not use delayed JavaScript measurements to set body or sidebar padding.
+- Keep the initial responsive navigation structure stable before scripts run. Mobile primary destinations must be present in the generated HTML, and the hamburger must not briefly reveal links during nav measurement.
+- Render masthead controls without depending on asynchronously loaded icon fonts. Initialize theme and profile control labels/pressed states synchronously from the saved preferences.
+- Keep permanent frame-sampled first-paint tests for body/header geometry, theme icon and ARIA state, restored sidebar state, and initial mobile navigation. Exercise cold and warm asset caches with delayed CSS, JavaScript, and icon-font requests in Chromium, WebKit, and Firefox.
 - Prevent initial entrance animations or color transitions from revealing a bright background when opening pages in dark mode.
 - Respect `prefers-reduced-motion` for all site animations, transitions, and smooth scrolling.
+- Keep interaction transitions subtle (about 200 ms) and limited to explicit user actions. Do not animate preference restoration or page initialization; check sidebar and card reflow transitions with reduced motion enabled and disabled.
 - Avoid strobing, blinking, or repeated high-contrast flashes. When theme or navigation changes affect rendering, inspect frame-by-frame recordings under throttled network conditions.
 - Test page-to-page navigation in both saved themes and confirm the selected theme persists without a bright flash.
 
@@ -80,6 +85,8 @@
 - The browser regression suite must run Chromium, WebKit, and Firefox. Do not skip an engine to make CI pass; a browser launch or assertion failure must fail the job.
 - Keep the iPhone 17-sized WebKit project at 402×874 CSS pixels, DPR 3, with touch enabled. This emulation does not establish real-device compatibility.
 - Keep regression coverage for JavaScript-disabled mobile navigation, storage exceptions, theme and theme-color initialization, bright-frame sampling, sidebar controls and saved preference, pointer/touch controls, mobile page destinations, back/forward state, coursework filters, keyboard focus, responsive widths, reduced motion, and WCAG 2.2 AA contrast/accessibility checks.
+- Keep regression assertions for first-paint geometry and initial theme/profile/menu control states. Run the frame-sampled cold/warm-cache checks under throttled CSS, JavaScript, and icon-font loading in all three browser engines.
+- Navigation tests must confirm every primary destination is visible and reachable at every supported width, including after repeated in-site navigation, browser back/forward restoration, resize, zoom, and portrait/landscape changes. Exercise actual pointer or touch activation and JavaScript-disabled fallbacks. Prefer static CSS breakpoints over runtime width measurement or DOM reordering.
 - For visual changes, test appropriate desktop and mobile viewports.
 - For navigation or asset changes, confirm functional navigation, versioned asset URLs, and deployed asset contents after deployment.
 - Mobile compatibility requires WebKit testing at an iPhone-sized viewport; Chromium results alone are insufficient.

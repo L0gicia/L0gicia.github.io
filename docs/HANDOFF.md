@@ -2,18 +2,20 @@
 
 ## Current State
 
-- Latest `master`: `b23fbbea9c771d46b2b5fe76ad2b0f5fd083423f`; PR #15 (ARCH-001) is merged. PR #14 remains open for SITE-012 and includes the latest master. PR #8 remains superseded by PR #9.
-- Pages is configured for GitHub Actions. Deployment workflow run `49385292793` succeeded, including CV generation, Jekyll build, and Pages artifact publication. The live `/cv/` and `/files/cv.pdf` are reachable; the live PDF is the generated two-page CV. Live HTML references deployment-versioned CSS/JS assets.
-- PR #14 resolved the Firefox subpixel rounding and WebKit Axe CV target-size failures by increasing real rendered hit areas. The assertions and Axe rules remain unchanged.
+- Latest `master`: `d4ee91ae87318219b536c0b3beac55e23f73a531`; PR #14 merged (SITE-012 and STAB-001). PR #8 remains superseded by PR #9.
+- GitHub Pages uses Actions. Deployment after PR #14, run `49392251860`, succeeded. Quality and browser workflow `49392251895` succeeded; it ran 52 tests across Chromium, WebKit, Firefox, and iPhone-sized WebKit.
+- Current task in review: STAB-002, first-paint stability and deterministic navigation, PR #16 (`fix/first-paint-layout-motion`); implementation `89baafc`; not merged.
 
 ## Shared Academic Data and Content Workflow
 
 - ARCH-001 is complete in PR #15. `_data/academic.yml` and `_data/coursework.yml` hold shared profile/course facts; collection front matter remains canonical for research, talks, and teaching. Inclusion flags select homepage/CV entries.
-- `CONTENT_GUIDE.md` and `docs/content-templates/` show ordinary record additions. Routine academic updates use front matter, YAML data, and the provided templates; no HTML, SCSS, JavaScript, or layout edits are needed.
-- `npm run build:cv` regenerates LaTeX/PDF; `npm run check:cv` checks generated-file and text consistency. Pages Actions regenerates the CV before building the site.
+- `CONTENT_GUIDE.md` and `docs/content-templates/` show ordinary record additions. Routine updates use front matter or YAML and do not require HTML, SCSS, JavaScript, or layout edits.
+- `npm run build:cv` regenerates LaTeX/PDF; `npm run check:cv` validates generated-file and text consistency. Pages Actions regenerates the CV before the site build.
 
-## Validation and Remaining Work
+## Validation and Outstanding Work
 
-- PR #15 quality checks and Pages deployment succeeded. Pages API reports `build_type: workflow`; run `49385292793` succeeded. Live CV page and the two-page PDF returned HTTP 200; PDF text includes David Ni, MATH 236, Putnam 2025/2026, and December 2026. Live HTML references versioned CSS/JS URLs.
-- PR #14 run `49387749163` passed on code commit `086e883`: quality and all browser projects passed, with 52 tests including Chromium, WebKit, Firefox, iPhone-sized WebKit, touch targets, Axe, and responsive checks. Local JS bundle and CV consistency checks also passed. Strict build and the full suite ran in hosted CI because this environment has no Ruby/Bundler/Jekyll. Subsequent branch commits only reconciled these shared docs.
-- Exact CodexRules checks to require: `Build, content, links, and bundle` and `Browser regression (Chromium, WebKit, Firefox)`. PR #14 remains open for review. Real iPhone Safari/Chrome testing remains outstanding; emulation is not a physical-device test.
+- PR #14's latest recorded quality and browser checks passed; live deployment followed successfully. Real iPhone Safari/Chrome testing remains outstanding; WebKit emulation is not a physical-device test.
+- STAB-002 replaces measured JS body padding and greedy width-based link movement with CSS-reserved masthead space and a stable responsive breakpoint. Theme/profile state is initialized synchronously; frame-sampled first-paint checks cover throttled cold/warm assets. Sidebar and card transitions are short and reduced-motion aware.
+- PR #16's latest quality job passed: strict Jekyll, academic content, internal links, compiled JavaScript, and generated LaTeX/PDF consistency. Browser job `49408308572` passed all 64 tests across Chromium, WebKit, Firefox, and iPhone-sized WebKit. Coverage includes cold/warm delayed assets, first-paint geometry and control state, all navigation destinations, repeated page changes, history, resize, zoom shortcut, orientation, no-JS fallback, accessibility, and reduced motion.
+- Navigation no longer moves links based on measured widths. A CSS breakpoint keeps all destinations in generated HTML and chooses inline navigation or the accessible disclosure menu; the native details fallback serves when JavaScript is disabled. PR #16 is open and awaits user review; it has not been deployed.
+- Local environment has Node/npm but no Ruby, Bundler, Jekyll, or Playwright browser binaries. Local `node --check`, `npm run check:js`, and `git diff --check` pass; strict site/browser validation is hosted in CI.

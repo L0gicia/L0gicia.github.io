@@ -5,7 +5,7 @@
 .masthead {
   position: fixed;
   background: var(--global-bg-color);
-  height: fit-content;
+  height: var(--masthead-reserved-space);
   top: 0;
   width: 100%;
 
@@ -27,6 +27,8 @@
   &__inner-wrap {
     @include container;
     @include clearfix;
+    box-sizing: border-box;
+    height: 100%;
     padding: 0.35em 0.9em;
     font-family: $sans-serif-narrow;
 
@@ -127,11 +129,26 @@
 }
 
 .masthead__control--profile { gap: 0.35rem; }
-.masthead__control--theme i { font-size: 1rem; }
+.masthead__profile-icon,
+.masthead__theme-icon {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+.masthead__theme-icon--moon { display: none; }
+html[data-theme="dark"] .masthead__theme-icon--sun { display: none; }
+html[data-theme="dark"] .masthead__theme-icon--moon { display: block; }
 
 .masthead__fallback-nav { display: none; }
+#site-nav-mobile-links { display: none; }
 
-@media (max-width: 600px) {
+@media (max-width: 1200px) {
   html.no-js .masthead__fallback-nav {
     position: relative;
     display: block;
@@ -185,7 +202,7 @@
     color: var(--global-masthead-link-color);
   }
 
-  html.no-js .greedy-nav .visible-links,
+  html.no-js .greedy-nav .visible-links > li:not(.persist) { display: none; }
   html.no-js .masthead__toolbar { display: none; }
 }
 
@@ -203,12 +220,29 @@
   /* No need to repeat pointer-events and cursor here */
 }
 
+@media (max-width: 1200px) {
+  #site-nav .visible-links > li:not(.persist) { display: none; }
+  #site-nav .masthead__toolbar #site-nav-toggle.hidden { display: inline-flex; visibility: visible; }
+  #site-nav #site-nav-mobile-links {
+    top: calc(100% + 0.4rem);
+    right: 0;
+    left: 0;
+    width: auto;
+    max-width: calc(100vw - 1.1rem);
+  }
+  #site-nav #site-nav-mobile-links.hidden { display: none; visibility: hidden; }
+  #site-nav #site-nav-mobile-links:not(.hidden) { display: block; visibility: visible; }
+  html.no-js #site-nav-mobile-links { display: none !important; visibility: hidden !important; }
+}
+
 @media (max-width: 600px) {
+  .masthead { height: var(--masthead-reserved-space); }
   .masthead__inner-wrap { padding: 0.3rem 0.55rem; }
   .masthead__site-name--full { display: none; }
   .masthead__site-name--short { display: inline; }
   .masthead__menu-item--lg { padding-right: 0.25rem; font-size: 0.84rem; }
   .masthead__control-label { display: none; }
+  :root { --masthead-reserved-space: calc(2.8rem + 0.6rem); }
 }
 
 @media (min-width: 601px) {

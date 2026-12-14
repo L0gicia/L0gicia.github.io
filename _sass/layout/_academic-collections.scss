@@ -670,6 +670,16 @@ html[data-theme="dark"] .academic-button--primary {
   .academic-cv-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .academic-card-list,
+  .course-groups,
+  .academic-navigation-cards,
+  .academic-highlight-list,
+  .teaching-timeline {
+    transition: grid-template-columns 200ms ease;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .academic-navigation-card { transition: none; }
 }

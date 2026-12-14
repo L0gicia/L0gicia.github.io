@@ -1,91 +1,47 @@
 /*
-* Greedy Navigation
-*
-* http://codepen.io/lukejacksonn/pen/PwmwWV
-*
-*/
+ * Responsive navigation controls
+ *
+ * Navigation destinations stay in the document and CSS selects the layout at
+ * a fixed breakpoint. Do not move links based on post-paint width measurements:
+ * fractional rounding and restored pages can leave destinations stranded.
+ */
+(function ($) {
+  var $button = $('#site-nav-toggle');
+  var $mobileLinks = $('#site-nav-mobile-links');
+  var menuLayout = window.matchMedia('(max-width: 1200px)');
 
-var $nav = $('#site-nav');
-var $btn = $('#site-nav-toggle');
-var $vlinks = $('#site-nav .visible-links');
-var $hlinks = $('#site-nav-hidden-links');
-var $toolbar = $('#masthead-toolbar');
-
-var breaks = [];
-
-function availableNavSpace() {
-  // Reserve the flex toolbar before deciding which navigation links fit.
-  var toolbarWidth = $toolbar.outerWidth(true) || 0;
-  var navGap = parseFloat(window.getComputedStyle($nav[0]).columnGap) || 0;
-  var navWidth = $nav.width() - toolbarWidth - navGap;
-  return Math.max(0, Math.min($vlinks.width(), navWidth));
-}
-
-function visibleLinkContentWidth() {
-  return $vlinks[0] ? $vlinks[0].scrollWidth : 0;
-}
-
-function setMenuOpen(open) {
-  $hlinks.toggleClass('hidden', !open);
-  $hlinks.attr('aria-hidden', String(!open));
-  $btn.toggleClass('close', open);
-  $btn.attr('aria-expanded', String(open));
-  $btn.attr('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-}
-
-function updateNav() {
-  var availableSpace = availableNavSpace();
-
-  // Move lowest-priority navigation links into the toolbar dropdown.
-  if (visibleLinkContentWidth() > availableSpace) {
-    while (visibleLinkContentWidth() > availableNavSpace() && $vlinks.children("*:not(.persist)").length > 0) {
-      breaks.push(visibleLinkContentWidth());
-      $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
-      $btn.removeClass('hidden');
-    }
-  } else {
-    // Restore links as the available space grows after a resize/orientation change.
-    while (breaks.length > 0 && availableNavSpace() > breaks[breaks.length - 1]) {
-      $hlinks.children().first().appendTo($vlinks);
-      breaks.pop();
-    }
-
-    if (breaks.length < 1) {
-      $btn.addClass('hidden');
-      setMenuOpen(false);
-    }
+  function setMenuOpen(open) {
+    var expanded = menuLayout.matches && open;
+    $mobileLinks.toggleClass('hidden', !expanded);
+    $mobileLinks.attr('aria-hidden', String(!expanded));
+    $button.toggleClass('close', expanded);
+    $button.attr('aria-expanded', String(expanded));
+    $button.attr('aria-label', expanded ? 'Close navigation menu' : 'Open navigation menu');
   }
 
-  $btn.attr('count', breaks.length);
+  $button.on('click', function () {
+    setMenuOpen($mobileLinks.hasClass('hidden'));
+  });
 
-  // Recompute the content offset when navigation wraps or the viewport changes.
-  var mastheadHeight = $('.masthead').height();
-  $('body').css('padding-top', mastheadHeight + 'px');
-  if ($('.author__urls-wrapper button').is(':visible')) {
-    $('.sidebar').css('padding-top', '');
-  } else {
-    $('.sidebar').css('padding-top', mastheadHeight + 'px');
-  }
-}
-
-$(window).on('resize', updateNav);
-if (screen.orientation && typeof screen.orientation.addEventListener === 'function') {
-  screen.orientation.addEventListener('change', updateNav);
-}
-
-$btn.on('click', function () {
-  setMenuOpen($hlinks.hasClass('hidden'));
-});
-
-$hlinks.on('click', 'a', function () {
-  setMenuOpen(false);
-});
-
-$(document).on('keydown', function (event) {
-  if (event.key === 'Escape' && !$hlinks.hasClass('hidden')) {
+  $mobileLinks.on('click', 'a', function () {
     setMenuOpen(false);
-    $btn.trigger('focus');
-  }
-});
+  });
 
-updateNav();
+  $(document).on('keydown', function (event) {
+    if (event.key === 'Escape' && !$mobileLinks.hasClass('hidden')) {
+      setMenuOpen(false);
+      $button.trigger('focus');
+    }
+  });
+
+  // Close the disclosure if a browser restores a page from its back/forward cache
+  // or changes between the inline and compact CSS layouts.
+  window.addEventListener('pageshow', function () { setMenuOpen(false); });
+  if (typeof menuLayout.addEventListener === 'function') {
+    menuLayout.addEventListener('change', function () { setMenuOpen(false); });
+  } else if (typeof menuLayout.addListener === 'function') {
+    menuLayout.addListener(function () { setMenuOpen(false); });
+  }
+
+  setMenuOpen(false);
+})(jQuery);
