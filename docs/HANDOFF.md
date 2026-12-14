@@ -3,7 +3,7 @@
 ## Current State
 
 - Latest `master`: `762eb1b701bcfd3cbc4b18e8c3f19bf28a0e0b3c`, merge of PR #7. GitHub reports PR #7 merged and its deployment build passed. This corrects the older handoff state.
-- Latest relevant PR: [#9, SITE-009 responsive modular layout and collapsible sidebar](https://github.com/L0gicia/L0gicia.github.io/pull/9), open from `site-009-modular-layout-sidebar` at `b1e958c`. It carries forward SITE-008 compactness changes and is awaiting design review. It has not been merged or deployed.
+- Latest relevant PR: [#9, SITE-009 responsive modular layout and collapsible sidebar](https://github.com/L0gicia/L0gicia.github.io/pull/9), open from `site-009-modular-layout-sidebar` at `1615ebc`. It carries forward SITE-008 compactness changes and is awaiting design review. It has not been merged or deployed.
 - PR #8 remains open with overlapping compactness changes; those changes are included in PR #9. The PDF CV is unchanged.
 
 ## Validation
