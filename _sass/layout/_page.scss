@@ -5,6 +5,7 @@
 #main {
   @include container;
   @include clearfix;
+  flex: 1 0 auto;
   margin-top: 2em;
   padding-left: 1em;
   padding-right: 1em;
@@ -13,6 +14,40 @@
 
   @include breakpoint($x-large) {
     max-width: $x-large;
+  }
+}
+
+@include breakpoint($large) {
+  #main {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+    column-gap: 2em;
+    align-items: start;
+  }
+
+  #main > .sidebar {
+    grid-column: 1;
+    position: sticky;
+    top: 2em;
+    align-self: start;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: calc(100vh - 2em);
+    overflow-y: auto;
+    float: none;
+    margin: 0;
+    padding-top: 0;
+  }
+
+  #main > .page,
+  #main > .archive {
+    grid-column: 2;
+    min-width: 0;
+    width: auto;
+    float: none;
+    margin: 0;
+    padding: 0;
   }
 }
 
