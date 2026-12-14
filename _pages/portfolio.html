@@ -5,11 +5,26 @@ permalink: /portfolio/
 author_profile: true
 ---
 
-{% include base_path %}
-<p>Selected expository mathematics reports, directed reading projects, and mathematics education research. These are student projects, not peer-reviewed publications.</p>
-{% assign projects = site.portfolio | sort: "project_order" %}
-{% for post in projects %}
-  {% unless post.published == false %}
-    {% include archive-single.html %}
-  {% endunless %}
-{% endfor %}
+<div class="academic-collection academic-research">
+  <p class="academic-collection__intro">Selected expository mathematics reports, directed reading projects, and mathematics education research. These are student projects, not peer-reviewed publications.</p>
+  {% assign projects = site.portfolio | sort: "project_order" %}
+  {% assign project_count = projects | size %}
+  {% assign project_types = projects | map: "project_type" | uniq | size %}
+  {% assign paper_count = 0 %}
+  {% for project in projects %}
+    {% if project.paperurl %}{% assign paper_count = paper_count | plus: 1 %}{% endif %}
+  {% endfor %}
+  <p class="academic-collection__summary" aria-label="Research and writing summary">
+    <span><strong>{{ project_count }}</strong> projects</span>
+    <span><strong>{{ paper_count }}</strong> downloadable papers</span>
+    <span><strong>{{ project_types }}</strong> project categories</span>
+  </p>
+
+  <div class="academic-card-list">
+    {% for project in projects %}
+      {% unless project.published == false %}
+        {% include portfolio-card.html project=project %}
+      {% endunless %}
+    {% endfor %}
+  </div>
+</div>
