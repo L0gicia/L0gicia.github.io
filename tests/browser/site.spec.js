@@ -184,7 +184,9 @@ test("theme is applied before styled paint and persists across navigation withou
   const navMenu = page.locator("#site-nav-toggle");
   if (await navMenu.isVisible()) {
     await navMenu.click();
-    await page.locator('#site-nav-hidden-links a[href$="/talks/"]').click();
+    const mobileLinks = page.locator("#site-nav-mobile-links");
+    const linkList = await mobileLinks.isVisible() ? mobileLinks : page.locator("#site-nav-hidden-links");
+    await linkList.locator('a[href$="/talks/"]').click();
   } else {
     await page.locator('#site-nav .visible-links a[href$="/talks/"]').click();
   }
@@ -195,6 +197,131 @@ test("theme is applied before styled paint and persists across navigation withou
   const frames = await page.evaluate(() => window.__backgroundFrames || []);
   expect(frames.length).toBeGreaterThan(0);
   expect(frames.every((frame) => frame.theme === "dark" && frame.root === "rgb(71, 71, 71)" && frame.body === "rgb(71, 71, 71)"), JSON.stringify(frames)).toBe(true);
+});
+
+test("first paint keeps masthead geometry and control states stable with cold and warm assets", async ({ browser }, testInfo) => {
+  for (const width of [402, 1180]) {
+    for (const theme of ["light", "dark"]) {
+      for (const collapsed of [false, true]) {
+        const context = await browser.newContext({
+          viewport: { width, height: 874 },
+          deviceScaleFactor: testInfo.project.name === "webkit-iphone17" ? 3 : 1,
+          isMobile: testInfo.project.name === "webkit-iphone17",
+          hasTouch: testInfo.project.name === "webkit-iphone17"
+        });
+        await context.addInitScript(({ selectedTheme, sidebarCollapsed }) => {
+          try {
+            localStorage.setItem("theme", selectedTheme);
+            localStorage.setItem("profile-sidebar-collapsed", String(sidebarCollapsed));
+          } catch (error) { /* The first-paint assertions also cover unavailable storage through a separate test. */ }
+          window.__firstPaintFrames = [];
+          const sample = () => {
+            const masthead = document.querySelector(".masthead");
+            const main = document.querySelector("#main");
+            const themeButton = document.querySelector("#theme-toggle button");
+            const menuButton = document.querySelector("#site-nav-toggle");
+            const stylesheetReady = [...document.styleSheets].some((sheet) => sheet.href?.includes("/assets/css/main.css"));
+            if (stylesheetReady && masthead && main && themeButton && menuButton) {
+              const mastheadRect = masthead.getBoundingClientRect();
+              const mainRect = main.getBoundingClientRect();
+              const controlRect = (selector) => {
+                const rect = document.querySelector(selector)?.getBoundingClientRect();
+                return rect ? [rect.x, rect.y, rect.width, rect.height].map((value) => Math.round(value * 100) / 100) : null;
+              };
+              const dark = document.documentElement.getAttribute("data-theme") === "dark";
+              const menuLinks = document.querySelector("#site-nav-mobile-links");
+              const jsResource = performance.getEntriesByType("resource").find((entry) => entry.name.includes("/assets/js/main.min.js"));
+              window.__firstPaintFrames.push({
+                time: Math.round(performance.now()),
+                stylesheetReady,
+                jsLoaded: Boolean(jsResource && jsResource.responseEnd > 0),
+                bodyPadding: parseFloat(getComputedStyle(document.body).paddingTop),
+                mastheadHeight: mastheadRect.height,
+                mastheadBottom: mastheadRect.bottom,
+                mainTop: mainRect.top,
+                theme: dark ? "dark" : "light",
+                themePressed: themeButton.getAttribute("aria-pressed"),
+                themeLabel: themeButton.getAttribute("aria-label"),
+                sunDisplay: getComputedStyle(document.querySelector("#theme-icon-sun")).display,
+                moonDisplay: getComputedStyle(document.querySelector("#theme-icon-moon")).display,
+                profileExpanded: document.querySelector("#profile-sidebar-toggle button")?.getAttribute("aria-expanded"),
+                menuDisplay: getComputedStyle(menuButton).display,
+                menuExpanded: menuButton.getAttribute("aria-expanded"),
+                mobileMenuHidden: menuLinks.classList.contains("hidden"),
+                mobileMenuLinkCount: menuLinks.querySelectorAll("a").length,
+                visibleHeaderItems: [...document.querySelectorAll("#site-nav .visible-links > li")]
+                  .filter((item) => getComputedStyle(item).display !== "none").length,
+                menuButtonRect: controlRect("#site-nav-toggle"),
+                profileButtonRect: controlRect("#profile-sidebar-toggle button"),
+                themeButtonRect: controlRect("#theme-toggle button")
+              });
+            }
+            if (window.__firstPaintFrames.length < 100) requestAnimationFrame(sample);
+          };
+          requestAnimationFrame(sample);
+        }, { selectedTheme: theme, sidebarCollapsed: collapsed });
+
+        const page = await context.newPage();
+        const delayMainStyles = async (route) => {
+          await new Promise((resolve) => setTimeout(resolve, 350));
+          await route.continue();
+        };
+        const delayMainScript = async (route) => {
+          await new Promise((resolve) => setTimeout(resolve, 900));
+          await route.continue();
+        };
+        const delayIconFont = async (route) => {
+          await new Promise((resolve) => setTimeout(resolve, 700));
+          await route.continue();
+        };
+        await page.route("**/assets/css/main.css*", delayMainStyles);
+        await page.route("**/assets/js/main.min.js*", delayMainScript);
+        await page.route("**/assets/webfonts/*", delayIconFont);
+
+        await page.goto("/", { waitUntil: "load" });
+        await page.waitForFunction(() => window.__firstPaintFrames?.length >= 90);
+        const coldFrames = await page.evaluate(() => window.__firstPaintFrames);
+        const preScriptFrames = coldFrames.filter((frame) => !frame.jsLoaded);
+        expect(preScriptFrames.length, `${width}px ${theme} sidebar=${collapsed}: cold pre-script frames`).toBeGreaterThan(0);
+
+        await page.unroute("**/assets/css/main.css*", delayMainStyles);
+        await page.unroute("**/assets/js/main.min.js*", delayMainScript);
+        await page.unroute("**/assets/webfonts/*", delayIconFont);
+        // Prime the same deployment-versioned assets in this browser context,
+        // then capture a second navigation with the ordinary warm HTTP cache.
+        await page.goto("/talks/", { waitUntil: "load" });
+        await page.goto("/teaching/", { waitUntil: "load" });
+        await page.waitForFunction(() => window.__firstPaintFrames?.length >= 90);
+        const warmFrames = await page.evaluate(() => window.__firstPaintFrames);
+
+        for (const [cacheState, frames] of [["cold", coldFrames], ["warm", warmFrames]]) {
+          expect(frames.length, `${cacheState} ${width}px ${theme} sidebar=${collapsed} frames`).toBeGreaterThanOrEqual(90);
+          const first = frames[0];
+          for (const frame of frames) {
+            expect(Math.abs(frame.bodyPadding - frame.mastheadHeight), `${cacheState} reserved masthead height`).toBeLessThanOrEqual(0.5);
+            expect(Math.abs(frame.mainTop - first.mainTop), `${cacheState} main top shift`).toBeLessThanOrEqual(0.5);
+            expect(frame.theme, `${cacheState} initialized theme`).toBe(theme);
+            expect(frame.themePressed, `${cacheState} theme button state`).toBe(theme === "dark" ? "true" : "false");
+            expect(frame.themeLabel, `${cacheState} theme button label`).toBe(theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+            expect(frame.sunDisplay, `${cacheState} sun glyph`).toBe(theme === "dark" ? "none" : "block");
+            expect(frame.moonDisplay, `${cacheState} moon glyph`).toBe(theme === "dark" ? "block" : "none");
+            expect(frame.profileExpanded, `${cacheState} restored profile control`).toBe(collapsed ? "false" : "true");
+            expect(frame.menuExpanded, `${cacheState} menu starts closed`).toBe("false");
+            if (width <= 600) {
+              expect(frame.menuDisplay, `${cacheState} mobile hamburger`).not.toBe("none");
+              expect(frame.mobileMenuHidden, `${cacheState} mobile menu starts closed`).toBe(true);
+              expect(frame.mobileMenuLinkCount, `${cacheState} mobile destinations exist before JS`).toBe(primaryRoutes.length + 1);
+              expect(frame.visibleHeaderItems, `${cacheState} header keeps only the site label visible`).toBe(1);
+            }
+          }
+          const geometry = (frame) => [frame.mastheadHeight, frame.mastheadBottom, frame.menuButtonRect, frame.profileButtonRect, frame.themeButtonRect];
+          expect(frames.map(geometry), `${cacheState} ${width}px masthead controls remain stationary`).toEqual(Array(frames.length).fill(geometry(first)));
+        }
+
+        await context.close();
+      }
+    }
+  }
 });
 
 test("profile sidebar preference and theme preference persist and can be changed independently", async ({ page }, testInfo) => {
@@ -236,12 +363,12 @@ test("mobile menu opens from a touch or pointer, exposes every primary page, and
   await clickControl(page, menuButton, testInfo);
   await expect(menuButton).toHaveAttribute("aria-expanded", "true");
   for (const route of primaryRoutes) {
-    const hiddenLink = page.locator(`#site-nav-hidden-links a[href$="${route}"]`);
+    const hiddenLink = page.locator(`#site-nav-mobile-links a[href$="${route}"]`);
     const visibleLink = page.locator(`#site-nav .visible-links a[href$="${route}"]`);
     const reachable = (await hiddenLink.count()) > 0 ? hiddenLink : visibleLink;
     await expect(reachable, `${route} reachable from mobile navigation`).toBeVisible();
   }
-  await page.locator('#site-nav-hidden-links a[href$="/talks/"]').click();
+  await page.locator('#site-nav-mobile-links a[href$="/talks/"]').click();
   await expect(page).toHaveURL(/\/talks\/$/);
   await expect(menuButton).toHaveAttribute("aria-expanded", "false");
 });
@@ -287,7 +414,7 @@ test("keyboard users can reach and open navigation with visible focus", async ({
   expect(parseFloat(focusStyle.width)).toBeGreaterThanOrEqual(3);
   await page.keyboard.press("Enter");
   await expect(menu).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator("#site-nav-hidden-links a").first()).toBeVisible();
+  await expect(page.locator("#site-nav-mobile-links a").first()).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(menu).toHaveAttribute("aria-expanded", "false");
   await expect(menu).toBeFocused();
@@ -300,12 +427,36 @@ test("reduced-motion preference suppresses initial motion and smooth scrolling",
     scroll: getComputedStyle(document.documentElement).scrollBehavior,
     mastheadAnimation: getComputedStyle(document.querySelector(".masthead")).animationDuration,
     contentAnimation: getComputedStyle(document.querySelector("#main")).animationDuration,
-    footerAnimation: getComputedStyle(document.querySelector(".page__footer")).animationDuration
+    footerAnimation: getComputedStyle(document.querySelector(".page__footer")).animationDuration,
+    sidebarTransition: getComputedStyle(document.querySelector("#main > .profile-sidebar")).transitionDuration,
+    cardTransition: getComputedStyle(document.querySelector(".academic-card-list")).transitionDuration
   }));
   expect(motion.scroll).toBe("auto");
-  for (const duration of [motion.mastheadAnimation, motion.contentAnimation, motion.footerAnimation]) {
+  for (const duration of [motion.mastheadAnimation, motion.contentAnimation, motion.footerAnimation, motion.sidebarTransition, motion.cardTransition]) {
     expect(parseFloat(duration)).toBeLessThanOrEqual(0.00001);
   }
+});
+
+test("sidebar and academic grid transitions are short and motion-preference aware", async ({ page }) => {
+  await page.setViewportSize({ width: 1180, height: 900 });
+  await page.goto("/teaching/");
+  const transitionDurations = await page.evaluate(() => ({
+    layout: getComputedStyle(document.querySelector("#main")).transitionDuration,
+    sidebar: getComputedStyle(document.querySelector("#main > .profile-sidebar")).transitionDuration,
+    cards: getComputedStyle(document.querySelector(".teaching-timeline")).transitionDuration
+  }));
+  for (const duration of Object.values(transitionDurations)) {
+    expect(parseFloat(duration), JSON.stringify(transitionDurations)).toBeGreaterThanOrEqual(0.18);
+    expect(parseFloat(duration), JSON.stringify(transitionDurations)).toBeLessThanOrEqual(0.22);
+  }
+  const mainContent = page.locator("#main > .page, #main > .archive").first();
+  const contentWidthBefore = await mainContent.evaluate((element) => element.getBoundingClientRect().width);
+  await page.locator("#profile-sidebar-toggle button").click();
+  await expect(page.locator("html")).toHaveClass(/profile-sidebar-collapsed/);
+  await expect(page.locator("#main > .profile-sidebar")).toBeHidden();
+  const contentWidthAfter = await mainContent.evaluate((element) => element.getBoundingClientRect().width);
+  expect(contentWidthAfter).toBeGreaterThan(contentWidthBefore);
+  expect(await page.locator("#main > .profile-sidebar").evaluate((element) => element.getBoundingClientRect().width)).toBeLessThanOrEqual(0.5);
 });
 
 test("WCAG 2.2 AA accessibility and contrast checks pass on primary pages in both themes", async ({ page }) => {

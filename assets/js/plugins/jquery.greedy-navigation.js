@@ -9,6 +9,7 @@ var $nav = $('#site-nav');
 var $btn = $('#site-nav-toggle');
 var $vlinks = $('#site-nav .visible-links');
 var $hlinks = $('#site-nav-hidden-links');
+var $mobileLinks = $('#site-nav-mobile-links');
 var $toolbar = $('#masthead-toolbar');
 
 var breaks = [];
@@ -25,15 +26,31 @@ function visibleLinkContentWidth() {
   return $vlinks[0] ? $vlinks[0].scrollWidth : 0;
 }
 
+function usesMobileMenu() {
+  return window.matchMedia('(max-width: 600px)').matches;
+}
+
 function setMenuOpen(open) {
-  $hlinks.toggleClass('hidden', !open);
-  $hlinks.attr('aria-hidden', String(!open));
+  var mobileMenu = usesMobileMenu();
+  $hlinks.toggleClass('hidden', mobileMenu || !open);
+  $hlinks.attr('aria-hidden', String(mobileMenu || !open));
+  $mobileLinks.toggleClass('hidden', !mobileMenu || !open);
+  $mobileLinks.attr('aria-hidden', String(!mobileMenu || !open));
   $btn.toggleClass('close', open);
   $btn.attr('aria-expanded', String(open));
   $btn.attr('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
 }
 
 function updateNav() {
+  // Mobile links are rendered from navigation data in the HTML. Keep them in
+  // place and avoid measuring/moving links after the browser has painted.
+  if (usesMobileMenu()) {
+    $btn.removeClass('hidden');
+    $btn.attr('count', $mobileLinks.children().length);
+    setMenuOpen(false);
+    return;
+  }
+
   var availableSpace = availableNavSpace();
 
   // Move lowest-priority navigation links into the toolbar dropdown.
@@ -58,14 +75,6 @@ function updateNav() {
 
   $btn.attr('count', breaks.length);
 
-  // Recompute the content offset when navigation wraps or the viewport changes.
-  var mastheadHeight = $('.masthead').height();
-  $('body').css('padding-top', mastheadHeight + 'px');
-  if ($('.author__urls-wrapper button').is(':visible')) {
-    $('.sidebar').css('padding-top', '');
-  } else {
-    $('.sidebar').css('padding-top', mastheadHeight + 'px');
-  }
 }
 
 $(window).on('resize', updateNav);
@@ -74,15 +83,16 @@ if (screen.orientation && typeof screen.orientation.addEventListener === 'functi
 }
 
 $btn.on('click', function () {
-  setMenuOpen($hlinks.hasClass('hidden'));
+  var $activeMenu = usesMobileMenu() ? $mobileLinks : $hlinks;
+  setMenuOpen($activeMenu.hasClass('hidden'));
 });
 
-$hlinks.on('click', 'a', function () {
+$hlinks.add($mobileLinks).on('click', 'a', function () {
   setMenuOpen(false);
 });
 
 $(document).on('keydown', function (event) {
-  if (event.key === 'Escape' && !$hlinks.hasClass('hidden')) {
+  if (event.key === 'Escape' && (!$hlinks.hasClass('hidden') || !$mobileLinks.hasClass('hidden'))) {
     setMenuOpen(false);
     $btn.trigger('focus');
   }
