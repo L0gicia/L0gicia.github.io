@@ -1,0 +1,86 @@
+[
+  {
+    "page": "home",
+    "path": "/",
+    "view": "desktop",
+    "height": 1971,
+    "width": 1180
+  },
+  {
+    "page": "home",
+    "path": "/",
+    "view": "phone",
+    "height": 2590,
+    "width": 375
+  },
+  {
+    "page": "research",
+    "path": "/portfolio/",
+    "view": "desktop",
+    "height": 1288,
+    "width": 1180
+  },
+  {
+    "page": "research",
+    "path": "/portfolio/",
+    "view": "phone",
+    "height": 1776,
+    "width": 375
+  },
+  {
+    "page": "coursework",
+    "path": "/coursework/",
+    "view": "desktop",
+    "height": 2459,
+    "width": 1180
+  },
+  {
+    "page": "coursework",
+    "path": "/coursework/",
+    "view": "phone",
+    "height": 2856,
+    "width": 375
+  },
+  {
+    "page": "cv",
+    "path": "/cv/",
+    "view": "desktop",
+    "height": 2480,
+    "width": 1180
+  },
+  {
+    "page": "cv",
+    "path": "/cv/",
+    "view": "phone",
+    "height": 3354,
+    "width": 375
+  },
+  {
+    "page": "talks",
+    "path": "/talks/",
+    "view": "desktop",
+    "height": 922,
+    "width": 1180
+  },
+  {
+    "page": "talks",
+    "path": "/talks/",
+    "view": "phone",
+    "height": 996,
+    "width": 375
+  },
+  {
+    "page": "teaching",
+    "path": "/teaching/",
+    "view": "desktop",
+    "height": 1513,
+    "width": 1180
+  },
+  {
+    "page": "teaching",
+    "path": "/teaching/",
+    "view": "phone",
+    "height": 1916,
+    "width": 375
+  }
+]

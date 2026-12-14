@@ -2,26 +2,18 @@
 
 ## Current State
 
-- Latest `master`: `6e6433f4a73d74b63c9fe96bd755911783a04f45` (December 14, 2026).
-- Latest merged PR: [#6, Talks and Teaching redesign](https://github.com/L0gicia/L0gicia.github.io/pull/6).
-- Active review PR: [#7, academic page redesign and shared project context](https://github.com/L0gicia/L0gicia.github.io/pull/7), implementation commit `61efdf0`. Awaiting user review; not merged.
-- Production: latest master deployment run [49219336605](https://github.com/L0gicia/L0gicia.github.io/actions/runs/49219336605) succeeded. PR #7 changes are not deployed.
+- Latest `master`: `6e6433f4a73d74b63c9fe96bd755911783a04f45`.
+- Latest merged PR: [#6, Talks and Teaching redesign](https://github.com/L0gicia/L0gicia.github.io/pull/6). [PR #7](https://github.com/L0gicia/L0gicia.github.io/pull/7) remains open for SITE-007 and shared context.
+- SITE-008 is implemented on `site-008-compactness`, stacked on PR #7 because it refines the unmerged academic page redesign. PR #8 is to be opened for review; neither branch is deployed.
+- Production remains at the latest master deployment. No PDF CV changes were made.
 
-## Completed in PR #7
+## SITE-008 Changes and Validation
 
-- Redesigned the homepage, Research & Writing showcase, Coursework dashboard, and web CV using the Talks/Teaching academic card system. Kept Talks and Teaching content intact.
-- Preserved portfolio order and displayed dates: December 13, 2026; August 20, 2026; August 29, 2026.
-- Corrected independent-study source references to Kenneth Kunen and Thomas Jech. Classified only MATH 236 as planned graduate mathematics; MATH 110 and MATH H185 are upper-division. Rebuilt the synchronized PDF CV.
-- Added accessible theme, mobile navigation, and Follow controls; retained AcademicPages attribution. Added the exact AI assistance disclosure to the footer and AGENTS.md.
-
-## Validation
-
-- Strict production Jekyll build passed; AGENTS.md and docs/ are excluded from output.
-- GitHub Jekyll build check [49225663630](https://github.com/L0gicia/L0gicia.github.io/actions/runs/49225663630) passed for implementation commit `61efdf0`.
-- Internal-link check passed: 648 local links/assets across 28 generated HTML pages.
-- Playwright checked 11 pages (including Talks, Teaching, 404, and sitemap) at 9 widths in light and dark themes (198 combinations): no horizontal overflow, sidebar/footer overlap, or clipped profile links. Publication dates, filters (including reset and no-JavaScript visibility), keyboard controls, profile links, and the CV PDF response passed.
-- `npm run build:js` passed. Compiled PDF CV is two pages and both pages were visually inspected. Captured 16 review screenshots in `.github/review-screenshots/`.
+- Coursework now uses one compact card for each of six categories, with 17 filterable course/study rows. Research cards use inline metadata and resource links; full project pages remain intact. Homepage focus/navigation and web CV entries are more compact. Talks and Teaching retain their layouts with reduced spacing.
+- At matching 1180×900 and 375×812 viewports, combined document heights across the homepage, Research & Writing, Coursework, web CV, Talks, and Teaching decreased from 34,868px to 24,121px (30.8%): desktop 32.4%, phone 29.5%. Before/after screenshots and height JSON are in `.github/review-screenshots/site-008/`.
+- A strict local Jekyll build passed after the final filter styling fix. The production-config build had passed before that CSS-only fix; a final Docker rerun was blocked when the container's separate Docker storage filled during image setup. Internal-link validation checked 648 links/assets across 28 pages with no errors, and generated documentation exclusions remain effective.
+- Playwright checked 11 pages at 9 widths in both themes (198 combinations), with no overflow, content/sidebar overlap, footer overlap, or clipped text. Coursework categories/rows, filter/reset behavior, no-JavaScript visibility, exact publication dates, keyboard controls, profile links, and all four PDF responses passed.
 
 ## Outstanding
 
-- SITE-007 and OPS-001: awaiting user review of PR #7. Do not merge or report PR changes as live until approved. A live visual check is pending deployment after approval.
+- SITE-007/OPS-001 await review of PR #7. SITE-008 needs PR #8 submitted and user review. Do not merge or describe these changes as live until approved.
