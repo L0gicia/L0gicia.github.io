@@ -27,6 +27,11 @@ body {
   }
 }
 
+:focus-visible {
+  outline: 3px solid var(--global-focus-color, var(--global-link-color));
+  outline-offset: 3px;
+}
+
 /* Apply theme and show content immediately, without entrance animation flashes. */
 html.no-intro .masthead,
 html.no-intro .breadcrumbs,

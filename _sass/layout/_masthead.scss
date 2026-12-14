@@ -59,8 +59,8 @@
 
 #profile-sidebar-toggle button:hover { color: var(--global-masthead-link-color-hover); }
 #profile-sidebar-toggle button:focus-visible {
-  outline: 2px solid var(--global-link-color);
-  outline-offset: 2px;
+  outline: 3px solid var(--global-focus-color, var(--global-link-color));
+  outline-offset: 3px;
 }
 
 .masthead__menu {
@@ -120,13 +120,73 @@
   &:hover { color: var(--global-masthead-link-color-hover); }
 
   &:focus-visible {
-    outline: 2px solid var(--global-link-color);
-    outline-offset: 2px;
+    outline: 3px solid var(--global-focus-color, var(--global-link-color));
+    outline-offset: 3px;
   }
 }
 
 .masthead__control--profile { gap: 0.35rem; }
 .masthead__control--theme i { font-size: 1rem; }
+
+.masthead__fallback-nav { display: none; }
+
+@media (max-width: 600px) {
+  html.no-js .masthead__fallback-nav {
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+
+  html.no-js .masthead__fallback-nav summary {
+    display: flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.65rem;
+    border: 1px solid var(--global-border-color);
+    border-radius: $border-radius;
+    color: var(--global-masthead-link-color);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  html.no-js .masthead__fallback-nav summary::-webkit-details-marker { display: none; }
+  html.no-js .masthead__fallback-nav summary:focus-visible {
+    outline: 3px solid var(--global-focus-color, var(--global-link-color));
+    outline-offset: 3px;
+  }
+
+  html.no-js .masthead__fallback-nav > ul {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: 0;
+    z-index: 35;
+    width: max-content;
+    min-width: 12rem;
+    max-width: calc(100vw - 1rem);
+    max-height: calc(100vh - 5rem);
+    overflow: auto;
+    margin: 0;
+    padding: 0.35rem;
+    border: 1px solid var(--global-border-color);
+    border-radius: $border-radius;
+    background: var(--global-bg-color);
+    box-shadow: 0 0 10px rgba(#000, 0.25);
+    list-style: none;
+  }
+
+  html.no-js .masthead__fallback-nav a {
+    display: block;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.8rem;
+    color: var(--global-masthead-link-color);
+  }
+
+  html.no-js .greedy-nav .visible-links,
+  html.no-js .masthead__toolbar { display: none; }
+}
 
 .masthead__menu-item.selected a {
   color: var(--global-text-color);

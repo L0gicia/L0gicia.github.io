@@ -3,7 +3,7 @@
 **Audit date:** 2026-12-14  
 **Production source:** `master` at `510fecbd32ac48dd95799247ee182d9fd9f57591` (PR #11 merged)  
 **Live site:** [https://l0gicia.github.io/](https://l0gicia.github.io/)  
-**Scope:** Inspection and testing only. No website behavior or content was changed. Findings are presented for approval before substantial corrections.
+**Scope:** Initial inspection followed by user-authorized targeted corrections. The changes below preserve privacy practices, analytics settings, academic content, the PDF CV, and the current site design.
 
 ## Confirmed Defects
 
@@ -43,4 +43,10 @@
 
 ## Approval Boundary
 
-No implementation corrections are included. Contrast, storage failure, no-JavaScript mobile navigation, privacy-copy accuracy, and CI coverage findings are submitted for prioritization. Privacy practices/integrations, production dependencies, CI/deployment changes affecting security, and academic/CV facts remain subject to the approvals defined in `AGENTS.md`.
+The user authorized targeted corrections to the six confirmed defects and theme-color metadata, pinned test tooling, and quality/browser CI. Deferred items remain outside this task: PDF tagging, shared academic-data migration, production dependency optimization, architectural refactoring, and changes to privacy practices, analytics, external integrations, or academic/CV facts.
+
+## Authorized Correction Status (2026-12-14)
+
+Implementation is prepared on PR #13 for review and has not been merged. Light/dark text and focus colors now use higher contrast tokens; keyboard focus is more prominent; localStorage reads and writes are guarded; native `<details>` provides a no-JavaScript mobile navigation fallback; privacy copy now describes the configured Google Analytics 4 and GitHub Pages behavior without enabling, disabling, or otherwise changing services; theme-color metadata uses valid literal values and follows the selected theme. A pinned Playwright/Axe browser suite and GitHub Actions quality/browser jobs cover content validation, generated internal links, compiled JavaScript consistency, strict Jekyll builds, responsive controls, filters, keyboard operation, theme initialization, storage exceptions, reduced motion, and WCAG 2.2 AA checks.
+
+Local verification on this Codex host: strict production Jekyll build passed; content validation passed (21 unique permalinks, 4 local PDFs, coursework status and CV course-code checks); JavaScript bundle consistency passed; generated link validation found 804 valid local references across 28 pages; Chromium Playwright passed 10 tests including responsive routes/widths, JavaScript-disabled navigation, localStorage failure handling, theme/back-forward behavior, filters, reduced motion, keyboard focus, and Axe WCAG 2.2 AA checks. `npx playwright install --with-deps chromium firefox webkit` could not install Linux system packages because this task environment cannot authenticate as root (`su: Authentication failure`). Chromium runs locally. WebKit lacks GTK/graphics libraries; Firefox launch was not confirmed after a hung launch probe. Hosted cross-engine CI and real iPhone testing remain outstanding; emulation is not a real-device result.

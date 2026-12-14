@@ -209,10 +209,10 @@
 }
 
 html[data-theme="dark"] .academic-button--primary {
-  color: #171717;
+  color: #ffffff;
 
   &:hover {
-    color: #171717;
+    color: #ffffff;
   }
 }
 
@@ -476,7 +476,7 @@ html[data-theme="dark"] .academic-button--primary {
 .academic-home__intro { padding: 1.1em 1.25em; }
 .academic-home__intro > p:not(.academic-card__eyebrow) { margin-bottom: 0.55em; }
 .academic-home__focus-inline { font-size: 0.9em !important; line-height: 1.45 !important; }
-.academic-home__focus-inline strong { color: var(--global-base-color); }
+.academic-home__focus-inline strong { color: var(--global-link-color); }
 .academic-home__navigation,
 .academic-home__highlights,
 .academic-home__projects,

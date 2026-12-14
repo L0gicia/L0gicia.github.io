@@ -71,7 +71,11 @@
 ## Validation
 
 - Run the strict Jekyll build.
-- Run internal-link validation.
+- Run `npm run validate:content`, `npm run check:js`, and `npm run validate:links` after installing pinned npm dependencies with `npm ci`.
+- For browser or accessibility changes, run `npm run test:browser` against the locally generated site.
+- The browser regression suite must run Chromium, WebKit, and Firefox. Do not skip an engine to make CI pass; a browser launch or assertion failure must fail the job.
+- Keep the iPhone 17-sized WebKit project at 402×874 CSS pixels, DPR 3, with touch enabled. This emulation does not establish real-device compatibility.
+- Keep regression coverage for JavaScript-disabled mobile navigation, storage exceptions, theme and theme-color initialization, bright-frame sampling, sidebar controls and saved preference, pointer/touch controls, mobile page destinations, back/forward state, coursework filters, keyboard focus, responsive widths, reduced motion, and WCAG 2.2 AA contrast/accessibility checks.
 - For visual changes, test appropriate desktop and mobile viewports.
 - For navigation or asset changes, confirm functional navigation, versioned asset URLs, and deployed asset contents after deployment.
 - Mobile compatibility requires WebKit testing at an iPhone-sized viewport; Chromium results alone are insufficient.
@@ -80,6 +84,13 @@
 - Verify the specific requested outcomes, not just successful compilation.
 - Never claim a test passed unless it was performed.
 - Clearly distinguish local testing from live website testing.
+
+## Browser Test Environment Setup
+
+- Use exact pinned versions of Playwright and `@axe-core/playwright` from `package-lock.json`; install with `npm ci`.
+- The reproducible browser setup command is `bash scripts/setup_browser_tests.sh` (also exposed as `npm run setup:browsers`). It runs `npx playwright install --with-deps chromium firefox webkit` to install browser binaries and Linux system libraries.
+- Codex environments running browser tests must execute this setup command after checkout with system-package installation privileges. If Playwright reports missing Linux libraries, repair the environment setup and rerun the command; do not silently omit WebKit or Firefox.
+- GitHub Actions installs all three engines and their Linux dependencies on a supported Ubuntu hosted runner before browser tests.
 
 ## Deployment
 
