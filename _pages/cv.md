@@ -40,7 +40,7 @@ Number theory, model theory, set theory, and connections between number theory a
 
 ## Selected mathematics coursework
 
-- Fall 2026 and earlier: MATH H104 (Honors Analysis), H113 (Honors Abstract Algebra), 125A (Mathematical Logic), W128A (Numerical Analysis).
+- Fall 2026 and earlier: MATH H104 (Honors Analysis), H113 (Honors Abstract Algebra), 125A (Mathematical Logic), MATH 128A (Numerical Analysis).
 - Planned Spring 2027: MATH 236 (Graduate Metamathematics of Set Theory), H185 (Honors Complex Analysis), 110 (Abstract Linear Algebra).
 
 See the [full coursework page](/coursework/) for mathematics education courses, lower-division coursework, and independent study.
