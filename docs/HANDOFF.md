@@ -4,7 +4,7 @@
 
 - Latest `master`: `2215406926da75c7aeead9dfd8154e00015cea84` (PR #13 merged). Latest confirmed deployment run `49367856601` succeeded.
 - PR #14 (`site/teaching-responsive-grid`) remains open for SITE-012. Its hosted run passed 46 checks and failed two pre-existing browser assertions; do not merge until the review is resolved and the user approves.
-- ARCH-001 is in review on PR #15 (`maintenance/academic-data-cv-generator`, head `5a346c1`), branched from current `master`. This work is separate from PR #14 and is not deployed.
+- ARCH-001 is in review on PR #15 (`maintenance/academic-data-cv-generator`), branched from current `master`. This work is separate from PR #14 and is not deployed.
 - GitHub Pages currently reports `build_type: legacy` with `master` as source. The new Actions publisher is under review; switch the Pages source to GitHub Actions after approval and merge before expecting it to publish.
 
 ## ARCH-001 Work
@@ -16,9 +16,10 @@
 ## Validation
 
 - Generated LaTeX consistency, shared-data checks, LaTeX compilation, PDF text parity, and `npm run check:js` passed locally. The two-page PDF was rendered and visually inspected.
-- Local strict Jekyll build, Ruby content validation, internal-link validation, and browser suite could not run because this environment has no Ruby, Bundler, or Jekyll executable. The GitHub Actions checks are configured to run them after the PR opens.
+- Hosted quality job passed `npm run validate:content`, JavaScript bundle check, LaTeX/PDF consistency, strict Jekyll build, and internal-link validation in run `49379305580`.
+- The same run's cross-browser job is still installing Playwright browser binaries and system dependencies; its browser assertions have not completed. Local Ruby/Jekyll validation could not run because this environment has no Ruby, Bundler, or Jekyll executable.
 - Real iPhone testing remains outstanding. PR #14’s hosted Firefox/WebKit failures and environment limitations remain tracked under AUDIT-001/SITE-012.
 
 ## Next Step
 
-Review PR #15, resolve its hosted checks, and wait for user approval before merging. Do not change the Pages publishing source while the PR is under review.
+Review PR #15 and wait for the cross-browser check and user approval before merging. Do not change the Pages publishing source while the PR is under review.
