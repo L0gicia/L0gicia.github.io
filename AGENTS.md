@@ -45,6 +45,12 @@
 - Make targeted changes instead of unnecessary rewrites.
 - Preserve existing URLs and original academic PDFs.
 - Prefer reusable Liquid templates, structured YAML metadata, and scoped SCSS.
+- Before adding a page or component, read `docs/DESIGN_SYSTEM.md` and `docs/FUTURE_SECTIONS.md`; reuse or compose an existing component before adding section-specific CSS, JavaScript, or markup patterns.
+- Keep semantic tokens in `_sass/design-system/_tokens.scss`, palette values in `_sass/theme/`, and responsive breakpoints in `_sass/_themes.scss`. Do not add parallel token scales. Remove legacy styling only after usage and visual/browser checks prove it is obsolete.
+- Use the active section registry and generic `academic_records` collection for future sections. Navigation links and homepage cards are generated from active registry entries plus page metadata. Keep inactive sections and synthetic style-guide fixtures out of production output.
+- Preserve canonical public URLs. A requested route change must retain a permanent `redirect_from` alias, preserve referenced PDFs, update internal links, and verify old/new URLs after build and deployment. See `docs/FUTURE_SECTIONS.md`.
+- Academic records that evolve from projects to preprints and publications should keep a stable `work_id` and record stage history in one canonical record where practical. Do not duplicate the work across sections; use `section_ids` for multiple views.
+- For mathematical writing, use the shared macros and conventions in `docs/MATH_WRITING.md`; avoid section-specific math styling and preserve accessible explanatory prose.
 - Do not modify unrelated content.
 - Use Git diffs to minimize context usage.
 - Follow `CONTENT_GUIDE.md` and its templates for ordinary content additions; they should not require HTML, CSS, JavaScript, or layout-template edits.
@@ -53,7 +59,7 @@
 - Keep web CV markup in `_pages/cv.md` and PDF formatting in `scripts/templates/cv.tex.template`; update source facts rather than copying them into either presentation. Generate the LaTeX and PDF with `npm run build:cv`, then visually inspect the PDF. Use balanced `$...$` or `\\(...\\)` for intentional LaTeX math in shared prose; ordinary text is escaped by the generator.
 - Run `npm run check:cv` and `npm run validate:content` to confirm generated LaTeX, compiled PDF text, and selected course codes remain synchronized. CI must compile and check the PDF; production deployment must regenerate the PDF before the Jekyll site artifact is created.
 - Local CV generation uses Python 3.12 plus `python3 -m pip install -r requirements-cv.txt`, `pdflatex`, and `pdftotext`. On Ubuntu, install the TeX/PDF tools with `sudo apt-get install --no-install-recommends lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended poppler-utils`.
-- Do not undertake additional structured-data migration without presenting the approach for approval.
+- The shared academic-data and CV-generation architecture is approved. Any substantially different schema migration, generated routing system, custom Jekyll plugin, or framework change still requires a proposal and approval.
 - Do not renumber existing portfolio entries when adding one; preserve the current display order and follow the ordering guidance in `CONTENT_GUIDE.md`.
 
 ## Asset Caching and Browser Compatibility
@@ -152,6 +158,7 @@
 
 - At the beginning of relevant tasks, read `AGENTS.md`, `docs/TASKS.md`, and `docs/HANDOFF.md`.
 - Read only additional files needed for the current task.
+- Check `docs/FUTURE_SECTIONS.md` before proposing or adding an academic section.
 - Do not repeatedly summarize permanent instructions.
 - Keep implementation reports concise.
 - Record changes and test outcomes in `docs/HANDOFF.md`.

@@ -1,0 +1,15 @@
+{% assign records = include.records %}
+{% if records.size > 0 %}
+  <ol class="academic-publication-list">
+    {% for record in records %}
+      <li class="academic-publication-list__item">
+        <h2 class="academic-card__title"><a href="{{ record.url | relative_url }}">{{ record.title | escape }}</a></h2>
+        {% include academic/record-meta.html record=record %}
+        {% if record.summary or record.excerpt %}<p>{{ record.summary | default: record.excerpt | markdownify | strip_html | strip_newlines | escape }}</p>{% endif %}
+        {% include academic/resources.html resources=record.resources title=record.title %}
+      </li>
+    {% endfor %}
+  </ol>
+{% else %}
+  {% include academic/empty-state.html title=include.empty_title message=include.empty_message %}
+{% endif %}

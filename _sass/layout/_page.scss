@@ -89,14 +89,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #main { transition: grid-template-columns 200ms ease, column-gap 200ms ease; }
+  #main { transition: grid-template-columns var(--motion-standard) var(--motion-ease), column-gap var(--motion-standard) var(--motion-ease); }
   #main > .profile-sidebar {
-    transition: width 200ms ease, opacity 200ms ease, max-width 200ms ease,
-      padding 200ms ease, border-width 200ms ease, margin 200ms ease, visibility 0s linear 0s;
+    transition: width var(--motion-standard) var(--motion-ease), opacity var(--motion-standard) var(--motion-ease), max-width var(--motion-standard) var(--motion-ease),
+      padding var(--motion-standard) var(--motion-ease), border-width var(--motion-standard) var(--motion-ease), margin var(--motion-standard) var(--motion-ease), visibility 0s linear 0s;
   }
   html.profile-sidebar-collapsed #main > .profile-sidebar {
-    transition: width 200ms ease, opacity 200ms ease, max-width 200ms ease,
-      padding 200ms ease, border-width 200ms ease, margin 200ms ease, visibility 0s linear 200ms;
+    transition: width var(--motion-standard) var(--motion-ease), opacity var(--motion-standard) var(--motion-ease), max-width var(--motion-standard) var(--motion-ease),
+      padding var(--motion-standard) var(--motion-ease), border-width var(--motion-standard) var(--motion-ease), margin var(--motion-standard) var(--motion-ease), visibility 0s linear var(--motion-standard);
   }
 }
 
@@ -135,8 +135,8 @@
 }
 
 .page__lead {
-  font-family: $global-font-family;
-  font-size: $type-size-4;
+  font-family: var(--font-body);
+  font-size: var(--type-lg);
 }
 
 .page__content {
@@ -150,7 +150,7 @@
 
   h2 {
     padding-bottom: 0.5em;
-    border-bottom: 1px solid var(--global-border-color);
+    border-bottom: 1px solid var(--color-border);
   }
 
   p, li, dl {
@@ -184,18 +184,18 @@
 
   dt {
     margin-top: 1em;
-    font-family: $sans-serif;
+    font-family: var(--font-body);
     font-weight: bold;
   }
 
   dd {
     margin-left: 1em;
-    font-family: $sans-serif;
-    font-size: $type-size-6;
+    font-family: var(--font-body);
+    font-size: var(--type-sm);
   }
 
   .small {
-    font-size: $type-size-6;
+    font-size: var(--type-sm);
   }
 
   /* blockquote citations */
@@ -249,10 +249,10 @@
     }
 
     .page__title {
-      font-size: $type-size-2;
+      font-size: var(--type-2xl);
 
       @include breakpoint($small) {
-        font-size: $type-size-1;
+        font-size: var(--type-3xl);
       }
     }
   }
@@ -271,13 +271,13 @@
   margin: 0 auto;
   padding: 2px 5px;
   color: #fff;
-  font-family: $caption-font-family;
-  font-size: $type-size-7;
+  font-family: var(--font-reading);
+  font-size: var(--type-xs);
   background: #000;
   text-align: right;
   z-index: 5;
   opacity: 0.5;
-  border-radius: $border-radius 0 $border-radius 0;
+  border-radius: var(--radius-control) 0 var(--radius-control) 0;
 
   @include breakpoint($large) {
     padding: 5px 10px;
@@ -296,7 +296,7 @@
 .page__share {
   margin-top: 2em;
   padding-top: 1em;
-  border-top: 1px solid var(--global-border-color);
+  border-top: 1px solid var(--color-border);
 
   @include breakpoint(max-width $small) {
     .btn span {
@@ -314,7 +314,7 @@
 
 .page__share-title {
   margin-bottom: 10px;
-  font-size: $type-size-6;
+  font-size: var(--type-sm);
   text-transform: uppercase;
 }
 
@@ -325,9 +325,9 @@
 
 .page__meta {
   margin-top: 2em;
-  color: var(--global-text-color-light);
-  font-family: $sans-serif;
-  font-size: $type-size-6;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--type-sm);
 
   p {
     margin: 0;
@@ -340,7 +340,7 @@
 
 .page__meta-title {
   margin-bottom: 10px;
-  font-size: $type-size-6;
+  font-size: var(--type-sm);
   text-transform: uppercase;
 }
 
@@ -365,12 +365,12 @@
   margin-bottom: 8px;
   padding: 5px 10px;
   text-decoration: none;
-  border: 1px solid var(--global-border-color);
-  border-radius: $border-radius;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
 
   &:hover {
     text-decoration: none;
-    color: var(--global-link-color-hover);
+    color: var(--color-accent-hover);
   }
 }
 
@@ -387,15 +387,15 @@
   margin-top: 2rem;
   margin-bottom: 10px;
   padding-top: 2rem;
-  font-size: $type-size-6;
-  border-top: 1px solid var(--global-border-color);
+  font-size: var(--type-sm);
+  border-top: 1px solid var(--color-border);
   text-transform: uppercase;
 }
 
 .page__comments-form {
   padding: 1em;
-  background: var(--global-border-color);
-  transition: $global-transition;
+  background: var(--color-border);
+  transition: all var(--motion-standard) var(--motion-ease);
 
   &.disabled {
     input,
@@ -416,7 +416,7 @@
   margin: 1em 0;
 
   &:not(:last-child) {
-    border-bottom: 1px solid var(--global-border-color);
+    border-bottom: 1px solid var(--color-border);
   }
 }
 
@@ -440,7 +440,7 @@
     width: 80px;
     height: 80px;
     padding: 5px;
-    border: 1px solid var(--global-border-color);
+    border: 1px solid var(--color-border);
   }
 }
 
@@ -478,7 +478,7 @@
 .page__related {
   margin-top: 2em;
   padding-top: 1em;
-  border-top: 1px solid var(--global-border-color);
+  border-top: 1px solid var(--color-border);
   @include clearfix();
   float: left;
 
@@ -494,6 +494,6 @@
 
 .page__related-title {
   margin-bottom: 10px;
-  font-size: $type-size-6;
+  font-size: var(--type-sm);
   text-transform: uppercase;
 }

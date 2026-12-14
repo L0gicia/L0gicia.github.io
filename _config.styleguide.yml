@@ -1,0 +1,6 @@
+# Test-only overlay. The default production configuration does not publish the
+# underscore-prefixed styleguide collection.
+collections:
+  styleguide:
+    output: true
+    permalink: /__dev/style-guide/:path/

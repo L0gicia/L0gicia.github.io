@@ -1,0 +1,7 @@
+---
+layout: single
+---
+<div class="academic-record-content{% if page.mathematical %} academic-math{% endif %}">
+  {{ content }}
+  {% include academic/resources.html resources=page.resources title=page.title %}
+</div>

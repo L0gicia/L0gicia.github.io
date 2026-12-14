@@ -1,0 +1,12 @@
+{% assign sections = site.data.academic_sections | where: "active", true | where: "home", true | sort: "nav_order" %}
+<div class="academic-navigation-cards">
+  {% for section in sections %}
+    {% assign target_page = site.pages | where: "section_id", section.id | first %}
+    {% if target_page %}
+      <a class="academic-card academic-navigation-card" href="{{ target_page.url | relative_url }}">
+        <span class="academic-card__eyebrow">{{ target_page.home_eyebrow | escape }}</span>
+        <span class="academic-card__title">{{ target_page.navigation_label | default: target_page.title | escape }}</span>
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>

@@ -27,12 +27,7 @@ redirect_from:
 
   <section class="academic-home__navigation" aria-labelledby="home-navigation-heading">
     <h2 id="home-navigation-heading">Explore the Site</h2>
-    <div class="academic-navigation-cards">
-      <a class="academic-card academic-navigation-card" href="{{ '/portfolio/' | relative_url }}"><span class="academic-card__eyebrow">Papers and Projects</span><span class="academic-card__title">Research &amp; Writing</span></a>
-      <a class="academic-card academic-navigation-card" href="{{ '/talks/' | relative_url }}"><span class="academic-card__eyebrow">Presentations</span><span class="academic-card__title">Talks</span></a>
-      <a class="academic-card academic-navigation-card" href="{{ '/teaching/' | relative_url }}"><span class="academic-card__eyebrow">CalTeach</span><span class="academic-card__title">Teaching</span></a>
-      <a class="academic-card academic-navigation-card" href="{{ '/coursework/' | relative_url }}"><span class="academic-card__eyebrow">Academic Record</span><span class="academic-card__title">Coursework</span></a>
-    </div>
+    {% include academic/navigation-cards.html %}
   </section>
 
   <section class="academic-home__highlights" aria-labelledby="home-highlights-heading">

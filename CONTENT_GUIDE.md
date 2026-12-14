@@ -1,6 +1,6 @@
 # Content Update Guide
 
-Use the templates in [docs/content-templates](docs/content-templates/) and edit the matching Markdown or YAML file. Ordinary additions should not require changes to Liquid, HTML, SCSS, JavaScript, or layout files. Collection records are the source of truth for their own academic facts; `coursework.yml` owns course facts; `academic.yml` owns shared profile, education, interests, honors, service, skills, and homepage copy.
+Use the templates in [docs/content-templates](docs/content-templates/) and edit the matching Markdown or YAML file. Ordinary additions should not require changes to Liquid, HTML, SCSS, JavaScript, or layout files. Read [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) for shared components and [FUTURE_SECTIONS.md](FUTURE_SECTIONS.md) before creating a section. Collection records are the source of truth for their own academic facts; `coursework.yml` owns course facts; `academic.yml` owns shared profile, education, interests, honors, service, skills, and homepage copy.
 
 ## Add a Research Paper or Project
 
@@ -39,6 +39,26 @@ The current display order is Lie Algebras, Effects of Group Dynamics on Student 
 4. Set `cv: true` on selected courses that belong on the CV. The web and PDF CV use that same flag, course name, and code; no manual CV edits are needed.
 5. Run `npm run validate:content`, `npm run build:cv`, and the strict Jekyll build.
 
+## Activate or Add an Academic Section
+
+1. Check `docs/FUTURE_SECTIONS.md` and choose an inactive registry id from `_data/academic_sections.yml`. Reuse the shared `academic_records` collection; do not define a collection, stylesheet, script, or layout for the section.
+2. Set its registry entry to `active: true`, choose one of the documented presentation variants, and assign an unused `nav_order`. Mark `home: true` only when a homepage card is appropriate.
+3. Copy `docs/content-templates/future-section.md` to `_pages/`. Give the page a unique `section_id`, its approved `title`, and the permanent public `permalink`. Page front matter supplies the title and URL; the registry controls activation/presentation/order, so do not repeat the URL in navigation data.
+4. Copy `docs/content-templates/academic-record.md` for each new record. Use one stable `work_id` for a work that may develop from project to preprint to publication; add new stages to its `lifecycle` instead of copying its canonical facts into another record. `section_ids` can show the same record in multiple active views.
+5. Use existing include APIs and variants documented in `docs/DESIGN_SYSTEM.md`. For a mathematical article, set `mathematical: true` and follow `docs/MATH_WRITING.md`.
+6. Run content/CV validation, a strict production build, internal-link validation, and browser tests. Confirm inactive sections and the dev style guide are absent from production output.
+
+## Reuse the Academic Design System
+
+1. Read [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) and [FUTURE_SECTIONS.md](FUTURE_SECTIONS.md) before adding a component or section.
+2. Choose the closest supported presentation and compose its documented includes for page headers, record metadata, tags, resource links, empty states, or mathematical text.
+3. Keep content in front matter or structured data and use semantic design tokens. Routine entries must not need section-specific HTML, SCSS, JavaScript, or a new layout.
+4. Add a new component or variant only when the existing interfaces cannot express the content structure; document its arguments, variants, accessibility behavior, and example in the design guide and add synthetic coverage to the development showcase.
+
+## URL Preservation
+
+Treat all published page and PDF URLs as permanent. Preserve paths, capitalization, and trailing-slash conventions. If a URL must change, retain its old URL with the existing `jekyll-redirect-from` plugin's `redirect_from` front matter, update internal links, and verify both routes in the generated and deployed site. The content validator checks duplicate routes and redirect aliases. See `docs/FUTURE_SECTIONS.md` for the full policy.
+
 ## Update CV Information
 
 1. Edit the canonical record in `_data/academic.yml`, `_data/coursework.yml`, or its collection front matter. Use inclusion flags to choose homepage/CV entries.
@@ -56,6 +76,7 @@ The current display order is Lie Algebras, Effects of Group Dynamics on Student 
 - The web CV is rendered by Liquid in `_pages/cv.md`. The separate LaTeX template is `scripts/templates/cv.tex.template`; `scripts/generate_cv.py` renders it into `files/cv.tex`, and `scripts/build_cv_pdf.py` compiles `files/cv.pdf`.
 - Prose in the LaTeX source is escaped automatically. Explicit math in shared text may use balanced `$...$` or `\\(...\\)` delimiters; those expressions are preserved as TeX. Never add untrusted TeX commands to content fields.
 - `npm run validate:content` checks structured records and selection flags. `npm run check:cv` verifies generated LaTeX and checks the committed PDF text against a fresh compilation. Install the pinned Python YAML dependency with `python3 -m pip install -r requirements-cv.txt`; local PDF checks also require `pdflatex` and `pdftotext`. On Ubuntu, use `sudo apt-get install --no-install-recommends lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended poppler-utils`. GitHub Actions installs these tools for the checks.
+- The development style guide is enabled only with `_config.styleguide.yml`; never add synthetic fixtures to a production collection. CI verifies the showcase test build and scans production output for fixture routes/text.
 - The production workflow regenerates the PDF before the strict Jekyll build and deploys the resulting site artifact through GitHub Pages Actions. The Pages source must be switched from legacy branch publishing to GitHub Actions after the deployment workflow is merged and before relying on its production deployment.
 
 ## Validate and Review

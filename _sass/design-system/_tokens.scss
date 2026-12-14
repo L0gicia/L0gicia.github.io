@@ -1,0 +1,84 @@
+/*
+ * Semantic design tokens. Theme palette files provide the primitive colors;
+ * this file is the single bridge from those palettes to site components.
+ */
+:root {
+  color-scheme: light;
+  --color-canvas: var(--global-bg-color);
+  --color-surface: var(--global-bg-color);
+  --color-surface-muted: var(--global-footer-bg-color);
+  --color-text: var(--global-text-color);
+  --color-text-muted: var(--global-text-color-light);
+  --color-accent: var(--global-link-color);
+  --color-brand-accent: var(--global-base-color);
+  --color-accent-hover: var(--global-link-color-hover);
+  --color-accent-visited: var(--global-link-color-visited);
+  --color-border: var(--global-border-color);
+  --color-border-strong: var(--global-dark-border-color);
+  --color-focus: var(--global-focus-color, var(--global-link-color));
+  --color-masthead-text: var(--global-masthead-link-color);
+  --color-masthead-hover: var(--global-masthead-link-color-hover);
+  --color-table-heading: var(--global-thead-color);
+  --color-caption: var(--global-fig-caption-color);
+  --color-code-background: var(--global-code-background-color);
+  --color-code-text: var(--global-code-text-color);
+
+  --font-body: #{$global-font-family};
+  --font-heading: #{$header-font-family};
+  --font-reading: #{$serif};
+  --font-monospace: #{$monospace};
+  --type-xs: #{$type-size-7};
+  --type-sm: #{$type-size-6};
+  --type-base: #{$type-size-5};
+  --type-lg: #{$type-size-4};
+  --type-xl: #{$type-size-3};
+  --type-2xl: #{$type-size-2};
+  --type-3xl: #{$type-size-1};
+  --type-xxs: #{$type-size-8};
+  --line-body: 1.55;
+  --line-heading: 1.2;
+  --measure-reading: 68ch;
+  --measure-wide: 78ch;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-card-y: 0.85em;
+  --space-card-x: 0.95em;
+  --space-card-compact: 0.9em;
+  --space-card-gap: 0.8em;
+  --space-section-end: 1.2em;
+  --space-summary-end: 1em;
+
+  --border-width: 1px;
+  --border-width-accent: 3px;
+  --radius-control: #{$border-radius};
+  --radius-card: #{$border-radius};
+  --shadow-subtle: #{$box-shadow};
+  --control-target: 44px;
+  --container-max: #{$site-content-max-width};
+  --sidebar-width: 250px;
+
+  --motion-fast: 150ms;
+  --motion-standard: 200ms;
+  --motion-slow: 220ms;
+  --motion-ease: ease-in-out;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-standard: 0ms;
+    --motion-slow: 0ms;
+  }
+}

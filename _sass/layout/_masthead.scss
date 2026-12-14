@@ -4,7 +4,7 @@
 
 .masthead {
   position: fixed;
-  background: var(--global-bg-color);
+  background: var(--color-canvas);
   height: var(--masthead-reserved-space);
   top: 0;
   width: 100%;
@@ -20,7 +20,7 @@
     position: absolute;
     bottom: 0;
     height: 1px;
-    background: var(--global-border-color);
+    background: var(--color-border);
     width: 100%;
   }
 
@@ -30,7 +30,7 @@
     box-sizing: border-box;
     height: 100%;
     padding: 0.35em 0.9em;
-    font-family: $sans-serif-narrow;
+    font-family: var(--font-heading);
 
     @include breakpoint($x-large) {
       max-width: $site-content-max-width;
@@ -54,14 +54,14 @@
   padding: 0 0.6rem;
   border: 0;
   background: transparent;
-  color: var(--global-masthead-link-color);
+  color: var(--color-masthead-text);
   font: inherit;
   cursor: pointer;
 }
 
-#profile-sidebar-toggle button:hover { color: var(--global-masthead-link-color-hover); }
+#profile-sidebar-toggle button:hover { color: var(--color-masthead-hover); }
 #profile-sidebar-toggle button:focus-visible {
-  outline: 3px solid var(--global-focus-color, var(--global-link-color));
+  outline: 3px solid var(--color-focus, var(--color-accent));
   outline-offset: 3px;
 }
 
@@ -78,7 +78,7 @@
 }
 
 .masthead__menu-item {
-  background-color: var(--global-bg-color);
+  background-color: var(--color-canvas);
   display: block;
   list-style-type: none;
   white-space: nowrap;
@@ -112,18 +112,18 @@
   justify-content: center;
   padding: 0;
   border: 0;
-  border-radius: $border-radius;
+  border-radius: var(--radius-control);
   background: transparent;
-  color: var(--global-masthead-link-color);
+  color: var(--color-masthead-text);
   font: inherit;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
 
-  &:hover { color: var(--global-masthead-link-color-hover); }
+  &:hover { color: var(--color-masthead-hover); }
 
   &:focus-visible {
-    outline: 3px solid var(--global-focus-color, var(--global-link-color));
+    outline: 3px solid var(--color-focus, var(--color-accent));
     outline-offset: 3px;
   }
 }
@@ -163,16 +163,16 @@ html[data-theme="dark"] .masthead__theme-icon--moon { display: block; }
     align-items: center;
     justify-content: center;
     padding: 0 0.65rem;
-    border: 1px solid var(--global-border-color);
-    border-radius: $border-radius;
-    color: var(--global-masthead-link-color);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    color: var(--color-masthead-text);
     cursor: pointer;
     list-style: none;
   }
 
   html.no-js .masthead__fallback-nav summary::-webkit-details-marker { display: none; }
   html.no-js .masthead__fallback-nav summary:focus-visible {
-    outline: 3px solid var(--global-focus-color, var(--global-link-color));
+    outline: 3px solid var(--color-focus, var(--color-accent));
     outline-offset: 3px;
   }
 
@@ -188,9 +188,9 @@ html[data-theme="dark"] .masthead__theme-icon--moon { display: block; }
     overflow: auto;
     margin: 0;
     padding: 0.35rem;
-    border: 1px solid var(--global-border-color);
-    border-radius: $border-radius;
-    background: var(--global-bg-color);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-canvas);
     box-shadow: 0 0 10px rgba(#000, 0.25);
     list-style: none;
   }
@@ -199,7 +199,7 @@ html[data-theme="dark"] .masthead__theme-icon--moon { display: block; }
     display: block;
     min-height: 2.75rem;
     padding: 0.65rem 0.8rem;
-    color: var(--global-masthead-link-color);
+    color: var(--color-masthead-text);
   }
 
   html.no-js .greedy-nav .visible-links > li:not(.persist) { display: none; }
@@ -207,16 +207,16 @@ html[data-theme="dark"] .masthead__theme-icon--moon { display: block; }
 }
 
 .masthead__menu-item.selected a {
-  color: var(--global-text-color);
+  color: var(--color-text);
   font-weight: 700;
-  border-bottom: 2px solid var(--global-text-color);
+  border-bottom: 2px solid var(--color-text);
   pointer-events: none; /* Move this here */
   cursor: default; /* Move this here too */
 }
 
 .masthead__menu-item.selected a:hover {
-  color: var(--global-text-color);
-  border-bottom: 2px solid var(--global-text-color);
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-text);
   /* No need to repeat pointer-events and cursor here */
 }
 
@@ -235,7 +235,7 @@ html[data-theme="dark"] .masthead__theme-icon--moon { display: block; }
   html.no-js #site-nav-mobile-links { display: none !important; visibility: hidden !important; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: #{$small}) {
   .masthead { height: var(--masthead-reserved-space); }
   .masthead__inner-wrap { padding: 0.3rem 0.55rem; }
   .masthead__site-name--full { display: none; }

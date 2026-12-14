@@ -54,7 +54,7 @@ body:hover .visually-hidden button {
   font-size: 1em;
   font-weight: bold;
   padding: 15px 23px 14px;
-  background: var(--global-text-color);
+  background: var(--color-text);
   z-index: 100000;
   text-decoration: none;
   box-shadow: 0 0 2px 2px rgba(0,0,0,.6);
@@ -69,7 +69,7 @@ body:hover .visually-hidden button {
   position: fixed;
   z-index: 20;
   margin: 0;
-  font-family: $sans-serif;
+  font-family: var(--font-body);
   white-space: nowrap;
 }
 
@@ -323,7 +323,7 @@ body:hover .visually-hidden button {
   vertical-align: middle;
   width: $navicon-width;
   height: $navicon-height;
-  background: var(--global-masthead-link-color);
+  background: var(--color-masthead-text);
   margin: auto;
   -webkit-transition: 0.3s;
   transition: 0.3s;
@@ -335,7 +335,7 @@ body:hover .visually-hidden button {
     left: 0;
     width: $navicon-width;
     height: $navicon-height;
-    background: var(--global-masthead-link-color);
+    background: var(--color-masthead-text);
     -webkit-transition: 0.3s;
     transition: 0.3s;
   }
@@ -402,7 +402,7 @@ body:hover .visually-hidden button {
   margin-bottom: 20px;
   background-color: #f5f5f5;
   border: 1px solid #e3e3e3;
-  border-radius: $border-radius;
+  border-radius: var(--radius-control);
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
 }
 
@@ -441,10 +441,10 @@ body:hover .visually-hidden button {
   margin-top: -150px;
   min-height: 0;
   z-index: 9999;
-  background: var(--global-text-color);
-  border: 1px solid var(--global-border-color);
-  border-radius: $border-radius;
-  box-shadow: $box-shadow;
+  background: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-subtle);
 
   &__title {
     margin: 0;
@@ -457,7 +457,7 @@ body:hover .visually-hidden button {
 
   &__actions {
     padding: 0.5em 1em;
-    border-top: 1px solid var(--global-border-color);
+    border-top: 1px solid var(--color-border);
   }
 }
 
@@ -467,21 +467,21 @@ body:hover .visually-hidden button {
    ========================================================================== */
 
 .footnote {
-  color: var(--global-text-color-light);
+  color: var(--color-text-muted);
   text-decoration: none;
 }
 
 .footnotes {
-  color: var(--global-text-color-light);
+  color: var(--color-text-muted);
 
   ol, li, p {
     margin-bottom: 0;
-    font-size: $type-size-6;
+    font-size: var(--type-sm);
   }
 }
 
 a.reversefootnote {
-  color: var(--global-text-color-light);
+  color: var(--color-text-muted);
   text-decoration: none;
 
   &:hover {

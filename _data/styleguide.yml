@@ -1,0 +1,38 @@
+# Synthetic examples are rendered only by the styleguide test collection.
+tags: [synthetic, test fixture]
+representative_section:
+  id: showcase-publications
+  active: true
+  source: academic_records
+  presentation: publication-list
+  empty_title: "No synthetic publications"
+  empty_message: "Synthetic records are used only to preview a configured section."
+single_records:
+  - title: "Synthetic single entry"
+    url: /__dev/style-guide/
+    record_type: "Fixture"
+    summary: "A single record used to check compact card behavior."
+    date: 2026-01-15
+    tags: [synthetic]
+    resources:
+      - label: Details
+        url: /__dev/style-guide/
+multiple_records:
+  - title: "Synthetic entry Alpha"
+    url: /__dev/style-guide/
+    record_type: "Fixture"
+    summary: "A short sample record."
+    date: 2026-03-20
+    resources:
+      - label: Details
+        url: /__dev/style-guide/
+  - title: "Synthetic entry Beta"
+    url: /__dev/style-guide/
+    record_type: "Fixture"
+    summary: "A second synthetic record for grid and list variants."
+    date: 2025-10-02
+long_records:
+  - title: "Synthetic Long Title: A Deliberately Extended Sample Heading for Checking Wrapping, Card Clamping, and Responsive Layout Behavior"
+    url: /__dev/style-guide/
+    record_type: "Long Fixture"
+    summary: "A deliberately long synthetic description used to inspect wrapping and visual density across breakpoints. This content has no academic meaning and does not describe a real person, paper, talk, course, or achievement."

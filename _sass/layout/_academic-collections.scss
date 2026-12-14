@@ -3,8 +3,8 @@
    ========================================================================== */
 
 .academic-collection {
-  --academic-accent: var(--global-base-color);
-  --academic-card-bg: var(--global-bg-color);
+  --academic-accent: var(--color-brand-accent);
+  --academic-card-bg: var(--color-surface);
   margin-bottom: 2em;
 
   &__intro {
@@ -19,11 +19,11 @@
     flex-wrap: wrap;
     gap: 0.5em 1.25em;
     margin: 0 0 1.75em;
-    color: var(--global-text-color);
+    color: var(--color-text);
     font-size: 0.9em;
 
     strong {
-      color: var(--global-text-color);
+      color: var(--color-text);
       font-size: 1.1em;
     }
 
@@ -39,8 +39,8 @@
   &__title {
     margin: 0 0 1em;
     padding-bottom: 0.4em;
-    border-bottom: 1px solid var(--global-border-color);
-    color: var(--global-text-color);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
     opacity: 0.78;
     font-size: 1.1em;
     letter-spacing: 0.04em;
@@ -54,15 +54,15 @@
 
 .academic-card {
   min-width: 0;
-  padding: 1.1em 1.15em;
-  border: 1px solid var(--global-border-color);
-  border-left: 3px solid var(--academic-accent, var(--global-base-color));
-  border-radius: $border-radius;
-  background: var(--academic-card-bg, var(--global-bg-color));
+  padding: var(--space-card-y) var(--space-card-x);
+  border: 1px solid var(--color-border);
+  border-left: var(--border-width-accent) solid var(--academic-accent, var(--color-brand-accent));
+  border-radius: var(--radius-card);
+  background: var(--academic-card-bg, var(--color-surface));
 
   &__eyebrow {
     margin: 0 0 0.35em;
-    color: var(--global-text-color);
+    color: var(--color-text);
     opacity: 0.78;
     font-size: 0.8em;
     font-weight: 700;
@@ -72,17 +72,17 @@
 
   &__title {
     margin: 0 0 0.75em;
-    font-family: $sans-serif-narrow;
+    font-family: var(--font-heading);
     font-size: 1.2em;
     line-height: 1.35;
     overflow-wrap: anywhere;
 
     a {
-      color: var(--global-text-color);
+      color: var(--color-text);
       text-decoration: none;
 
       &:hover {
-        color: var(--global-link-color);
+        color: var(--color-accent);
         text-decoration: underline;
       }
     }
@@ -111,8 +111,8 @@
   &__thumbnail {
     display: block;
     overflow: hidden;
-    border: 1px solid var(--global-border-color);
-    border-radius: $border-radius;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
 
     img {
       display: block;
@@ -134,7 +134,7 @@
   }
 
   dt {
-    color: var(--global-text-color);
+    color: var(--color-text);
     opacity: 0.78;
     font-size: 0.72em;
     font-weight: 700;
@@ -174,10 +174,10 @@
   align-items: center;
   justify-content: center;
   padding: 0.45em 0.8em;
-  border: 1px solid var(--global-border-color);
-  border-radius: $border-radius;
-  background: var(--global-bg-color);
-  color: var(--global-text-color);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-canvas);
+  color: var(--color-text);
   font-size: 0.88em;
   font-weight: 700;
   line-height: 1.3;
@@ -185,20 +185,20 @@
   text-decoration: none;
 
   &:hover {
-    border-color: var(--academic-accent, var(--global-base-color));
+    border-color: var(--academic-accent, var(--color-brand-accent));
     text-decoration: underline;
     text-underline-offset: 0.15em;
   }
 
   &:focus-visible,
   &:focus {
-    outline: 2px solid var(--academic-accent, var(--global-base-color));
+    outline: 2px solid var(--academic-accent, var(--color-brand-accent));
     outline-offset: 2px;
   }
 
   &--primary {
-    border-color: var(--academic-accent, var(--global-base-color));
-    background: var(--academic-accent, var(--global-base-color));
+    border-color: var(--academic-accent, var(--color-brand-accent));
+    background: var(--academic-accent, var(--color-brand-accent));
     color: #fff;
 
     &:hover {
@@ -226,9 +226,9 @@ html[data-theme="dark"] .academic-button--primary {
 
   li {
     padding: 0.25em 0.65em;
-    border: 1px solid var(--global-border-color);
+    border: 1px solid var(--color-border);
     border-radius: 999px;
-    color: var(--global-text-color);
+    color: var(--color-text);
     font-size: 0.78em;
     line-height: 1.4;
   }
@@ -240,7 +240,7 @@ html[data-theme="dark"] .academic-button--primary {
   gap: 0.8em;
   margin: 0;
   padding: 0 0 0 1.1em;
-  border-left: 1px solid var(--global-border-color);
+  border-left: 1px solid var(--color-border);
   list-style: none;
 
   &__item {
@@ -254,10 +254,10 @@ html[data-theme="dark"] .academic-button--primary {
       left: -1.46em;
       width: 0.6em;
       height: 0.6em;
-      border: 2px solid var(--global-bg-color);
+      border: 2px solid var(--color-canvas);
       border-radius: 50%;
-      background: var(--academic-accent, var(--global-base-color));
-      box-shadow: 0 0 0 1px var(--academic-accent, var(--global-base-color));
+      background: var(--academic-accent, var(--color-brand-accent));
+      box-shadow: 0 0 0 1px var(--academic-accent, var(--color-brand-accent));
       content: "";
     }
   }
@@ -271,7 +271,7 @@ html[data-theme="dark"] .academic-button--primary {
 
 .teaching-card__role {
   margin: 0;
-  color: var(--global-text-color);
+  color: var(--color-text);
   opacity: 0.82;
   font-size: 0.94em;
 }
@@ -279,9 +279,9 @@ html[data-theme="dark"] .academic-button--primary {
 .academic-detail-meta {
   margin: 0.25em 0 1.25em;
   padding: 0.9em 1em;
-  border: 1px solid var(--global-border-color);
-  border-radius: $border-radius;
-  background: var(--global-bg-color);
+  border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+  background: var(--color-canvas);
 
   > div {
     flex: 1 1 8em;
@@ -303,8 +303,8 @@ html[data-theme="dark"] .academic-button--primary {
   h2 {
     margin: 1.5em 0 0.7em;
     padding-bottom: 0.35em;
-    border-bottom: 1px solid var(--global-border-color);
-    font-family: $sans-serif-narrow;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-heading);
   }
 }
 
@@ -345,7 +345,7 @@ html[data-theme="dark"] .academic-button--primary {
   flex-direction: column;
   min-height: 10em;
   text-decoration: none;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease);
 
   &:hover, &:focus-visible {
     border-color: var(--academic-accent);
@@ -368,7 +368,7 @@ html[data-theme="dark"] .academic-button--primary {
 
 .portfolio-card__context {
   margin: -0.25em 0 0.8em;
-  color: var(--global-text-color);
+  color: var(--color-text);
   opacity: 0.82;
   font-size: 0.92em;
 }
@@ -389,9 +389,9 @@ html[data-theme="dark"] .academic-button--primary {
   font-size: 1.25em;
 
   span {
-    color: var(--global-text-color);
+    color: var(--color-text);
     opacity: 0.72;
-    font-family: $sans-serif;
+    font-family: var(--font-body);
     font-size: 0.7em;
     font-weight: 500;
   }
@@ -401,7 +401,7 @@ html[data-theme="dark"] .academic-button--primary {
 .course-status {
   align-self: flex-start;
   padding: 0.15em 0.55em;
-  border: 1px solid var(--global-border-color);
+  border: 1px solid var(--color-border);
   border-radius: 999px;
   font-size: 0.74em;
   font-weight: 700;
@@ -425,7 +425,7 @@ html[data-theme="dark"] .academic-button--primary {
 
   > div { display: grid; gap: 0.25em; min-width: min(100%, 13em); }
   label { font-size: 0.86em; font-weight: 700; }
-  select { max-width: 100%; padding: 0.45em 0.6em; border: 1px solid var(--global-border-color); border-radius: $border-radius; background: var(--global-bg-color); color: var(--global-text-color); }
+  select { max-width: 100%; padding: 0.45em 0.6em; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-canvas); color: var(--color-text); }
 }
 .course-filters__result { margin: 0.75em 0 0; font-size: 0.85em; opacity: 0.82; }
 .course-filters__noscript { padding: 0.7em; border-left: 3px solid var(--academic-accent); }
@@ -459,7 +459,7 @@ html[data-theme="dark"] .academic-button--primary {
   justify-content: space-between;
   gap: 0.2em 1em;
 
-  h3 { margin: 0; font-family: $sans-serif-narrow; font-size: 1.08em; }
+  h3 { margin: 0; font-family: var(--font-heading); font-size: 1.08em; }
   > span { font-size: 0.86em; font-weight: 700; }
 }
 .academic-cv-entry > p { margin: 0.45em 0 0; line-height: 1.55; }
@@ -469,10 +469,10 @@ html[data-theme="dark"] .academic-button--primary {
 .page__footer-disclosure { display: inline-block; margin-top: 0.3em; }
 
 /* Compact, scan-friendly treatment shared across the academic collections. */
-.academic-collection { margin-bottom: 1.2em; }
-.academic-collection__summary { margin-bottom: 1em; }
-.academic-card { padding: 0.85em 0.95em; }
-.academic-card-list { gap: 0.8em; }
+.academic-collection { margin-bottom: var(--space-section-end); }
+.academic-collection__summary { margin-bottom: var(--space-summary-end); }
+.academic-card { padding: var(--space-card-y) var(--space-card-x); }
+.academic-card-list { gap: var(--space-card-gap); }
 .academic-year { margin-top: 1.35em; }
 .academic-year__title { margin-bottom: 0.65em; }
 .teaching-timeline__item { margin-bottom: 0.9em; }
@@ -480,7 +480,7 @@ html[data-theme="dark"] .academic-button--primary {
 .academic-home__intro { padding: 1.1em 1.25em; }
 .academic-home__intro > p:not(.academic-card__eyebrow) { margin-bottom: 0.55em; }
 .academic-home__focus-inline { font-size: 0.9em !important; line-height: 1.45 !important; }
-.academic-home__focus-inline strong { color: var(--global-link-color); }
+.academic-home__focus-inline strong { color: var(--color-accent); }
 .academic-home__navigation,
 .academic-home__highlights,
 .academic-home__projects,
@@ -505,7 +505,7 @@ html[data-theme="dark"] .academic-button--primary {
   flex-wrap: wrap;
   gap: 0.1em 0.7em;
   margin: 0.2em 0 0.35em;
-  color: var(--global-text-color);
+  color: var(--color-text);
   opacity: 0.82;
   font-size: 0.82em;
   line-height: 1.4;
@@ -523,8 +523,8 @@ html[data-theme="dark"] .academic-button--primary {
 .course-group { margin: 0.65em 0; padding: 0.55em 0.85em; }
 .course-group__title { margin: 0; padding: 0; border: 0 !important; font-size: 1.08em; }
 .course-rows { margin-top: 0.25em; }
-.course-row { padding: 0.42em 0; border-top: 1px solid var(--global-border-color); }
-.course-row__title { margin: 0; font-family: $sans-serif-narrow; font-size: 0.94em; line-height: 1.35; }
+.course-row { padding: 0.42em 0; border-top: 1px solid var(--color-border); }
+.course-row__title { margin: 0; font-family: var(--font-heading); font-size: 0.94em; line-height: 1.35; }
 .course-row__details { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em 0.55em; margin: 0.12em 0 0 !important; font-size: 0.79em !important; line-height: 1.4; }
 .course-status { padding: 0.08em 0.45em; font-size: 0.68em; }
 .course-row__link { white-space: nowrap; }
@@ -535,7 +535,7 @@ html[data-theme="dark"] .academic-button--primary {
 
 .academic-cv-section { margin-top: 1.05em; }
 .academic-cv h2 { margin: 0 0 0.35em; padding-bottom: 0.2em; font-size: 1.15em; }
-.academic-cv-entry { margin: 0; padding: 0.45em 0; border-bottom: 1px solid var(--global-border-color); }
+.academic-cv-entry { margin: 0; padding: 0.45em 0; border-bottom: 1px solid var(--color-border); }
 .academic-cv-entry:last-of-type { border-bottom: 0; }
 .academic-cv-entry__header h3 { font-size: 1em; }
 .academic-cv-entry > p { margin-top: 0.2em; font-size: 0.9em !important; line-height: 1.4; }
@@ -550,7 +550,7 @@ html[data-theme="dark"] .academic-button--primary {
 .academic-cv-navigation ul { gap: 0.15em 0.8em; }
 .academic-cv-navigation li { font-size: 0.86em; line-height: 1.35; }
 
-@media (max-width: 600px) {
+@media (max-width: #{$small}) {
   .academic-home__intro { padding: 0.9em; }
   .academic-navigation-cards { gap: 0.4em; }
   .academic-navigation-card { padding: 0.55em; }
@@ -573,8 +573,8 @@ html[data-theme="dark"] .academic-button--primary {
   .academic-cv-download .academic-button { width: auto; }
 }
 
-@media (max-width: 600px) {
-  .academic-card { padding: 0.9em; }
+@media (max-width: #{$small}) {
+  .academic-card { padding: var(--space-card-compact); }
   .academic-resources > a { flex: 1 1 auto; }
   .academic-cv-download .academic-button { width: 100%; }
 }
@@ -642,7 +642,7 @@ html[data-theme="dark"] .academic-button--primary {
 .academic-home__focus-inline,
 .academic-cv-summary { overflow-wrap: anywhere; }
 
-@container academic-layout (min-width: 40rem) {
+@container academic-layout (min-width: #{$academic-grid-two-column}) {
   .academic-card-list,
   .academic-navigation-cards,
   .academic-highlight-list,
@@ -657,7 +657,7 @@ html[data-theme="dark"] .academic-button--primary {
   .teaching-timeline__item::before { content: none; }
 }
 
-@container academic-layout (min-width: 70rem) {
+@container academic-layout (min-width: #{$academic-grid-three-column}) {
   .academic-card-list,
   .academic-navigation-cards,
   .academic-highlight-list,
@@ -666,7 +666,7 @@ html[data-theme="dark"] .academic-button--primary {
   .teaching-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@container academic-layout (min-width: 58rem) {
+@container academic-layout (min-width: #{$academic-cv-two-column}) {
   .academic-cv-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -676,7 +676,7 @@ html[data-theme="dark"] .academic-button--primary {
   .academic-navigation-cards,
   .academic-highlight-list,
   .teaching-timeline {
-    transition: grid-template-columns 200ms ease;
+    transition: grid-template-columns var(--motion-standard) var(--motion-ease);
   }
 }
 

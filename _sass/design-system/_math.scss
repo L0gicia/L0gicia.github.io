@@ -1,0 +1,23 @@
+/* Mathematical prose receives a restrained, readable semantic treatment. */
+.academic-math {
+  max-width: var(--measure-wide);
+  overflow-wrap: anywhere;
+
+  .math-block {
+    margin: var(--space-5) 0;
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    border-left: var(--border-width-accent) solid var(--color-accent);
+    background: var(--color-surface-muted);
+  }
+
+  .math-statement {
+    margin: var(--space-5) 0;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  .math-statement__label { font-weight: 700; }
+  .math-proof { margin: var(--space-3) 0 var(--space-5) var(--space-5); }
+}

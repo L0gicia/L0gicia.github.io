@@ -1,0 +1,10 @@
+{% assign resources = include.resources %}
+{% if resources and resources.size > 0 %}
+  <nav class="academic-resources" aria-label="Resources for {{ include.title | escape }}">
+    {% for resource in resources %}
+      {% assign resource_url = resource.url %}
+      {% unless resource_url contains "://" %}{% assign resource_url = resource_url | relative_url %}{% endunless %}
+      <a class="academic-button{% if resource.primary %} academic-button--primary{% endif %}" href="{{ resource_url }}">{{ resource.label | escape }}</a>
+    {% endfor %}
+  </nav>
+{% endif %}

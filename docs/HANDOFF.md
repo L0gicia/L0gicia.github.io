@@ -2,20 +2,21 @@
 
 ## Current State
 
-- Latest `master`: `d4ee91ae87318219b536c0b3beac55e23f73a531`; PR #14 merged (SITE-012 and STAB-001). PR #8 remains superseded by PR #9.
-- GitHub Pages uses Actions. Deployment after PR #14, run `49392251860`, succeeded. Quality and browser workflow `49392251895` succeeded; it ran 52 tests across Chromium, WebKit, Firefox, and iPhone-sized WebKit.
-- Current task in review: STAB-002, first-paint stability and deterministic navigation, PR #16 (`fix/first-paint-layout-motion`); implementation `89baafc`; not merged.
+- Latest `master`: `c3ed0b1c48fee8072043cefebe6f6a8b368074f9`; PR #16 merged. Its deployment run `49411872864` and validation run `49411872883` succeeded.
+- Current task: DESIGN-001, site-wide academic design system and reusable section architecture. Branch `site/design-system-migration` is based on the latest approved master. PR is not open yet.
 
-## Shared Academic Data and Content Workflow
+## Recently Completed
 
-- ARCH-001 is complete in PR #15. `_data/academic.yml` and `_data/coursework.yml` hold shared profile/course facts; collection front matter remains canonical for research, talks, and teaching. Inclusion flags select homepage/CV entries.
-- `CONTENT_GUIDE.md` and `docs/content-templates/` show ordinary record additions. Routine updates use front matter or YAML and do not require HTML, SCSS, JavaScript, or layout edits.
-- `npm run build:cv` regenerates LaTeX/PDF; `npm run check:cv` validates generated-file and text consistency. Pages Actions regenerates the CV before the site build.
+- STAB-002 resolved first-paint instability and deterministic navigation. CI passed 64 browser tests across Chromium, WebKit, Firefox, and iPhone-sized WebKit. Navigation and controls are stable before JavaScript measurements; reduced-motion-aware transitions remain user-triggered.
+- ARCH-001 remains complete: `_data/academic.yml` and `_data/coursework.yml` store shared facts; collection front matter owns research, talks, and teaching records; the generated LaTeX/PDF CV is synchronized in CI and Pages Actions.
 
-## Validation and Outstanding Work
+## Current Implementation and Validation
 
-- PR #14's latest recorded quality and browser checks passed; live deployment followed successfully. Real iPhone Safari/Chrome testing remains outstanding; WebKit emulation is not a physical-device test.
-- STAB-002 replaces measured JS body padding and greedy width-based link movement with CSS-reserved masthead space and a stable responsive breakpoint. Theme/profile state is initialized synchronously; frame-sampled first-paint checks cover throttled cold/warm assets. Sidebar and card transitions are short and reduced-motion aware.
-- PR #16's latest quality job passed: strict Jekyll, academic content, internal links, compiled JavaScript, and generated LaTeX/PDF consistency. Browser job `49408308572` passed all 64 tests across Chromium, WebKit, Firefox, and iPhone-sized WebKit. Coverage includes cold/warm delayed assets, first-paint geometry and control state, all navigation destinations, repeated page changes, history, resize, zoom shortcut, orientation, no-JS fallback, accessibility, and reduced motion.
-- Navigation no longer moves links based on measured widths. A CSS breakpoint keeps all destinations in generated HTML and chooses inline navigation or the accessible disclosure menu; the native details fallback serves when JavaScript is disabled. PR #16 is open and awaits user review; it has not been deployed.
-- Local environment has Node/npm but no Ruby, Bundler, Jekyll, or Playwright browser binaries. Local `node --check`, `npm run check:js`, and `git diff --check` pass; strict site/browser validation is hosted in CI.
+- DESIGN-001 adds semantic design tokens, composable academic layouts and presentation includes, a single active/future section registry that also drives navigation and homepage cards, shared math-writing conventions, section/record templates, and a development-only synthetic component showcase. The showcase demonstrates a representative configured Publications section through the shared dispatcher.
+- Production strict Jekyll, style-guide overlay build, production fixture exclusion, content/CV synchronization, JavaScript bundle consistency, generated PDF consistency, and 933 internal links passed locally. Chromium passed 17/17 browser tests, including the showcase and light/dark accessibility checks.
+- Local WebKit and Firefox execution is unavailable because this workspace lacks their system libraries; the PR’s hosted cross-browser workflow is required before considering those checks complete. Real iPhone testing remains a separate limitation.
+
+## Outstanding
+
+- Open the DESIGN-001 PR and review its Chromium, WebKit, Firefox, quality, and deployment-independent checks. Do not merge without approval.
+- Keep the current registry/template workflow portable Jekyll; future full generator/CV schema migrations and citation automation remain deferred in `docs/FUTURE_SECTIONS.md`.

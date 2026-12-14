@@ -55,6 +55,12 @@ jobs:
           JEKYLL_ENV: production
       - name: Validate generated internal links and assets
         run: npm run validate:links
+      - name: Ensure development showcase is absent from production output
+        run: python3 scripts/validate_styleguide.py production
+      - name: Build and validate development component showcase
+        run: |
+          bundle exec jekyll build --strict_front_matter --config _config.yml,_config.styleguide.yml --destination _site-styleguide
+          python3 scripts/validate_styleguide.py showcase
 
   browser-regression:
     name: Browser regression (Chromium, WebKit, Firefox)
@@ -82,7 +88,7 @@ jobs:
       - name: Install pinned JavaScript dependencies
         run: npm ci
       - name: Build production site
-        run: bundle exec jekyll build --strict_front_matter --config _config.yml,_config.browser-tests.yml
+        run: bundle exec jekyll build --strict_front_matter --config _config.yml,_config.browser-tests.yml,_config.styleguide.yml
         env:
           JEKYLL_ENV: production
       - name: Install Playwright browsers and Linux system dependencies

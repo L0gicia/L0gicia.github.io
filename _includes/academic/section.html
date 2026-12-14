@@ -1,0 +1,20 @@
+{% assign section = include.section %}
+{% if section == nil %}
+  {% assign section = site.data.academic_sections | where: "id", include.section_id | first %}
+{% endif %}
+{% assign records = include.records %}
+{% if records == nil %}
+  {% assign records = site.academic_records | where_exp: "record", "record.section_ids contains section.id" | sort: "date" | reverse %}
+{% endif %}
+{% if section and section.active %}
+  {% case section.presentation %}
+    {% when "publication-list" %}{% include academic/presentation/publication-list.html records=records empty_title=section.empty_title empty_message=section.empty_message %}
+    {% when "chronological" %}{% include academic/presentation/chronological.html records=records empty_title=section.empty_title empty_message=section.empty_message %}
+    {% when "timeline" %}{% include academic/presentation/timeline.html records=records empty_title=section.empty_title empty_message=section.empty_message %}
+    {% when "structured-records" %}{% include academic/presentation/structured-records.html records=records empty_title=section.empty_title empty_message=section.empty_message %}
+    {% when "long-form" %}{% include academic/presentation/long-form-index.html records=records empty_title=section.empty_title empty_message=section.empty_message %}
+    {% else %}{% include academic/presentation/card-grid.html records=records empty_title=section.empty_title empty_message=section.empty_message %}
+  {% endcase %}
+{% else %}
+  {% include academic/empty-state.html title="Section unavailable" message="This academic section has not been activated." %}
+{% endif %}

@@ -1,0 +1,8 @@
+{% assign records = include.records %}
+{% if records.size > 0 %}
+  <div class="academic-card-list">
+    {% for record in records %}{% include academic/record-card.html record=record %}{% endfor %}
+  </div>
+{% else %}
+  {% include academic/empty-state.html title=include.empty_title message=include.empty_message %}
+{% endif %}

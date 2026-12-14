@@ -1,0 +1,11 @@
+{% assign record = include.record %}
+{% if record.date or record.completion_term or record.context or record.venue or record.status %}
+  <dl class="academic-record-meta">
+    {% if record.record_type %}<div><dt>Type</dt><dd>{{ record.record_type | escape }}</dd></div>{% endif %}
+    {% if record.context %}<div><dt>Context</dt><dd>{{ record.context | escape }}</dd></div>{% endif %}
+    {% if record.venue %}<div><dt>Venue</dt><dd>{{ record.venue | escape }}</dd></div>{% endif %}
+    {% if record.completion_term %}<div><dt>Completed</dt><dd>{{ record.completion_term | escape }}</dd></div>{% endif %}
+    {% if record.date %}<div><dt>Date</dt><dd><time datetime="{{ record.date | date: '%Y-%m-%d' }}">{{ record.date | date: "%B %-d, %Y" }}</time></dd></div>{% endif %}
+    {% if record.status %}<div><dt>Status</dt><dd>{{ record.status | replace: "-", " " | capitalize | escape }}</dd></div>{% endif %}
+  </dl>
+{% endif %}
