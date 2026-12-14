@@ -8,6 +8,7 @@
 
 ## Recent Changes and Validation
 
+- PR #7 adds the shared instructions, task tracker, handoff, and Jekyll exclusions. A local strict build passed and confirmed `AGENTS.md` and `docs/` are absent from `_site`; GitHub has not reported PR checks.
 - PR #6 introduced a data-driven Talks showcase, a reverse-chronological Teaching timeline, standardized detail metadata, and scoped styles. Local Playwright covered 375, 768, 1180, and 1440px in light and dark modes; internal links and resource URLs were checked. Strict Jekyll and JavaScript builds passed.
 - PR #5 fixed footer and sidebar overlap. PR #4 established the three portfolio publication dates and `America/Los_Angeles` timezone.
 - The successful Pages deployment is verified. A visual browser check against the live site after PR #6 was not performed; local viewport results are not live-site results.
