@@ -426,7 +426,8 @@ html[data-theme="dark"] .academic-button--primary {
 .course-filters__result { margin: 0.75em 0 0; font-size: 0.85em; opacity: 0.82; }
 .course-filters__noscript { padding: 0.7em; border-left: 3px solid var(--academic-accent); }
 .course-group[hidden],
-.course-card[hidden] { display: none !important; }
+.course-card[hidden],
+.course-row[hidden] { display: none !important; }
 
 .academic-cv-download {
   display: flex;
@@ -463,9 +464,190 @@ html[data-theme="dark"] .academic-button--primary {
 
 .page__footer-disclosure { display: inline-block; margin-top: 0.3em; }
 
+/* Compact, scan-friendly treatment shared across the academic collections. */
+.academic-collection { margin-bottom: 1.2em; }
+.academic-collection__summary { margin-bottom: 1em; }
+.academic-card { padding: 0.85em 0.95em; }
+.academic-card-list { gap: 0.8em; }
+.academic-year { margin-top: 1.35em; }
+.academic-year__title { margin-bottom: 0.65em; }
+.teaching-timeline__item { margin-bottom: 0.9em; }
+
+.academic-home__intro { padding: 1.1em 1.25em; }
+.academic-home__intro > p:not(.academic-card__eyebrow) { margin-bottom: 0.55em; }
+.academic-home__focus-inline { font-size: 0.9em !important; line-height: 1.45 !important; }
+.academic-home__focus-inline strong { color: var(--global-base-color); }
+.academic-home__navigation,
+.academic-home__highlights,
+.academic-home__projects,
+.academic-home__personal { margin-top: 1em; }
+.academic-home h2 { margin-top: 1.05em; margin-bottom: 0.45em; }
+.academic-home__title { margin-top: 0 !important; }
+.academic-navigation-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55em; }
+.academic-navigation-card { min-height: 0; padding: 0.65em 0.75em; }
+.academic-navigation-card .academic-card__eyebrow { margin-bottom: 0.1em; font-size: 0.7em; }
+.academic-navigation-card .academic-card__title { margin: 0; font-size: 1em; }
+.academic-highlight-list { gap: 0.2em; }
+.academic-highlight-list li { padding: 0.38em 0 0.38em 0.7em; border: 0; border-left: 2px solid var(--academic-accent); background: transparent; }
+.academic-home__projects .academic-card-list { gap: 0.55em; }
+.academic-home__projects > p { margin: 0.35em 0; }
+.academic-home__personal p { margin-bottom: 0.5em; }
+
+.portfolio-card { padding: 0.8em 0.9em; }
+.portfolio-card .academic-card__eyebrow { margin-bottom: 0.1em; }
+.portfolio-card .academic-card__title { margin-bottom: 0.3em; }
+.portfolio-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0.7em;
+  margin: 0.2em 0 0.35em;
+  color: var(--global-text-color);
+  opacity: 0.82;
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+.portfolio-card__meta span + span::before { content: "·"; margin-right: 0.7em; }
+.portfolio-card .academic-card__summary { margin: 0.4em 0; font-size: 0.93em; line-height: 1.45; }
+.portfolio-card .academic-tags { gap: 0.25em; margin: 0.4em 0 0; }
+.portfolio-card .academic-tags li { padding: 0.12em 0.5em; font-size: 0.7em; }
+.portfolio-card__resources { gap: 0.4em; margin-top: 0.45em; }
+.portfolio-card__resources .academic-button { min-height: 2em; padding: 0.25em 0.6em; font-size: 0.8em; }
+.portfolio-card--compact { padding: 0.7em 0.8em; }
+.portfolio-card--compact .academic-card__summary { margin: 0.3em 0; }
+
+.course-groups { margin-top: 0.9em; }
+.course-group { margin: 0.65em 0; padding: 0.55em 0.85em; }
+.course-group__title { margin: 0; padding: 0; border: 0 !important; font-size: 1.08em; }
+.course-rows { margin-top: 0.25em; }
+.course-row { padding: 0.42em 0; border-top: 1px solid var(--global-border-color); }
+.course-row__title { margin: 0; font-family: $sans-serif-narrow; font-size: 0.94em; line-height: 1.35; }
+.course-row__details { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em 0.55em; margin: 0.12em 0 0 !important; font-size: 0.79em !important; line-height: 1.4; }
+.course-status { padding: 0.08em 0.45em; font-size: 0.68em; }
+.course-row__link { white-space: nowrap; }
+.course-filters { margin: 0.8em 0; padding: 0.75em 0.9em; }
+.course-filters h2 { margin-bottom: 0.45em; }
+.course-filters__controls { gap: 0.55em 0.8em; }
+.course-filters__result { margin-top: 0.45em; }
+
+.academic-cv-section { margin-top: 1.05em; }
+.academic-cv h2 { margin: 0 0 0.35em; padding-bottom: 0.2em; font-size: 1.15em; }
+.academic-cv-entry { margin: 0; padding: 0.45em 0; border-bottom: 1px solid var(--global-border-color); }
+.academic-cv-entry:last-of-type { border-bottom: 0; }
+.academic-cv-entry__header h3 { font-size: 1em; }
+.academic-cv-entry > p { margin-top: 0.2em; font-size: 0.9em !important; line-height: 1.4; }
+.academic-cv-entry .academic-card__eyebrow { margin: 0.2em 0; font-size: 0.72em; }
+.academic-cv-summary { margin: 0.25em 0 0.5em !important; font-size: 0.92em !important; }
+.academic-cv-list { margin: 0.25em 0; padding-left: 1.2em; }
+.academic-cv-list li { margin: 0.18em 0; font-size: 0.92em; }
+.academic-cv-download { padding: 0.8em 0.95em; }
+.academic-cv-download h2 { margin: 0.05em 0 0.2em; }
+.academic-cv-download p:last-child { font-size: 0.85em; }
+.academic-cv-navigation { margin: 0.7em 0; padding: 0.7em 0.9em; }
+.academic-cv-navigation ul { gap: 0.15em 0.8em; }
+.academic-cv-navigation li { font-size: 0.86em; line-height: 1.35; }
+
+@media (max-width: 600px) {
+  .academic-home__intro { padding: 0.9em; }
+  .academic-navigation-cards { gap: 0.4em; }
+  .academic-navigation-card { padding: 0.55em; }
+  .academic-card-list { gap: 0.6em; }
+  .portfolio-card__meta span + span::before { margin-right: 0.35em; }
+  .course-group { padding: 0.5em 0.65em; }
+  .course-row { padding: 0.35em 0; }
+  .course-row__details { column-gap: 0.4em; }
+  .academic-cv-navigation ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .academic-cv-download .academic-button { width: auto; }
+}
+
 @media (max-width: 600px) {
   .academic-card { padding: 0.9em; }
   .academic-resources > a { flex: 1 1 auto; }
   .academic-cv-download .academic-button { width: 100%; }
   .academic-cv-navigation ul { display: block; }
+}
+
+/* Responsive modular grids. The academic collection is the query container so
+   collapsing the profile column immediately changes the grid breakpoints. */
+.academic-collection {
+  container-name: academic-layout;
+  container-type: inline-size;
+}
+
+.academic-card-list,
+.course-groups,
+.academic-navigation-cards,
+.academic-highlight-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.academic-card-list > .academic-card { width: 100%; }
+.academic-card { display: flex; flex-direction: column; }
+.academic-card__body { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+.academic-card .academic-resources { margin-top: auto; padding-top: 0.65em; }
+.academic-card__title,
+.course-row__title { overflow-wrap: anywhere; }
+
+.academic-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.academic-card__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.talk-card,
+.teaching-card { height: 100%; }
+.talk-card .academic-card__body { min-width: 0; }
+.talk-card .academic-card__summary { -webkit-line-clamp: 3; }
+.teaching-card .academic-card__summary { -webkit-line-clamp: 3; }
+.teaching-card .academic-card__detail-link { margin-top: auto; padding-top: 0.7em; }
+
+.course-groups { gap: 0.75em; }
+.course-groups > .course-group { width: 100%; margin: 0; }
+.course-group { display: flex; flex-direction: column; }
+.course-rows { flex: 0 1 auto; }
+.course-row__title { display: block; }
+.course-row__details { overflow-wrap: anywhere; }
+
+.academic-navigation-card { height: 100%; }
+.academic-highlight-list { list-style: none; }
+
+.academic-cv-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1em; }
+.academic-cv-section > h2 { grid-column: 1 / -1; }
+.academic-cv-section > p:only-child { grid-column: 1 / -1; }
+.academic-cv-section#projects .academic-cv-entry > p,
+.academic-cv-section#teaching .academic-cv-entry > p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+
+.academic-home__focus-inline,
+.academic-cv-summary { overflow-wrap: anywhere; }
+
+@container academic-layout (min-width: 40rem) {
+  .academic-card-list,
+  .academic-navigation-cards,
+  .academic-highlight-list,
+  .course-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container academic-layout (min-width: 70rem) {
+  .academic-card-list,
+  .academic-navigation-cards,
+  .academic-highlight-list,
+  .course-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+}
+
+@container academic-layout (min-width: 58rem) {
+  .academic-cv-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-navigation-card { transition: none; }
 }

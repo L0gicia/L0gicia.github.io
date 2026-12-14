@@ -59,16 +59,25 @@ author_profile: true
   <noscript><p class="course-filters__noscript">Interactive filters need JavaScript; all coursework remains listed below.</p></noscript>
 
   <div class="course-groups" id="course-groups">
+    {% assign rendered_categories = "||" %}
     {% for section in site.data.coursework %}
-      <section class="course-group" data-course-group aria-labelledby="course-group-{{ section.category | slugify }}-{{ section.status }}">
-        <h2 class="course-group__title" id="course-group-{{ section.category | slugify }}-{{ section.status }}">{{ section.category | escape }} <span>{{ section.status | replace: "-", " " | capitalize | escape }}</span></h2>
-        <div class="academic-card-list">
-          {% for course in section.courses %}
-            {% assign course_status = course.status | default: section.status %}
-            {% include coursework-card.html course=course level=section.level status=course_status category=section.category %}
-          {% endfor %}
-        </div>
-      </section>
+      {% assign category_marker = section.category | append: "||" %}
+      {% unless rendered_categories contains category_marker %}
+        <section class="course-group academic-card" data-course-group aria-labelledby="course-group-{{ section.category | slugify }}">
+          <h2 class="course-group__title" id="course-group-{{ section.category | slugify }}">{{ section.category | escape }}</h2>
+          <div class="course-rows">
+            {% for related_section in site.data.coursework %}
+              {% if related_section.category == section.category %}
+                {% for course in related_section.courses %}
+                  {% assign course_status = course.status | default: related_section.status %}
+                  {% include coursework-card.html course=course level=related_section.level status=course_status %}
+                {% endfor %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </section>
+        {% assign rendered_categories = rendered_categories | append: category_marker %}
+      {% endunless %}
     {% endfor %}
   </div>
 </div>

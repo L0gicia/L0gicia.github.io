@@ -2,26 +2,17 @@
 
 ## Current State
 
-- Latest `master`: `6e6433f4a73d74b63c9fe96bd755911783a04f45` (December 14, 2026).
-- Latest merged PR: [#6, Talks and Teaching redesign](https://github.com/L0gicia/L0gicia.github.io/pull/6).
-- Active review PR: [#7, academic page redesign and shared project context](https://github.com/L0gicia/L0gicia.github.io/pull/7), implementation commit `61efdf0`. Awaiting user review; not merged.
-- Production: latest master deployment run [49219336605](https://github.com/L0gicia/L0gicia.github.io/actions/runs/49219336605) succeeded. PR #7 changes are not deployed.
-
-## Completed in PR #7
-
-- Redesigned the homepage, Research & Writing showcase, Coursework dashboard, and web CV using the Talks/Teaching academic card system. Kept Talks and Teaching content intact.
-- Preserved portfolio order and displayed dates: December 13, 2026; August 20, 2026; August 29, 2026.
-- Corrected independent-study source references to Kenneth Kunen and Thomas Jech. Classified only MATH 236 as planned graduate mathematics; MATH 110 and MATH H185 are upper-division. Rebuilt the synchronized PDF CV.
-- Added accessible theme, mobile navigation, and Follow controls; retained AcademicPages attribution. Added the exact AI assistance disclosure to the footer and AGENTS.md.
+- Latest `master`: `762eb1b701bcfd3cbc4b18e8c3f19bf28a0e0b3c`, merge of PR #7. GitHub reports PR #7 merged and its deployment build passed. This corrects the older handoff state.
+- Latest relevant PR: [#9, SITE-009 responsive modular layout and collapsible sidebar](https://github.com/L0gicia/L0gicia.github.io/pull/9), open from `site-009-modular-layout-sidebar` at `1615ebc`. It carries forward SITE-008 compactness changes and is awaiting design review. It has not been merged or deployed.
+- PR #8 remains open with overlapping compactness changes; those changes are included in PR #9. The PDF CV is unchanged.
 
 ## Validation
 
-- Strict production Jekyll build passed; AGENTS.md and docs/ are excluded from output.
-- GitHub Jekyll build check [49225663630](https://github.com/L0gicia/L0gicia.github.io/actions/runs/49225663630) passed for implementation commit `61efdf0`.
-- Internal-link check passed: 648 local links/assets across 28 generated HTML pages.
-- Playwright checked 11 pages (including Talks, Teaching, 404, and sitemap) at 9 widths in light and dark themes (198 combinations): no horizontal overflow, sidebar/footer overlap, or clipped profile links. Publication dates, filters (including reset and no-JavaScript visibility), keyboard controls, profile links, and the CV PDF response passed.
-- `npm run build:js` passed. Compiled PDF CV is two pages and both pages were visually inspected. Captured 16 review screenshots in `.github/review-screenshots/`.
+- Strict production Jekyll build and strict local-URL build passed; internal link, asset, and fragment scan found 0 errors across 28 generated pages and 124 local references.
+- Playwright checked 468 combinations across 13 routes, nine widths (375–1920px), light/dark themes, and expanded/collapsed sidebar states. No horizontal overflow or sidebar/content overlap. Keyboard Enter/Space, persistent preference, mobile Follow menu, filters, no-JavaScript course visibility, and exact Research & Writing dates passed. The main layout reaches the 1600px maximum at a 1920px viewport.
+- Matched before/after screenshots and heights are in `.github/review-screenshots/site-009/`. Against the SITE-008 pre-compaction baseline, six primary pages with the sidebar visible are 25.4% shorter at 1180px and 18.8% at 375px; collapsed, 36.4% and 33.2%. The prior baseline captures and heights are in `.github/review-screenshots/site-008/before/`.
+- JS bundle rebuilt; `git diff --check` passed. Local checks are not live-site checks.
 
 ## Outstanding
 
-- SITE-007 and OPS-001: awaiting user review of PR #7. Do not merge or report PR changes as live until approved. A live visual check is pending deployment after approval.
+- Review PR #9 before merge. After approval and merge, verify deployment and repeat checks on the live site.

@@ -1,18 +1,13 @@
 {% assign course = include.course %}
-<article class="academic-card course-card" data-course-card data-level="{{ include.level | escape }}" data-status="{{ include.status | escape }}">
-  <div class="academic-card__body">
-    <div class="course-card__topline">
-      <p class="academic-card__eyebrow">{{ include.category | escape }}</p>
+<article class="course-row" data-course-card data-level="{{ include.level | escape }}" data-status="{{ include.status | escape }}">
+  <div class="course-row__main">
+    <h3 class="course-row__title">{% if course.code %}<span class="course-card__code">{{ course.code | escape }}:</span> {% endif %}{{ course.name | escape }}</h3>
+    <p class="course-row__details">
       <span class="course-status course-status--{{ include.status | escape }}">{{ include.status | replace: "-", " " | capitalize | escape }}</span>
-    </div>
-    <h3 class="academic-card__title">
-      {% if course.code %}<span class="course-card__code">{{ course.code | escape }}:</span> {% endif %}{{ course.name | escape }}
-    </h3>
-    <dl class="academic-metadata academic-metadata--course">
-      {% if course.term %}<div><dt>Term</dt><dd>{{ course.term | escape }}</dd></div>{% endif %}
-      {% if course.instructor %}<div><dt>Instructor</dt><dd>{{ course.instructor | escape }}</dd></div>{% endif %}
-    </dl>
-    {% if course.description %}<p class="academic-card__summary">{{ course.description | escape }}</p>{% endif %}
-    {% if course.url %}<nav class="academic-resources" aria-label="Resources for {{ course.name | escape }}"><a class="academic-button" href="{{ course.url | relative_url }}">Related Project</a></nav>{% endif %}
+      {% if course.term %}<span>{{ course.term | escape }}</span>{% endif %}
+      {% if course.instructor %}<span>Instructor: {{ course.instructor | escape }}</span>{% endif %}
+      {% if course.description %}<span>{{ course.description | escape }}</span>{% endif %}
+      {% if course.url %}<a class="course-row__link" href="{{ course.url | relative_url }}">Related project</a>{% endif %}
+    </p>
   </div>
 </article>
