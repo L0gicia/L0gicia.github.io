@@ -4,7 +4,7 @@
 
 - Latest `master`: `2215406926da75c7aeead9dfd8154e00015cea84` (PR #13 merged). Latest confirmed deployment run `49367856601` succeeded.
 - PR #14 (`site/teaching-responsive-grid`) remains open for SITE-012. Its hosted run passed 46 checks and failed two pre-existing browser assertions; do not merge until the review is resolved and the user approves.
-- ARCH-001 is approved and in progress on `maintenance/academic-data-cv-generator`, branched from current `master`. This work is separate from PR #14 and is not deployed.
+- ARCH-001 is in review on PR #15 (`maintenance/academic-data-cv-generator`, head `5a346c1`), branched from current `master`. This work is separate from PR #14 and is not deployed.
 - GitHub Pages currently reports `build_type: legacy` with `master` as source. The new Actions publisher is under review; switch the Pages source to GitHub Actions after approval and merge before expecting it to publish.
 
 ## ARCH-001 Work
@@ -21,4 +21,4 @@
 
 ## Next Step
 
-Open the ARCH-001 review PR, resolve its hosted checks, and wait for user approval before merging. Do not change the Pages publishing source while the PR is under review.
+Review PR #15, resolve its hosted checks, and wait for user approval before merging. Do not change the Pages publishing source while the PR is under review.
