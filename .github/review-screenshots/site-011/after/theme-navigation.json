@@ -1,0 +1,42 @@
+{
+  "viewport": "402x874 CSS px, DPR 3, touch",
+  "network": "CSS delayed 500ms and JS 700ms per request",
+  "states": [
+    {
+      "path": "/portfolio/",
+      "theme": "dark",
+      "intro": true,
+      "html": "rgb(71, 71, 71)",
+      "body": "rgb(71, 71, 71)"
+    },
+    {
+      "path": "/talks/",
+      "theme": "dark",
+      "intro": true,
+      "html": "rgb(71, 71, 71)",
+      "body": "rgb(71, 71, 71)"
+    },
+    {
+      "path": "/teaching/",
+      "theme": "dark",
+      "intro": true,
+      "html": "rgb(71, 71, 71)",
+      "body": "rgb(71, 71, 71)"
+    },
+    {
+      "path": "/coursework/",
+      "theme": "dark",
+      "intro": true,
+      "html": "rgb(71, 71, 71)",
+      "body": "rgb(71, 71, 71)"
+    },
+    {
+      "path": "/cv/",
+      "theme": "dark",
+      "intro": true,
+      "html": "rgb(71, 71, 71)",
+      "body": "rgb(71, 71, 71)"
+    }
+  ],
+  "video": "/workspace/L0gicia.github.io/.github/review-screenshots/site-011/after/theme-navigation/407c674c7a0f7131ed4928a2333081d7.webm"
+}

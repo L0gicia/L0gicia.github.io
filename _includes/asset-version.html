@@ -1,0 +1,5 @@
+{%- if site.github.build_revision -%}
+{{- site.github.build_revision | escape -}}
+{%- else -%}
+{{- site.time | date: "%s" -}}
+{%- endif -%}

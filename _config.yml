@@ -168,6 +168,8 @@ include:
 exclude:
   - README.md
   - AGENTS.md
+  - CONTENT_GUIDE.md
+  - scripts/
   - docs/
   - "*.sublime-project"
   - "*.sublime-workspace"

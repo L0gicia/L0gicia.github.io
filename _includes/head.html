@@ -2,6 +2,33 @@
 
 <meta charset="utf-8">
 
+<script>
+  (function () {
+    var root = document.documentElement;
+    var storedTheme = null;
+    root.classList.add("no-intro");
+    try {
+      storedTheme = localStorage.getItem("theme");
+    } catch (error) {
+      storedTheme = null;
+    }
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var theme = storedTheme === "dark" || storedTheme === "light" ? storedTheme : (prefersDark ? "dark" : "light");
+    if (theme === "dark") {
+      root.setAttribute("data-theme", "dark");
+    } else {
+      root.removeAttribute("data-theme");
+    }
+    root.style.colorScheme = theme;
+  })();
+</script>
+
+<style>
+  :root { --global-bg-color: #fff; }
+  :root[data-theme="dark"] { --global-bg-color: #474747; }
+  html, body { background-color: var(--global-bg-color); }
+</style>
+
 {% include seo.html %}
 
 <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
@@ -21,4 +48,4 @@
 </script>
 
 <!-- For all browsers -->
-<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">
+<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css?v={% include asset-version.html %}">

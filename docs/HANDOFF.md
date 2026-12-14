@@ -2,20 +2,21 @@
 
 ## Current State
 
-- Latest `master`: `e439dc20ee31e9344749946e4059fdb2f183c92b`, merging PR #9. PR #9 is merged; PR #8 is closed without merging and superseded by the SITE-008 compactness work included in #9.
-- Latest relevant PR: [#10, SITE-010 mobile layout corrections and authorization policy](https://github.com/L0gicia/L0gicia.github.io/pull/10), open from `site-010-mobile-layout-authorization`, based on current master. Implementation commit `e939e5b`; GitHub reports the PR clean and mergeable. It must remain unmerged until user approval.
-- SITE-009 deployment status and live-site rendering were not independently confirmed during this task.
-- Preserve the approved academic information, URLs, publication dates, PDFs, footer disclosure, preferences, and modular layouts.
+- Latest `master`: `0aab0d80003851a5e537199acd56a5310151773e`, merging PR #10. PR #9 and PR #10 are merged. PR #8 is closed without merging and superseded by PR #9.
+- Current branch: `site-011-mobile-regression-content-guide`. PR #11 is for review and must remain unmerged pending user approval.
+- The live site’s CSS and JavaScript were fetched and byte-compared with a strict local build of current master; both matched. The live files have no version query and report `Cache-Control: max-age=600`. This supports stale client cache as a cause, but the cache state on the user’s iPhone was not observable.
+- PR #11 is not deployed. Verify its exact versioned assets and behavior on production after an approved merge.
 
-## SITE-010 Validation
+## Maintenance and SITE-011
 
-- Strict production and local Jekyll builds passed. Internal-link, asset, and fragment validation found 0 errors across 28 generated pages and 124 local references; `AGENTS.md` and `docs/` remain excluded from output.
-- Playwright mobile touch emulation checked 360 page/width/theme/sidebar combinations across 10 routes and widths 320, 375, 390, 393, 430, 768, 925, 1180, and 1440. There were no masthead-control intersections (1,008 pairwise checks), horizontal overflow, or footer/content overlap. Touch tested menu, profile, theme, Follow, and a navigation link at widths through 925px. Keyboard Enter/Space, Escape-close/focus return, and visible focus rings passed.
-- The profile panel measures 158.2px at 375px and 158.8px at 390px, down 62.8% and 62.7% from 425.7px. Orientation-size round trips kept the masthead offset correct. Before/after light/dark captures and measurements are in `.github/review-screenshots/site-010/`.
-- `npm run build:js`, strict builds, `git diff --check`, course filters, modular cards, saved preferences, and the original project dates passed. The PDF CV is unchanged.
-- GitHub Jekyll build check run #25 on the implementation commit passed. This task did not verify live deployment.
-- Playwright WebKit was unavailable because its browser executable is not installed. Live-site checks have not been performed.
+- Added `CONTENT_GUIDE.md`, four reusable templates, and a standard-library Ruby validator. Existing portfolio display order remains explicit because publication-date ordering would reorder Effects of Group Dynamics and Collatz; exact completion dates for all projects are not available. Shared data generation is documented as a future proposal requiring approval.
+- Local CSS/JavaScript URLs use GitHub Pages’ deployment revision, with an automatic build-time fallback for local builds. Two simulated revision builds generated distinct URLs.
+- Saved/system theme is initialized synchronously before styles; root/body backgrounds match; initial entrance animations are suppressed and global reduced-motion rules apply.
+- `npm run validate:content` passed and correctly rejected test cases for invalid statuses, missing PDFs, duplicate permalinks, and CV course-code mismatches. Strict production and local Jekyll builds passed; collaboration/content tooling is excluded from output.
+- Playwright Chromium touch runs used iPhone 17-sized 402×874 CSS metrics, DPR 3, and 300–400 ms CSS/JS delays. Six local widths (320–430) passed in light and dark modes; at 402px, all five primary destinations were tapped in both themes on local and live baselines. Profile and theme toggles, saved themes, titles, and root/body colors were checked.
+- Frame sampling showed no bright frames after initial load in the local dark-mode navigation recording (maximum luma 81 after 0.8s); the deployed baseline recording contained repeated bright frames (luma 255). WebKit was downloaded but could not launch: host GTK/graphics libraries are missing and the environment has no package index/helper. Chromium results do not establish full iPhone compatibility.
 
 ## Outstanding
 
-- Review PR #10; verify deployment and live behavior only after a later approved merge.
+- Review PR #11; do not merge without explicit approval.
+- After approval and deployment, verify versioned asset URLs and contents from the live site. WebKit/iPhone verification remains blocked by missing host libraries.

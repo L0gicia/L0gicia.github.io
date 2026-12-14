@@ -1,0 +1,9 @@
+- category: "Existing academic category"
+  level: "upper-division" # Choose the correct level for this category.
+  status: "planned" # Use planned, ongoing, or completed.
+  courses:
+    - code: "Official course code, if assigned"
+      name: "Official course title"
+      term: "Term YYYY"
+      instructor: "Instructor, if known"
+      description: "Optional concise description"

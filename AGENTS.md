@@ -47,12 +47,36 @@
 - Prefer reusable Liquid templates, structured YAML metadata, and scoped SCSS.
 - Do not modify unrelated content.
 - Use Git diffs to minimize context usage.
+- Follow `CONTENT_GUIDE.md` and its templates for ordinary content additions; they should not require HTML, CSS, JavaScript, or layout-template edits.
+- Keep the web CV and LaTeX/PDF CV synchronized when CV information changes; preserve independent formatting and visually inspect recompiled PDFs.
+- Do not undertake a structured-data migration without presenting the approach for approval.
+- Do not renumber existing portfolio entries when adding one; preserve the current display order and follow the ordering guidance in `CONTENT_GUIDE.md`.
+
+## Asset Caching and Browser Compatibility
+
+- Version local CSS and JavaScript asset URLs automatically from the GitHub Pages deployment commit SHA. Keep version URLs stable for a given deployment so browsers can cache assets; do not use manually maintained version numbers.
+- After each navigation-related change, test the rendered navigation by opening it with pointer/touch input and following every primary destination.
+- Verify the CSS and JavaScript URLs in the deployed HTML and retrieve those exact assets after deployment. Compare their contents with the assets generated from the deployed source commit. Clearly distinguish local-build checks from deployed checks.
+- For mobile layout or navigation changes, test a WebKit browser at iPhone-sized dimensions. Chrome on iOS uses WebKit; Chromium emulation alone does not establish mobile compatibility. If WebKit or an iOS device is unavailable, report the limitation and do not claim full mobile compatibility.
+- Use automatic deployment-commit or content-hash versions for local CSS and JavaScript. Never require a manually bumped version, and keep stable URLs throughout a deployment.
+
+## Accessibility, Motion, and Theme Initialization
+
+- Read a saved light/dark preference synchronously before the first paint. Initialize the root theme and matching HTML/body backgrounds before loading page styles.
+- Prevent initial entrance animations or color transitions from revealing a bright background when opening pages in dark mode.
+- Respect `prefers-reduced-motion` for all site animations, transitions, and smooth scrolling.
+- Avoid strobing, blinking, or repeated high-contrast flashes. When theme or navigation changes affect rendering, inspect frame-by-frame recordings under throttled network conditions.
+- Test page-to-page navigation in both saved themes and confirm the selected theme persists without a bright flash.
 
 ## Validation
 
 - Run the strict Jekyll build.
 - Run internal-link validation.
 - For visual changes, test appropriate desktop and mobile viewports.
+- For navigation or asset changes, confirm functional navigation, versioned asset URLs, and deployed asset contents after deployment.
+- Mobile compatibility requires WebKit testing at an iPhone-sized viewport; Chromium results alone are insufficient.
+- Theme and navigation changes must be checked page-to-page in both themes under throttled network conditions; inspect frame-by-frame recordings for bright flashes.
+- Respect reduced-motion preferences and do not introduce photosensitivity risks.
 - Verify the specific requested outcomes, not just successful compilation.
 - Never claim a test passed unless it was performed.
 - Clearly distinguish local testing from live website testing.

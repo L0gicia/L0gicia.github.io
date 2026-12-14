@@ -3,6 +3,7 @@
    ========================================================================== */
 html {
   min-height: 100%;
+  background-color: var(--global-bg-color);
   
   scroll-behavior: smooth;
 }
@@ -24,6 +25,17 @@ body {
     /* when primary navigation is visible, the content in the background won't scroll */
     overflow: hidden;
   }
+}
+
+/* Apply theme and show content immediately, without entrance animation flashes. */
+html.no-intro .masthead,
+html.no-intro .breadcrumbs,
+html.no-intro #main,
+html.no-intro .page__hero,
+html.no-intro .page__footer {
+  animation: none !important;
+  -webkit-animation: none !important;
+  opacity: 1 !important;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -365,3 +377,16 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a,
       display: none;
     }
   }
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto !important; }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

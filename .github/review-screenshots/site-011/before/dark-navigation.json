@@ -1,0 +1,42 @@
+{
+  "viewport": "402x874 CSS px, DPR 3, touch",
+  "network": "deployed CSS delayed 500ms and JavaScript 700ms per request",
+  "states": [
+    {
+      "path": "/portfolio/",
+      "theme": "dark",
+      "intro": false,
+      "html": "rgb(71, 71, 71)",
+      "body": "rgb(71, 71, 71)"
+    },
+    {
+      "path": "/talks/",
+      "theme": "dark",
+      "intro": false,
+      "html": "rgb(71, 71, 71)",
+      "body": "rgb(71, 71, 71)"
+    },
+    {
+      "path": "/teaching/",
+      "theme": "dark",
+      "intro": false,
+      "html": "rgb(71, 71, 71)",
+      "body": "rgb(71, 71, 71)"
+    },
+    {
+      "path": "/coursework/",
+      "theme": "dark",
+      "intro": false,
+      "html": "rgb(71, 71, 71)",
+      "body": "rgb(71, 71, 71)"
+    },
+    {
+      "path": "/cv/",
+      "theme": "dark",
+      "intro": false,
+      "html": "rgb(71, 71, 71)",
+      "body": "rgb(71, 71, 71)"
+    }
+  ],
+  "video": "/workspace/L0gicia.github.io/.github/review-screenshots/site-011/before/dark-navigation-video/7b6330728c805d9d6afd6d879037beae.webm"
+}

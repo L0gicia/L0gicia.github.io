@@ -1,0 +1,854 @@
+[
+  {
+    "label": "live",
+    "width": 320,
+    "titleText": "David Ni",
+    "titleHtml": "<span class=\"masthead__site-name--full\">David Ni / Mathematics</span><span class=\"masthead__site-name--short\">David Ni</span>",
+    "docTitle": "About Me - David Ni / Mathematics",
+    "nav": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 8.796875,
+      "y": 4.796875,
+      "width": 302.40625,
+      "height": 44
+    },
+    "links": [
+      "David Ni / MathematicsDavid Ni"
+    ],
+    "menu": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 172.828125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profile": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 220.015625,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "theme": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 267.203125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profilePanel": {
+      "display": "block",
+      "visibility": "visible",
+      "x": 16,
+      "y": 92.78125,
+      "width": 288,
+      "height": 196.203125
+    },
+    "person": {
+      "display": "grid",
+      "visibility": "visible",
+      "x": 27,
+      "y": 101.78125,
+      "width": 268,
+      "height": 178.203125
+    },
+    "personGrid": "48px 148.031px 57.5938px",
+    "bodyOverflow": false,
+    "css": "https://l0gicia.github.io/assets/css/main.css",
+    "js": "https://l0gicia.github.io/assets/js/main.min.js",
+    "menuAfterClick": true,
+    "dropdownItems": [
+      "Research & Writing",
+      "Talks",
+      "Teaching",
+      "Coursework",
+      "CV"
+    ],
+    "errors": []
+  },
+  {
+    "label": "live",
+    "width": 375,
+    "titleText": "David Ni",
+    "titleHtml": "<span class=\"masthead__site-name--full\">David Ni / Mathematics</span><span class=\"masthead__site-name--short\">David Ni</span>",
+    "docTitle": "About Me - David Ni / Mathematics",
+    "nav": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 8.796875,
+      "y": 4.796875,
+      "width": 357.40625,
+      "height": 44
+    },
+    "links": [
+      "David Ni / MathematicsDavid Ni"
+    ],
+    "menu": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 227.828125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profile": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 275.015625,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "theme": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 322.203125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profilePanel": {
+      "display": "block",
+      "visibility": "visible",
+      "x": 16,
+      "y": 92.78125,
+      "width": 343,
+      "height": 158.171875
+    },
+    "person": {
+      "display": "grid",
+      "visibility": "visible",
+      "x": 27.25,
+      "y": 102.03125,
+      "width": 322.5,
+      "height": 139.671875
+    },
+    "personGrid": "52.5px 197.406px 57.5938px",
+    "bodyOverflow": false,
+    "css": "https://l0gicia.github.io/assets/css/main.css",
+    "js": "https://l0gicia.github.io/assets/js/main.min.js",
+    "menuAfterClick": true,
+    "dropdownItems": [
+      "Research & Writing",
+      "Talks",
+      "Teaching",
+      "Coursework",
+      "CV"
+    ],
+    "errors": []
+  },
+  {
+    "label": "live",
+    "width": 390,
+    "titleText": "David Ni",
+    "titleHtml": "<span class=\"masthead__site-name--full\">David Ni / Mathematics</span><span class=\"masthead__site-name--short\">David Ni</span>",
+    "docTitle": "About Me - David Ni / Mathematics",
+    "nav": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 8.796875,
+      "y": 4.796875,
+      "width": 372.40625,
+      "height": 44
+    },
+    "links": [
+      "David Ni / MathematicsDavid Ni",
+      "Research & Writing"
+    ],
+    "menu": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 242.828125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profile": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 290.015625,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "theme": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 337.203125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profilePanel": {
+      "display": "block",
+      "visibility": "visible",
+      "x": 16,
+      "y": 92.78125,
+      "width": 358,
+      "height": 158.828125
+    },
+    "person": {
+      "display": "grid",
+      "visibility": "visible",
+      "x": 27.578125,
+      "y": 102.359375,
+      "width": 336.84375,
+      "height": 139.671875
+    },
+    "personGrid": "54.5938px 209.062px 57.5938px",
+    "bodyOverflow": false,
+    "css": "https://l0gicia.github.io/assets/css/main.css",
+    "js": "https://l0gicia.github.io/assets/js/main.min.js",
+    "menuAfterClick": true,
+    "dropdownItems": [
+      "Talks",
+      "Teaching",
+      "Coursework",
+      "CV"
+    ],
+    "errors": []
+  },
+  {
+    "label": "live",
+    "width": 393,
+    "titleText": "David Ni",
+    "titleHtml": "<span class=\"masthead__site-name--full\">David Ni / Mathematics</span><span class=\"masthead__site-name--short\">David Ni</span>",
+    "docTitle": "About Me - David Ni / Mathematics",
+    "nav": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 8.796875,
+      "y": 4.796875,
+      "width": 375.40625,
+      "height": 44
+    },
+    "links": [
+      "David Ni / MathematicsDavid Ni",
+      "Research & Writing"
+    ],
+    "menu": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 245.828125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profile": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 293.015625,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "theme": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 340.203125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profilePanel": {
+      "display": "block",
+      "visibility": "visible",
+      "x": 16,
+      "y": 92.78125,
+      "width": 361,
+      "height": 158.953125
+    },
+    "person": {
+      "display": "grid",
+      "visibility": "visible",
+      "x": 27.640625,
+      "y": 102.421875,
+      "width": 339.71875,
+      "height": 139.671875
+    },
+    "personGrid": "55.0156px 211.391px 57.5938px",
+    "bodyOverflow": false,
+    "css": "https://l0gicia.github.io/assets/css/main.css",
+    "js": "https://l0gicia.github.io/assets/js/main.min.js",
+    "menuAfterClick": true,
+    "dropdownItems": [
+      "Talks",
+      "Teaching",
+      "Coursework",
+      "CV"
+    ],
+    "errors": []
+  },
+  {
+    "label": "live",
+    "width": 402,
+    "titleText": "David Ni",
+    "titleHtml": "<span class=\"masthead__site-name--full\">David Ni / Mathematics</span><span class=\"masthead__site-name--short\">David Ni</span>",
+    "docTitle": "About Me - David Ni / Mathematics",
+    "nav": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 8.796875,
+      "y": 4.796875,
+      "width": 384.40625,
+      "height": 44
+    },
+    "links": [
+      "David Ni / MathematicsDavid Ni",
+      "Research & Writing"
+    ],
+    "menu": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 254.828125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profile": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 302.015625,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "theme": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 349.203125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profilePanel": {
+      "display": "block",
+      "visibility": "visible",
+      "x": 16,
+      "y": 92.78125,
+      "width": 370,
+      "height": 140.09375
+    },
+    "person": {
+      "display": "grid",
+      "visibility": "visible",
+      "x": 27.84375,
+      "y": 102.625,
+      "width": 348.3125,
+      "height": 120.40625
+    },
+    "personGrid": "56.2656px 218.391px 57.5938px",
+    "bodyOverflow": false,
+    "css": "https://l0gicia.github.io/assets/css/main.css",
+    "js": "https://l0gicia.github.io/assets/js/main.min.js",
+    "menuAfterClick": true,
+    "dropdownItems": [
+      "Talks",
+      "Teaching",
+      "Coursework",
+      "CV"
+    ],
+    "errors": []
+  },
+  {
+    "label": "live",
+    "width": 430,
+    "titleText": "David Ni",
+    "titleHtml": "<span class=\"masthead__site-name--full\">David Ni / Mathematics</span><span class=\"masthead__site-name--short\">David Ni</span>",
+    "docTitle": "About Me - David Ni / Mathematics",
+    "nav": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 8.796875,
+      "y": 4.796875,
+      "width": 412.40625,
+      "height": 44
+    },
+    "links": [
+      "David Ni / MathematicsDavid Ni",
+      "Research & Writing",
+      "Talks"
+    ],
+    "menu": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 282.828125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profile": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 330.015625,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "theme": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 377.203125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profilePanel": {
+      "display": "block",
+      "visibility": "visible",
+      "x": 16,
+      "y": 92.78125,
+      "width": 398,
+      "height": 141.3125
+    },
+    "person": {
+      "display": "grid",
+      "visibility": "visible",
+      "x": 28.453125,
+      "y": 103.234375,
+      "width": 375.09375,
+      "height": 120.40625
+    },
+    "personGrid": "60px 240.312px 57.5938px",
+    "bodyOverflow": false,
+    "css": "https://l0gicia.github.io/assets/css/main.css",
+    "js": "https://l0gicia.github.io/assets/js/main.min.js",
+    "menuAfterClick": true,
+    "dropdownItems": [
+      "Teaching",
+      "Coursework",
+      "CV"
+    ],
+    "errors": []
+  },
+  {
+    "label": "local",
+    "width": 320,
+    "titleText": "David Ni",
+    "titleHtml": "<span class=\"masthead__site-name--full\">David Ni / Mathematics</span><span class=\"masthead__site-name--short\">David Ni</span>",
+    "docTitle": "About Me - David Ni / Mathematics",
+    "nav": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 8.796875,
+      "y": 4.796875,
+      "width": 302.40625,
+      "height": 44
+    },
+    "links": [
+      "David Ni / MathematicsDavid Ni"
+    ],
+    "menu": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 172.828125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profile": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 220.015625,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "theme": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 267.203125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profilePanel": {
+      "display": "block",
+      "visibility": "visible",
+      "x": 16,
+      "y": 92.78125,
+      "width": 288,
+      "height": 196.203125
+    },
+    "person": {
+      "display": "grid",
+      "visibility": "visible",
+      "x": 27,
+      "y": 101.78125,
+      "width": 268,
+      "height": 178.203125
+    },
+    "personGrid": "48px 148.031px 57.5938px",
+    "bodyOverflow": false,
+    "css": "https://l0gicia.github.io/assets/css/main.css",
+    "js": "https://l0gicia.github.io/assets/js/main.min.js",
+    "menuAfterClick": true,
+    "dropdownItems": [
+      "Research & Writing",
+      "Talks",
+      "Teaching",
+      "Coursework",
+      "CV"
+    ],
+    "errors": []
+  },
+  {
+    "label": "local",
+    "width": 375,
+    "titleText": "David Ni",
+    "titleHtml": "<span class=\"masthead__site-name--full\">David Ni / Mathematics</span><span class=\"masthead__site-name--short\">David Ni</span>",
+    "docTitle": "About Me - David Ni / Mathematics",
+    "nav": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 8.796875,
+      "y": 4.796875,
+      "width": 357.40625,
+      "height": 44
+    },
+    "links": [
+      "David Ni / MathematicsDavid Ni"
+    ],
+    "menu": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 227.828125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profile": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 275.015625,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "theme": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 322.203125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profilePanel": {
+      "display": "block",
+      "visibility": "visible",
+      "x": 16,
+      "y": 92.78125,
+      "width": 343,
+      "height": 158.171875
+    },
+    "person": {
+      "display": "grid",
+      "visibility": "visible",
+      "x": 27.25,
+      "y": 102.03125,
+      "width": 322.5,
+      "height": 139.671875
+    },
+    "personGrid": "52.5px 197.406px 57.5938px",
+    "bodyOverflow": false,
+    "css": "https://l0gicia.github.io/assets/css/main.css",
+    "js": "https://l0gicia.github.io/assets/js/main.min.js",
+    "menuAfterClick": true,
+    "dropdownItems": [
+      "Research & Writing",
+      "Talks",
+      "Teaching",
+      "Coursework",
+      "CV"
+    ],
+    "errors": []
+  },
+  {
+    "label": "local",
+    "width": 390,
+    "titleText": "David Ni",
+    "titleHtml": "<span class=\"masthead__site-name--full\">David Ni / Mathematics</span><span class=\"masthead__site-name--short\">David Ni</span>",
+    "docTitle": "About Me - David Ni / Mathematics",
+    "nav": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 8.796875,
+      "y": 4.796875,
+      "width": 372.40625,
+      "height": 44
+    },
+    "links": [
+      "David Ni / MathematicsDavid Ni",
+      "Research & Writing"
+    ],
+    "menu": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 242.828125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profile": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 290.015625,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "theme": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 337.203125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profilePanel": {
+      "display": "block",
+      "visibility": "visible",
+      "x": 16,
+      "y": 92.78125,
+      "width": 358,
+      "height": 158.828125
+    },
+    "person": {
+      "display": "grid",
+      "visibility": "visible",
+      "x": 27.578125,
+      "y": 102.359375,
+      "width": 336.84375,
+      "height": 139.671875
+    },
+    "personGrid": "54.5938px 209.062px 57.5938px",
+    "bodyOverflow": false,
+    "css": "https://l0gicia.github.io/assets/css/main.css",
+    "js": "https://l0gicia.github.io/assets/js/main.min.js",
+    "menuAfterClick": true,
+    "dropdownItems": [
+      "Talks",
+      "Teaching",
+      "Coursework",
+      "CV"
+    ],
+    "errors": []
+  },
+  {
+    "label": "local",
+    "width": 393,
+    "titleText": "David Ni",
+    "titleHtml": "<span class=\"masthead__site-name--full\">David Ni / Mathematics</span><span class=\"masthead__site-name--short\">David Ni</span>",
+    "docTitle": "About Me - David Ni / Mathematics",
+    "nav": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 8.796875,
+      "y": 4.796875,
+      "width": 375.40625,
+      "height": 44
+    },
+    "links": [
+      "David Ni / MathematicsDavid Ni",
+      "Research & Writing"
+    ],
+    "menu": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 245.828125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profile": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 293.015625,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "theme": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 340.203125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profilePanel": {
+      "display": "block",
+      "visibility": "visible",
+      "x": 16,
+      "y": 92.78125,
+      "width": 361,
+      "height": 158.953125
+    },
+    "person": {
+      "display": "grid",
+      "visibility": "visible",
+      "x": 27.640625,
+      "y": 102.421875,
+      "width": 339.71875,
+      "height": 139.671875
+    },
+    "personGrid": "55.0156px 211.391px 57.5938px",
+    "bodyOverflow": false,
+    "css": "https://l0gicia.github.io/assets/css/main.css",
+    "js": "https://l0gicia.github.io/assets/js/main.min.js",
+    "menuAfterClick": true,
+    "dropdownItems": [
+      "Talks",
+      "Teaching",
+      "Coursework",
+      "CV"
+    ],
+    "errors": []
+  },
+  {
+    "label": "local",
+    "width": 402,
+    "titleText": "David Ni",
+    "titleHtml": "<span class=\"masthead__site-name--full\">David Ni / Mathematics</span><span class=\"masthead__site-name--short\">David Ni</span>",
+    "docTitle": "About Me - David Ni / Mathematics",
+    "nav": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 8.796875,
+      "y": 4.796875,
+      "width": 384.40625,
+      "height": 44
+    },
+    "links": [
+      "David Ni / MathematicsDavid Ni",
+      "Research & Writing"
+    ],
+    "menu": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 254.828125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profile": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 302.015625,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "theme": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 349.203125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profilePanel": {
+      "display": "block",
+      "visibility": "visible",
+      "x": 16,
+      "y": 92.78125,
+      "width": 370,
+      "height": 140.09375
+    },
+    "person": {
+      "display": "grid",
+      "visibility": "visible",
+      "x": 27.84375,
+      "y": 102.625,
+      "width": 348.3125,
+      "height": 120.40625
+    },
+    "personGrid": "56.2656px 218.391px 57.5938px",
+    "bodyOverflow": false,
+    "css": "https://l0gicia.github.io/assets/css/main.css",
+    "js": "https://l0gicia.github.io/assets/js/main.min.js",
+    "menuAfterClick": true,
+    "dropdownItems": [
+      "Talks",
+      "Teaching",
+      "Coursework",
+      "CV"
+    ],
+    "errors": []
+  },
+  {
+    "label": "local",
+    "width": 430,
+    "titleText": "David Ni",
+    "titleHtml": "<span class=\"masthead__site-name--full\">David Ni / Mathematics</span><span class=\"masthead__site-name--short\">David Ni</span>",
+    "docTitle": "About Me - David Ni / Mathematics",
+    "nav": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 8.796875,
+      "y": 4.796875,
+      "width": 412.40625,
+      "height": 44
+    },
+    "links": [
+      "David Ni / MathematicsDavid Ni",
+      "Research & Writing",
+      "Talks"
+    ],
+    "menu": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 282.828125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profile": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 330.015625,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "theme": {
+      "display": "flex",
+      "visibility": "visible",
+      "x": 377.203125,
+      "y": 4.796875,
+      "width": 44,
+      "height": 44
+    },
+    "profilePanel": {
+      "display": "block",
+      "visibility": "visible",
+      "x": 16,
+      "y": 92.78125,
+      "width": 398,
+      "height": 141.3125
+    },
+    "person": {
+      "display": "grid",
+      "visibility": "visible",
+      "x": 28.453125,
+      "y": 103.234375,
+      "width": 375.09375,
+      "height": 120.40625
+    },
+    "personGrid": "60px 240.312px 57.5938px",
+    "bodyOverflow": false,
+    "css": "https://l0gicia.github.io/assets/css/main.css",
+    "js": "https://l0gicia.github.io/assets/js/main.min.js",
+    "menuAfterClick": true,
+    "dropdownItems": [
+      "Teaching",
+      "Coursework",
+      "CV"
+    ],
+    "errors": []
+  }
+]
