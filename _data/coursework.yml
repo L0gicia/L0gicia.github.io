@@ -26,7 +26,7 @@
     - code: "MATH 128A"
       name: "Numerical Analysis"
       term: "Summer 2026"
-- category: "Upper-Division Mathematics — Planned"
+- category: "Upper-Division Mathematics"
   level: "upper-division"
   status: "planned"
   courses:
@@ -66,7 +66,7 @@
     - code: "EDSTEM 131AC"
       name: "Classroom Interactions in Science and Mathematics: A Focus on Equity and Urban Schools"
       term: "Fall 2026"
-- category: "STEM Education — Planned"
+- category: "STEM Education"
   level: "stem-education"
   status: "planned"
   courses:
@@ -85,7 +85,7 @@
       term: "Fall 2026"
       description: "UC Berkeley Mathematics DRP; mentor Sai Sanjeev Balakrishnan. Studied Humphreys' Introduction to Lie Algebras and Representation Theory."
       url: /portfolio/lie-algebras-decompositions/
-- category: "Independent Study — Planned"
+- category: "Independent Study"
   level: "independent-study"
   status: "planned"
   courses:
