@@ -1,0 +1,352 @@
+[
+  {
+    "page": "home",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 2373
+  },
+  {
+    "page": "research",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 1441
+  },
+  {
+    "page": "talks",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 900
+  },
+  {
+    "page": "teaching",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 1699
+  },
+  {
+    "page": "coursework",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 2566
+  },
+  {
+    "page": "cv",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 2757
+  },
+  {
+    "page": "lie-algebras",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 1478
+  },
+  {
+    "page": "education-project",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 1731
+  },
+  {
+    "page": "collatz-project",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 1079
+  },
+  {
+    "page": "collatz-talk",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 1238
+  },
+  {
+    "page": "teaching-fall",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 1092
+  },
+  {
+    "page": "teaching-summer",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 1320
+  },
+  {
+    "page": "teaching-spring",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 946
+  },
+  {
+    "page": "home",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 1859
+  },
+  {
+    "page": "research",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 1215
+  },
+  {
+    "page": "talks",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 900
+  },
+  {
+    "page": "teaching",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 1570
+  },
+  {
+    "page": "coursework",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 2013
+  },
+  {
+    "page": "cv",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 2449
+  },
+  {
+    "page": "lie-algebras",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 1338
+  },
+  {
+    "page": "education-project",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 1424
+  },
+  {
+    "page": "collatz-project",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 959
+  },
+  {
+    "page": "collatz-talk",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 1238
+  },
+  {
+    "page": "teaching-fall",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 959
+  },
+  {
+    "page": "teaching-summer",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 1227
+  },
+  {
+    "page": "teaching-spring",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "hidden",
+    "height": 905
+  },
+  {
+    "page": "home",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 2373
+  },
+  {
+    "page": "home",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "collapsed",
+    "height": 1859
+  },
+  {
+    "page": "home",
+    "width": 375,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 3031
+  },
+  {
+    "page": "home",
+    "width": 375,
+    "theme": "light",
+    "sidebar": "collapsed",
+    "height": 2573
+  },
+  {
+    "page": "research",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 1441
+  },
+  {
+    "page": "research",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "collapsed",
+    "height": 1215
+  },
+  {
+    "page": "research",
+    "width": 375,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 2120
+  },
+  {
+    "page": "research",
+    "width": 375,
+    "theme": "light",
+    "sidebar": "collapsed",
+    "height": 1662
+  },
+  {
+    "page": "talks",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 900
+  },
+  {
+    "page": "talks",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "collapsed",
+    "height": 900
+  },
+  {
+    "page": "talks",
+    "width": 375,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 1323
+  },
+  {
+    "page": "talks",
+    "width": 375,
+    "theme": "light",
+    "sidebar": "collapsed",
+    "height": 865
+  },
+  {
+    "page": "teaching",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 1699
+  },
+  {
+    "page": "teaching",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "collapsed",
+    "height": 1570
+  },
+  {
+    "page": "teaching",
+    "width": 375,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 2207
+  },
+  {
+    "page": "teaching",
+    "width": 375,
+    "theme": "light",
+    "sidebar": "collapsed",
+    "height": 1749
+  },
+  {
+    "page": "coursework",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 2566
+  },
+  {
+    "page": "coursework",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "collapsed",
+    "height": 2013
+  },
+  {
+    "page": "coursework",
+    "width": 375,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 3204
+  },
+  {
+    "page": "coursework",
+    "width": 375,
+    "theme": "light",
+    "sidebar": "collapsed",
+    "height": 2747
+  },
+  {
+    "page": "cv",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 2757
+  },
+  {
+    "page": "cv",
+    "width": 1180,
+    "theme": "light",
+    "sidebar": "collapsed",
+    "height": 2449
+  },
+  {
+    "page": "cv",
+    "width": 375,
+    "theme": "light",
+    "sidebar": "visible",
+    "height": 3642
+  },
+  {
+    "page": "cv",
+    "width": 375,
+    "theme": "light",
+    "sidebar": "collapsed",
+    "height": 3184
+  }
+]

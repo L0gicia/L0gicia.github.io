@@ -156,6 +156,28 @@ $(document).ready(function () {
   // Enable the theme toggle
   $('#theme-toggle').on('click', toggleTheme);
 
+  // Restore and toggle the author's profile sidebar preference.
+  const profileSidebarToggle = document.getElementById("profile-sidebar-toggle");
+  if (profileSidebarToggle) {
+    const sidebarButton = profileSidebarToggle.querySelector("button");
+    let sidebarCollapsed = document.documentElement.classList.contains("profile-sidebar-collapsed");
+
+    function updateSidebarToggle() {
+      document.documentElement.classList.toggle("profile-sidebar-collapsed", sidebarCollapsed);
+      sidebarButton.setAttribute("aria-expanded", String(!sidebarCollapsed));
+      sidebarButton.setAttribute("aria-label", sidebarCollapsed ? "Show profile sidebar" : "Hide profile sidebar");
+    }
+
+    updateSidebarToggle();
+    sidebarButton.addEventListener("click", function () {
+      sidebarCollapsed = !sidebarCollapsed;
+      updateSidebarToggle();
+      try {
+        localStorage.setItem("profile-sidebar-collapsed", String(sidebarCollapsed));
+      } catch (error) { /* The current-page preference still works without storage. */ }
+    });
+  }
+
   // Follow menu drop down
   $(".author__urls-wrapper button").on("click", function () {
     $(".author__urls").fadeToggle("fast", function () { });

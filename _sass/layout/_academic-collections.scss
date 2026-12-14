@@ -565,3 +565,89 @@ html[data-theme="dark"] .academic-button--primary {
   .academic-cv-download .academic-button { width: 100%; }
   .academic-cv-navigation ul { display: block; }
 }
+
+/* Responsive modular grids. The academic collection is the query container so
+   collapsing the profile column immediately changes the grid breakpoints. */
+.academic-collection {
+  container-name: academic-layout;
+  container-type: inline-size;
+}
+
+.academic-card-list,
+.course-groups,
+.academic-navigation-cards,
+.academic-highlight-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.academic-card-list > .academic-card { width: 100%; }
+.academic-card { display: flex; flex-direction: column; }
+.academic-card__body { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+.academic-card .academic-resources { margin-top: auto; padding-top: 0.65em; }
+.academic-card__title,
+.course-row__title { overflow-wrap: anywhere; }
+
+.academic-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.academic-card__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.talk-card,
+.teaching-card { height: 100%; }
+.talk-card .academic-card__body { min-width: 0; }
+.talk-card .academic-card__summary { -webkit-line-clamp: 3; }
+.teaching-card .academic-card__summary { -webkit-line-clamp: 3; }
+.teaching-card .academic-card__detail-link { margin-top: auto; padding-top: 0.7em; }
+
+.course-groups { gap: 0.75em; }
+.course-groups > .course-group { width: 100%; margin: 0; }
+.course-group { display: flex; flex-direction: column; }
+.course-rows { flex: 0 1 auto; }
+.course-row__title { display: block; }
+.course-row__details { overflow-wrap: anywhere; }
+
+.academic-navigation-card { height: 100%; }
+.academic-highlight-list { list-style: none; }
+
+.academic-cv-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1em; }
+.academic-cv-section > h2 { grid-column: 1 / -1; }
+.academic-cv-section > p:only-child { grid-column: 1 / -1; }
+.academic-cv-section#projects .academic-cv-entry > p,
+.academic-cv-section#teaching .academic-cv-entry > p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+
+.academic-home__focus-inline,
+.academic-cv-summary { overflow-wrap: anywhere; }
+
+@container academic-layout (min-width: 40rem) {
+  .academic-card-list,
+  .academic-navigation-cards,
+  .academic-highlight-list,
+  .course-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container academic-layout (min-width: 70rem) {
+  .academic-card-list,
+  .academic-navigation-cards,
+  .academic-highlight-list,
+  .course-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+}
+
+@container academic-layout (min-width: 58rem) {
+  .academic-cv-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-navigation-card { transition: none; }
+}

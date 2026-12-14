@@ -9,6 +9,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <script>
+  try {
+    if (localStorage.getItem("profile-sidebar-collapsed") === "true") {
+      document.documentElement.classList.add("profile-sidebar-collapsed");
+    }
+  } catch (error) { /* The sidebar remains visible when storage is unavailable. */ }
+</script>
+
+<script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 </script>
 

@@ -2,18 +2,18 @@
 
 ## Current State
 
-- Latest `master`: `6e6433f4a73d74b63c9fe96bd755911783a04f45`.
-- Latest merged PR: [#6, Talks and Teaching redesign](https://github.com/L0gicia/L0gicia.github.io/pull/6). [PR #7](https://github.com/L0gicia/L0gicia.github.io/pull/7) remains open for SITE-007 and shared context.
-- SITE-008 is implemented on `site-008-compactness` at `aca6d50` and open as [PR #8](https://github.com/L0gicia/L0gicia.github.io/pull/8), stacked on PR #7 because it refines the unmerged academic page redesign. Neither branch is deployed.
-- Production remains at the latest master deployment. No PDF CV changes were made.
+- Latest `master`: `762eb1b701bcfd3cbc4b18e8c3f19bf28a0e0b3c`, merge of PR #7. GitHub reports PR #7 merged and its deployment build passed. This corrects the older handoff state.
+- SITE-009 is implemented on `site-009-modular-layout-sidebar`, based on that master commit. It carries forward the SITE-008 compactness changes and is ready for review. It has not been deployed.
+- The PDF CV is unchanged. The existing AI disclosure, academic content, project dates, links, and filtering remain.
 
-## SITE-008 Changes and Validation
+## Validation
 
-- Coursework now uses one compact card for each of six categories, with 17 filterable course/study rows. Research cards use inline metadata and resource links; full project pages remain intact. Homepage focus/navigation and web CV entries are more compact. Talks and Teaching retain their layouts with reduced spacing.
-- At matching 1180×900 and 375×812 viewports, combined document heights across the homepage, Research & Writing, Coursework, web CV, Talks, and Teaching decreased from 34,868px to 24,121px (30.8%): desktop 32.4%, phone 29.5%. Before/after screenshots and height JSON are in `.github/review-screenshots/site-008/`.
-- A strict local Jekyll build passed after the final filter styling fix. The production-config build had passed before that CSS-only fix; a final Docker rerun was blocked when the container's separate Docker storage filled during image setup. Internal-link validation checked 648 links/assets across 28 pages with no errors, and generated documentation exclusions remain effective.
-- Playwright checked 11 pages at 9 widths in both themes (198 combinations), with no overflow, content/sidebar overlap, footer overlap, or clipped text. Coursework categories/rows, filter/reset behavior, no-JavaScript visibility, exact publication dates, keyboard controls, profile links, and all four PDF responses passed.
+- Strict production Jekyll build and strict local-URL build passed; internal link, asset, and fragment scan found 0 errors across 28 generated pages and 124 local references.
+- Playwright checked 468 combinations across 13 routes, nine widths (375–1920px), light/dark themes, and expanded/collapsed sidebar states. No horizontal overflow or sidebar/content overlap. Keyboard Enter/Space, persistent preference, mobile Follow menu, filters, no-JavaScript course visibility, and exact Research & Writing dates passed.
+- Compared six primary page heights at matched widths against the SITE-008 pre-compaction baseline. With sidebar visible, combined heights decreased 25.4% at 1180px and 18.8% at 375px; collapsed, 36.4% and 33.2%. Comparative captures and height JSON are in `.github/review-screenshots/site-009/`.
+- JS bundle rebuilt; `git diff --check` passed. Local checks are not live-site checks.
 
 ## Outstanding
 
-- SITE-007/OPS-001 await review of PR #7. SITE-008 awaits review on PR #8; its production-config build rerun remains limited by container Docker storage. Do not merge or describe these changes as live until approved.
+- Open a SITE-009 pull request for design review; wait for approval before merging. PR #8 remains open and has compactness changes overlapping the combined SITE-009 work.
+- Once approved and merged, verify deployment and repeat checks on the live site.

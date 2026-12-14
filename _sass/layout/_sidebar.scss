@@ -317,3 +317,89 @@
     }
   }
 }
+
+/* Compact profile panel used by the responsive author sidebar. */
+.profile-sidebar {
+  padding: 0.9em;
+  border: 1px solid var(--global-border-color);
+  border-left: 3px solid var(--global-base-color);
+  border-radius: $border-radius;
+  background: var(--global-bg-color);
+  box-shadow: 0 3px 14px rgba(#000, 0.07);
+
+  .author__avatar {
+    display: block;
+    width: auto;
+    margin: 0 auto;
+    text-align: center;
+
+    img {
+      display: inline-block;
+      width: min(100%, 6rem);
+      max-width: 6rem;
+      padding: 3px;
+      border: 1px solid var(--global-border-color);
+    }
+  }
+
+  .author__content {
+    display: block;
+    width: auto;
+    padding: 0;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .author__name { margin: 0.45em 0 0.15em; font-size: 1.05em; }
+  .author__pronouns { margin: 0; font-size: 0.78em; }
+  .author__bio { margin: 0.5em 0 0.65em; line-height: 1.45; }
+
+  .author__urls-wrapper { display: block; cursor: default; }
+  .author__urls-wrapper button { display: none; }
+  .author__urls {
+    display: grid;
+    position: static;
+    gap: 0.12em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .author__urls::before,
+  .author__urls::after { display: none; }
+  .author__urls li { min-width: 0; }
+  .author__urls a { margin: 0; padding: 0.18em 0; font-size: 0.86em; line-height: 1.4; }
+}
+
+@include breakpoint(max-width $large) {
+  .profile-sidebar {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.8em;
+
+    .author__avatar { grid-column: 1; grid-row: 1 / span 2; width: 4rem; margin: 0; }
+    .author__avatar img { width: 4rem; max-width: 4rem; }
+    .author__content { grid-column: 2; text-align: left; }
+    .author__name { margin: 0; }
+    .author__pronouns { margin: 0.1em 0 0; }
+    .author__bio { grid-column: 1 / -1; margin: 0.65em 0 0; }
+    .author__urls-wrapper { grid-column: 1 / -1; margin-top: 0.55em; }
+    .author__urls-wrapper button { display: inline-flex; }
+    .author__urls {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      z-index: 5;
+      padding: 0.6em 0.75em;
+      border: 1px solid var(--global-border-color);
+      border-radius: $border-radius;
+      background: var(--global-bg-color);
+      box-shadow: 0 4px 14px rgba(#000, 0.12);
+    }
+    .author__urls.open { display: grid; }
+  }
+}

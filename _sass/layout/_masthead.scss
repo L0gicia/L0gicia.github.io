@@ -31,7 +31,7 @@
     font-family: $sans-serif-narrow;
 
     @include breakpoint($x-large) {
-      max-width: $x-large;
+      max-width: $site-content-max-width;
     }
 
     nav {
@@ -42,6 +42,25 @@
       text-decoration: none;
     }
   }
+}
+
+#profile-sidebar-toggle button {
+  display: flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--global-masthead-link-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+#profile-sidebar-toggle button:hover { color: var(--global-masthead-link-color-hover); }
+#profile-sidebar-toggle button:focus-visible {
+  outline: 2px solid var(--global-link-color);
+  outline-offset: 2px;
 }
 
 .masthead__menu {
