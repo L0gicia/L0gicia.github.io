@@ -123,13 +123,24 @@ test("JavaScript-disabled mobile navigation exposes every primary destination", 
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
   const page = await context.newPage();
   await page.goto("/");
-  const fallback = page.locator("#site-nav-fallback");
-  await expect(fallback).toBeVisible();
-  await fallback.locator("summary").click();
-  for (const route of primaryRoutes) {
-    const link = fallback.locator(`a[href$="${route}"]`);
-    await expect(link, `${route} fallback link`).toBeVisible();
-    expect(await link.evaluate((element) => new URL(element.href).pathname)).toBe(route);
+  for (const width of [320, 375, 768, 1024, 1180, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 812 });
+    if (width <= 1200) {
+      const fallback = page.locator("#site-nav-fallback");
+      await expect(fallback, `${width}px no-JavaScript menu`).toBeVisible();
+      if (!(await fallback.getAttribute("open"))) await fallback.locator("summary").click();
+      for (const route of primaryRoutes) {
+        const link = fallback.locator(`a[href$="${route}"]`);
+        await expect(link, `${width}px ${route} fallback link`).toBeVisible();
+        expect(await link.evaluate((element) => new URL(element.href).pathname)).toBe(route);
+      }
+      await fallback.locator("summary").click();
+    } else {
+      for (const route of primaryRoutes) {
+        const link = page.locator(`#site-nav .visible-links a[href$="${route}"]`);
+        await expect(link, `${width}px ${route} inline link`).toBeVisible();
+      }
+    }
   }
   await context.close();
 });
@@ -185,8 +196,7 @@ test("theme is applied before styled paint and persists across navigation withou
   if (await navMenu.isVisible()) {
     await navMenu.click();
     const mobileLinks = page.locator("#site-nav-mobile-links");
-    const linkList = await mobileLinks.isVisible() ? mobileLinks : page.locator("#site-nav-hidden-links");
-    await linkList.locator('a[href$="/talks/"]').click();
+    await mobileLinks.locator('a[href$="/talks/"]').click();
   } else {
     await page.locator('#site-nav .visible-links a[href$="/talks/"]').click();
   }
@@ -372,6 +382,63 @@ test("mobile menu opens from a touch or pointer, exposes every primary page, and
   await page.locator('#site-nav-mobile-links a[href$="/talks/"]').click();
   await expect(page).toHaveURL(/\/talks\/$/);
   await expect(menuButton).toHaveAttribute("aria-expanded", "false");
+});
+
+test("navigation destinations stay reachable through page changes, resize, zoom, orientation, and history", async ({ page }) => {
+  const compactWidths = [320, 375, 768, 925, 1024, 1180];
+  const inlineWidths = [1280, 1440, 1920];
+  const checkDestinations = async (width) => {
+    const menu = page.locator("#site-nav-toggle");
+    if (width <= 1200) {
+      await expect(menu, `${width}px navigation toggle`).toBeVisible();
+      await menu.click();
+      const links = page.locator("#site-nav-mobile-links a");
+      await expect(links).toHaveCount(primaryRoutes.length + 1);
+      for (const route of primaryRoutes) {
+        const link = page.locator(`#site-nav-mobile-links a[href$="${route}"]`);
+        await expect(link, `${width}px ${route} link`).toBeVisible();
+        expect(await link.evaluate((element) => new URL(element.href).pathname)).toBe(route);
+      }
+      await menu.click();
+      await expect(page.locator("#site-nav-mobile-links")).toBeHidden();
+    } else {
+      await expect(menu, `${width}px inline navigation`).toBeHidden();
+      for (const route of primaryRoutes) {
+        await expect(page.locator(`#site-nav .visible-links a[href$="${route}"]`), `${width}px ${route} inline link`).toBeVisible();
+      }
+    }
+  };
+
+  for (const width of [...compactWidths, ...inlineWidths]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await checkDestinations(width);
+  }
+
+  for (const width of [375, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    for (const route of ["/talks/", "/teaching/", "/portfolio/", "/coursework/", "/cv/"]) {
+      if (width <= 1200) await page.locator("#site-nav-toggle").click();
+      const selector = width <= 1200 ? "#site-nav-mobile-links" : "#site-nav .visible-links";
+      await page.locator(`${selector} a[href$="${route}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`${route.replaceAll("/", "\\/")}$`));
+      await checkDestinations(width);
+    }
+
+    // Browser zoom shortcuts and a portrait/landscape viewport swap must leave
+    // all links reachable through the layout selected by the effective width.
+    await page.keyboard.press("Control+Plus");
+    await checkDestinations(await page.evaluate(() => window.innerWidth));
+    await page.keyboard.press("Control+0");
+    await page.setViewportSize({ width: 900, height: width });
+    await checkDestinations(900);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goBack();
+    await checkDestinations(width);
+    await page.goForward();
+    await checkDestinations(width);
+  }
 });
 
 test("mobile CV section links retain 44px touch targets", async ({ page }) => {

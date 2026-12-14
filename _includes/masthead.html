@@ -20,7 +20,7 @@
         </ul>
 
         <div id="masthead-toolbar" class="masthead__toolbar" role="group" aria-label="Site controls">
-          <button id="site-nav-toggle" class="masthead__control masthead__control--menu hidden" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav-hidden-links site-nav-mobile-links">
+          <button id="site-nav-toggle" class="masthead__control masthead__control--menu hidden" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav-mobile-links">
             <span class="navicon" aria-hidden="true"></span>
           </button>
           {% if page.author_profile or layout.author_profile or page.sidebar %}
@@ -51,7 +51,6 @@
           })();
         </script>
 
-        <ul id="site-nav-hidden-links" class="hidden-links hidden" aria-label="More navigation links" aria-hidden="true"></ul>
         <ul id="site-nav-mobile-links" class="hidden-links mobile-links hidden" aria-label="Mobile primary navigation" aria-hidden="true">
           <li class="{% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}"><a href="{{ base_path }}/"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Home</a></li>
           {% for link in site.data.navigation.main %}

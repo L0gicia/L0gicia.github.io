@@ -148,7 +148,7 @@ html[data-theme="dark"] .masthead__theme-icon--moon { display: block; }
 .masthead__fallback-nav { display: none; }
 #site-nav-mobile-links { display: none; }
 
-@media (max-width: 600px) {
+@media (max-width: 1200px) {
   html.no-js .masthead__fallback-nav {
     position: relative;
     display: block;
@@ -220,16 +220,9 @@ html[data-theme="dark"] .masthead__theme-icon--moon { display: block; }
   /* No need to repeat pointer-events and cursor here */
 }
 
-@media (max-width: 600px) {
-  .masthead { height: var(--masthead-reserved-space); }
-  .masthead__inner-wrap { padding: 0.3rem 0.55rem; }
-  .masthead__site-name--full { display: none; }
-  .masthead__site-name--short { display: inline; }
-  .masthead__menu-item--lg { padding-right: 0.25rem; font-size: 0.84rem; }
-  .masthead__control-label { display: none; }
+@media (max-width: 1200px) {
   #site-nav .visible-links > li:not(.persist) { display: none; }
   #site-nav .masthead__toolbar #site-nav-toggle.hidden { display: inline-flex; visibility: visible; }
-  #site-nav #site-nav-hidden-links { display: none !important; visibility: hidden !important; }
   #site-nav #site-nav-mobile-links {
     top: calc(100% + 0.4rem);
     right: 0;
@@ -243,6 +236,12 @@ html[data-theme="dark"] .masthead__theme-icon--moon { display: block; }
 }
 
 @media (max-width: 600px) {
+  .masthead { height: var(--masthead-reserved-space); }
+  .masthead__inner-wrap { padding: 0.3rem 0.55rem; }
+  .masthead__site-name--full { display: none; }
+  .masthead__site-name--short { display: inline; }
+  .masthead__menu-item--lg { padding-right: 0.25rem; font-size: 0.84rem; }
+  .masthead__control-label { display: none; }
   :root { --masthead-reserved-space: calc(2.8rem + 0.6rem); }
 }
 

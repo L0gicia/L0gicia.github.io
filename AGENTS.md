@@ -86,6 +86,7 @@
 - Keep the iPhone 17-sized WebKit project at 402×874 CSS pixels, DPR 3, with touch enabled. This emulation does not establish real-device compatibility.
 - Keep regression coverage for JavaScript-disabled mobile navigation, storage exceptions, theme and theme-color initialization, bright-frame sampling, sidebar controls and saved preference, pointer/touch controls, mobile page destinations, back/forward state, coursework filters, keyboard focus, responsive widths, reduced motion, and WCAG 2.2 AA contrast/accessibility checks.
 - Keep regression assertions for first-paint geometry and initial theme/profile/menu control states. Run the frame-sampled cold/warm-cache checks under throttled CSS, JavaScript, and icon-font loading in all three browser engines.
+- Navigation tests must confirm every primary destination is visible and reachable at every supported width, including after repeated in-site navigation, browser back/forward restoration, resize, zoom, and portrait/landscape changes. Exercise actual pointer or touch activation and JavaScript-disabled fallbacks. Prefer static CSS breakpoints over runtime width measurement or DOM reordering.
 - For visual changes, test appropriate desktop and mobile viewports.
 - For navigation or asset changes, confirm functional navigation, versioned asset URLs, and deployed asset contents after deployment.
 - Mobile compatibility requires WebKit testing at an iPhone-sized viewport; Chromium results alone are insufficient.

@@ -4,7 +4,7 @@
 
 - Latest `master`: `d4ee91ae87318219b536c0b3beac55e23f73a531`; PR #14 merged (SITE-012 and STAB-001). PR #8 remains superseded by PR #9.
 - GitHub Pages uses Actions. Deployment after PR #14, run `49392251860`, succeeded. Quality and browser workflow `49392251895` succeeded; it ran 52 tests across Chromium, WebKit, Firefox, and iPhone-sized WebKit.
-- Current approved task: STAB-002, first-paint layout stability and deliberate UI transitions, on `fix/first-paint-layout-motion`.
+- Current approved task: STAB-002, first-paint stability and deterministic navigation, on PR #16 (`fix/first-paint-layout-motion`); not merged.
 
 ## Shared Academic Data and Content Workflow
 
@@ -15,5 +15,6 @@
 ## Validation and Outstanding Work
 
 - PR #14's latest recorded quality and browser checks passed; live deployment followed successfully. Real iPhone Safari/Chrome testing remains outstanding; WebKit emulation is not a physical-device test.
-- STAB-002 replaces measured JS body padding with CSS-reserved masthead space, stabilizes mobile nav and synchronous theme/profile state, and adds frame-sampled first-paint tests with throttled cold/warm assets. It adds short sidebar/card transitions with reduced-motion handling.
-- Local environment has Node/npm but no Ruby, Bundler, or Jekyll. Run strict build and the Chromium/WebKit/Firefox suite in hosted CI before opening the STAB-002 review PR.
+- STAB-002 replaces measured JS body padding and greedy width-based link movement with CSS-reserved masthead space and a stable responsive breakpoint. Theme/profile state is initialized synchronously; frame-sampled first-paint checks cover throttled cold/warm assets. Sidebar and card transitions are short and reduced-motion aware.
+- PR #16's first CI build/content/CV/link check passed; its browser run found a Firefox timeout, a 36px collapsed sidebar box, and an iPhone-WebKit frame-recorder issue. The sampler timeout/initialization and collapsed box were corrected. The second check on `429780c` passed the strict job; its browser job was still installing engines when deterministic navigation and repeated-route tests were added. Latest branch checks must pass before review is complete.
+- Local environment has Node/npm but no Ruby, Bundler, Jekyll, or Playwright browser binaries. Local `node --check`, `npm run check:js`, and `git diff --check` pass; strict site/browser validation is hosted in CI.
