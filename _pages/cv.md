@@ -1,86 +1,60 @@
 ---
-layout: archive
-title: "CV"
+layout: single
+title: "Curriculum Vitae"
 permalink: /cv/
 author_profile: true
 redirect_from:
   - /resume
+  - /cv-json/
+  - /resume-json
 ---
 
-{% include base_path %}
+[Download CV (PDF)](/files/cv.pdf){: .btn .btn--primary }
 
-Education
-======
-* B.S. in Mathematics, University of California, Berkeley, 2029 (expected)
-* High School Diploma, Montgomery Bell Academy, 2025
+*Last updated: December 2026.*
 
-Relevant Coursework
-======
-{% for section in site.data.coursework %}
-### {{ section.category }}
-<ul>
-  {% for course in section.courses %}
-  <li>
-    {% if course.code %}<strong>{{ course.code }}:</strong> {% endif %}
-    <strong>{{ course.name }}</strong>
-    {% if course.term %} <em>({{ course.term }})</em>{% endif %}
-    {% if course.instructor %} — Instructor: {{ course.instructor }}{% endif %}
-    {% if course.description %}<br><span style="color: #666; font-size: 0.92em;">{{ course.description }}</span>{% endif %}
-  </li>
-  {% endfor %}
-</ul>
-{% endfor %}
+## Education
 
-Work experience
-======
-* Fall 2026: Classroom Assistant
-  * Westlake Middle School
-  * Duties included: Monitoring student progress and understanding of 6th Grade Math concepts.
-  * Mentor Teacher: Owen Konsmo 
+**University of California, Berkeley** — B.A. in Mathematics (expected May 2029); CalTeach minor in progress. 2025–present.
 
-* Summer 2026: Teaching Assistant
-  * Montgomery Bell Academy
-  * Duties included: Supervising and occasionally teaching students
-  * Mentor Teacher: JoAnn Welch
+**Montgomery Bell Academy** — High School Diploma, 2025.
 
-* Spring 2026: Berkeley High School Tutor
-  * Berkeley High School
-  * Duties included: Tutoring students on math concepts.
-  * Mentor Teacher: Spencer Pritchard
- 
-* Fall 2025 - Present: BMT Problem Writer/Volunteer
-  * University of California, Berkeley
-  * Duties include: Writing, revising, and testing problems for the Berkeley (mini) Math Tournament, notably for the Calculus focus test and the Integration Bee
-  
-Skills
-======
-* LaTeX
-* Programming (Math-focused)
-  * MATLAB
-  * Java
-  * Python
-* Creative Problem Writing/Solving
+## Research interests
 
-{% comment %}
-Publications
-======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-{% endcomment %}
+Number theory, model theory, set theory, and connections between number theory and mathematical logic.
 
-Talks
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html  %}
-  {% endfor %}</ul>
-  
-Teaching
-======
-  <ul>{% for post in site.teaching reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Service and leadership
-======
-* Actively theorizing an entire political philosophy that would ensure society is no longer tainted by polarization and inequality independently of mainstream theories and philosophies.
+## Directed reading and academic projects
+
+- **Lie Algebras and Representation Theory**, UC Berkeley Mathematics DRP, Fall 2026. Mentor: Sai Sanjeev Balakrishnan. Studied Lie algebras and finite-dimensional representations and completed an expository report on tensor product decompositions. [Project](/portfolio/lie-algebras-decompositions/).
+- **Effects of Group Dynamics on Student Conjectures**, EDUC 130, Summer 2026. Investigated student reasoning and collaboration in small-group mathematical tasks. [Project](/portfolio/Education-130-Paper/).
+- **The Collatz Conjecture and Non Trivial Cycles**, Montgomery Bell Academy, Spring 2025. Senior research project and literature review. [Project](/portfolio/collatz-non-trivial-cycles/).
+
+## Talks
+
+- **[The Collatz Conjecture and Non Trivial Cycles](/talks/collatz-non-trivial-cycles/)**, Montgomery Bell Academy, May 4, 2025.
+
+## Honors and academic activities
+
+- Runner-up, UC Berkeley Integration Bee, 2026.
+- Participant, William Lowell Putnam Mathematical Competition.
+
+## Selected mathematics coursework
+
+- Fall 2026 and earlier: MATH H104 (Honors Analysis), H113 (Honors Abstract Algebra), 125A (Mathematical Logic), W128A (Numerical Analysis).
+- Planned Spring 2027: MATH 236 (Graduate Metamathematics of Set Theory), H185 (Honors Complex Analysis), 110 (Abstract Linear Algebra).
+
+See the [full coursework page](/coursework/) for mathematics education courses, lower-division coursework, and independent study.
+
+## Teaching experience
+
+- **[Classroom Assistant](/teaching/2026-fall-teaching-3)**, Westlake Middle School, Fall 2026. Mentor: Owen Konsmo. Supported sixth-grade mathematics instruction and implemented a lesson comparing discounts.
+- **[Teaching Assistant](/teaching/2026-summer-teaching-2)**, Montgomery Bell Academy, Summer 2026. Mentor: JoAnn Welch. Supported MATHCOUNTS camp and Algebra I/II remediation, including instruction and assessment supervision.
+- **[Mathematics Tutor](/teaching/2026-spring-teaching-1)**, Berkeley High School, Spring 2026. Mentor: Spencer Pritchard. Provided individual tutoring in Mathematics II and III.
+
+## Academic service
+
+**Problem Writer and Volunteer**, Berkeley Math Tournament, Fall 2025–present. Write, revise, and test mathematics competition problems, particularly calculus, discrete mathematics, and Integration Bee problems.
+
+## Technical skills
+
+LaTeX, Python, Java, MATLAB; mathematical problem writing and testing.

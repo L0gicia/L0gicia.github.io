@@ -1,14 +1,15 @@
 ---
 layout: archive
-title: "Portfolio"
+title: "Research & Writing"
 permalink: /portfolio/
 author_profile: true
 ---
 
 {% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
+<p>Selected expository mathematics reports, directed reading projects, and mathematics education research. These are student projects, not peer-reviewed publications.</p>
+{% assign projects = site.portfolio | sort: "project_order" %}
+{% for post in projects %}
+  {% unless post.published == false %}
+    {% include archive-single.html %}
+  {% endunless %}
 {% endfor %}
-
