@@ -1,10 +1,10 @@
-- category: "Graduate mathematics — planned"
+- category: "Graduate Mathematics — Planned"
   courses:
     - code: "MATH 236"
       name: "Metamathematics of Set Theory"
       term: "Spring 2027"
       instructor: "Gabriel Goldberg"
-- category: "Upper-division mathematics — Fall 2026 and earlier"
+- category: "Upper-Division Mathematics — Fall 2026 and Earlier"
   courses:
     - code: "MATH H104"
       name: "Honors Introduction to Analysis"
@@ -18,7 +18,7 @@
     - code: "MATH 128A"
       name: "Numerical Analysis"
       term: "Summer 2026"
-- category: "Upper-division mathematics — planned"
+- category: "Upper-Division Mathematics — Planned"
   courses:
     - code: "MATH 110"
       name: "Abstract Linear Algebra"
@@ -26,7 +26,7 @@
     - code: "MATH H185"
       name: "Honors Introduction to Complex Analysis"
       term: "Spring 2027"
-- category: "Lower-division mathematics"
+- category: "Lower-Division Mathematics"
   courses:
     - code: "MATH 53"
       name: "Multivariable Calculus"
@@ -37,7 +37,7 @@
     - code: "MATH 55"
       name: "Discrete Mathematics"
       term: "Spring 2026"
-- category: "Mathematics and STEM education — Fall 2026 and earlier"
+- category: "STEM Education — Fall 2026 and Earlier"
   courses:
     - code: "EDSTEM 82T"
       name: "K-12 Tutoring in Science and Mathematics"
@@ -48,7 +48,7 @@
     - code: "EDSTEM 131AC"
       name: "Classroom Interactions in Science and Mathematics: A Focus on Equity and Urban Schools"
       term: "Fall 2026"
-- category: "Mathematics and STEM education — planned"
+- category: "STEM Education — Planned"
   courses:
     - code: "EDSTEM C122"
       name: "Research Methods for Science and Mathematics K-12 Teachers"
@@ -57,13 +57,13 @@
       name: "Special Topics in the History of Science (CalTeach)"
       term: "Spring 2027"
       description: "The emergence of modern medicine."
-- category: "Directed reading"
+- category: "Directed Reading"
   courses:
     - name: "Lie Algebras and Representation Theory"
       term: "Fall 2026"
       description: "UC Berkeley Mathematics DRP; mentor Sai Sanjeev Balakrishnan. Studied Humphreys' Introduction to Lie Algebras and Representation Theory."
       url: /portfolio/lie-algebras-decompositions/
-- category: "Independent study — planned"
+- category: "Independent Study — Planned"
   courses:
     - name: "Set Theory"
       term: "Winter Break 2026–2027"

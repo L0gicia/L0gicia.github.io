@@ -14,7 +14,7 @@ published: true
 
 [Download PDF](/files/Education_130_Research_Paper.pdf){: .btn .btn--primary }
 
-## Research question
+## Research Question
 
 How do undergraduate participants take up, interpret, and revise one another’s conjectures about transformations that preserve a 3-by-3 magic square during small-group discussion, and how does this process differ among different groups?
 
