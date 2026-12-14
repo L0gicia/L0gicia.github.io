@@ -11,6 +11,7 @@ slidesurl: "https://docs.google.com/presentation/d/e/2PACX-1vTAB3sgny5013ajyrHZN
 location: "Nashville, Tennessee"
 summary: "A literature review of the Collatz conjecture, focusing on nontrivial cycles and results established in the mathematical literature."
 excerpt: "A literature review of the Collatz conjecture, focusing on nontrivial cycles and results established in the mathematical literature."
+cv: true
 ---
 
 This talk was the culmination of my high school senior research project; I conducted a literature review on the Collatz conjecture and summarized major findings from the literature.

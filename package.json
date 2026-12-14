@@ -39,10 +39,13 @@
     "uglify": "uglifyjs node_modules/jquery/dist/jquery.min.js assets/js/plugins/jquery.greedy-navigation.js assets/js/_main.js assets/js/theme.js -c -m -o assets/js/main.min.js",
     "watch:js": "onchange \"assets/js/**/*.js\" -e \"assets/js/main.min.js\" -- npm run build:js",
     "build:js": "npm run uglify",
-    "validate:content": "ruby scripts/validate_content.rb",
+    "validate:content": "ruby scripts/validate_content.rb && python3 scripts/validate_academic_sync.py",
     "check:js": "node scripts/check_js_bundle.js",
     "validate:links": "node scripts/validate_internal_links.js",
     "setup:browsers": "bash scripts/setup_browser_tests.sh",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "generate:cv": "python3 scripts/generate_cv.py",
+    "build:cv": "python3 scripts/generate_cv.py && python3 scripts/build_cv_pdf.py --write",
+    "check:cv": "python3 scripts/generate_cv.py --check && python3 scripts/build_cv_pdf.py"
   }
 }

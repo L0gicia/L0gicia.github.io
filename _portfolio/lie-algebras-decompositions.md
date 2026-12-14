@@ -16,6 +16,12 @@ tags:
   - Weyl's Theorem
 paperurl: "/files/David_Ni_Lie_Algebras_Decompositions_of_V_n_otimes_V_m_as_Irreducible_sl_2_C__Modules.pdf"
 published: true
+homepage: true
+cv: true
+cv_title: "Lie Algebras and Representation Theory"
+cv_summary: >-
+  Studied finite-dimensional representations using Humphreys' text and completed the expository report
+  Decompositions of $V_n \otimes V_m$ as Irreducible $\mathfrak{sl}(2,\mathbb{C})$ Modules.
 ---
 
 <nav class="academic-resources" aria-label="Project resources">

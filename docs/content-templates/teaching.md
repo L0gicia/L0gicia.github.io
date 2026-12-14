@@ -13,6 +13,7 @@ location: "City, State or Country"
 summary: "Concise factual summary of the work performed."
 tags:
   - Relevant Teaching Area
+cv: false # Set true to include this experience in both CV presentations.
 ---
 
 Add optional details that are not needed in the card summary.

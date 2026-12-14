@@ -15,6 +15,8 @@ tags:
   - Number Theory
 paperurl: /files/The_Collatz_Conjecture_and_Non_Trivial_Cycles.pdf
 published: true
+cv: true
+cv_title: "The Collatz Conjecture and Non Trivial Cycles"
 ---
 
 <nav class="academic-resources" aria-label="Project resources">

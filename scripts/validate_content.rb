@@ -122,6 +122,7 @@ begin
     coursework = []
   end
   coursework_codes = []
+  selected_course_codes = []
   coursework.each_with_index do |block, index|
     prefix = "_data/coursework.yml category #{index + 1}"
     unless block.is_a?(Hash)
@@ -134,29 +135,30 @@ begin
       next unless course.is_a?(Hash)
       code = course["code"].to_s.strip
       coursework_codes << code unless code.empty?
+      if course.key?("cv") && ![true, false].include?(course["cv"])
+        errors << "#{prefix}: course cv inclusion must be true or false"
+      end
+      selected_course_codes << code if course["cv"] == true && !code.empty?
     end
   end
 rescue Psych::Exception => e
   errors << "_data/coursework.yml: invalid YAML: #{e.message.lines.first.strip}"
   coursework_codes = []
+  selected_course_codes = []
 end
 
-cv_paths = %w[_pages/cv.md files/cv.tex].map { |path| File.join(ROOT, path) }
-cv_codes = {}
-cv_paths.each do |path|
-  relative = path.delete_prefix("#{ROOT}/")
-  unless File.file?(path)
-    errors << "#{relative}: CV source file is missing"
-    next
-  end
-  cv_codes[relative] = File.read(path).scan(CV_CODE_PATTERN).map { |code| code.gsub(/\s+/, " ").strip }.uniq.sort
+web_cv_path = File.join(ROOT, "_pages/cv.md")
+if !File.file?(web_cv_path) || !File.read(web_cv_path).include?('where: "cv", true')
+  errors << "_pages/cv.md: CV must render selected collection records from shared metadata"
 end
-if cv_codes.size == 2
-  web_codes = cv_codes.fetch("_pages/cv.md")
-  pdf_codes = cv_codes.fetch("files/cv.tex")
-  errors << "CV course-code mismatch: web-only #{(web_codes - pdf_codes).join(', ')}" unless (web_codes - pdf_codes).empty?
-  errors << "CV course-code mismatch: LaTeX-only #{(pdf_codes - web_codes).join(', ')}" unless (pdf_codes - web_codes).empty?
-  unknown = (web_codes | pdf_codes) - coursework_codes
+latex_path = File.join(ROOT, "files/cv.tex")
+if !File.file?(latex_path)
+  errors << "files/cv.tex: generated CV source is missing"
+else
+  pdf_codes = File.read(latex_path).scan(CV_CODE_PATTERN).map { |code| code.gsub(/\s+/, " ").strip }.uniq.sort
+  selected_codes = selected_course_codes.uniq.sort
+  errors << "CV selected course-code mismatch: source data #{selected_codes.join(', ')}; LaTeX #{pdf_codes.join(', ')}" unless selected_codes == pdf_codes
+  unknown = selected_codes - coursework_codes
   errors << "CV course codes absent from _data/coursework.yml: #{unknown.join(', ')}" unless unknown.empty?
 end
 

@@ -7,3 +7,4 @@
       term: "Term YYYY"
       instructor: "Instructor, if known"
       description: "Optional concise description"
+      cv: false # Set true to include the course in both CV presentations.

@@ -9,10 +9,11 @@ redirect_from:
   - /resume-json
 ---
 
+{% assign academic = site.data.academic %}
 <div class="academic-collection academic-cv">
   <section class="academic-card academic-cv-download" aria-labelledby="cv-download-heading">
     <div>
-      <p class="academic-card__eyebrow">Updated December 2026</p>
+      <p class="academic-card__eyebrow">Updated {{ academic.profile.cv_updated | escape }}</p>
       <h2 id="cv-download-heading">Downloadable Curriculum Vitae</h2>
       <p>The PDF provides a print-ready copy of this web CV.</p>
     </div>
@@ -36,100 +37,91 @@ redirect_from:
 
   <section class="academic-cv-section" id="education" aria-labelledby="cv-education-heading">
     <h2 id="cv-education-heading">Education</h2>
-    <article class="academic-cv-entry">
-      <div class="academic-cv-entry__header"><h3>University of California, Berkeley</h3><span>2025–present</span></div>
-      <p>B.A. in Mathematics, expected May 2029; CalTeach minor in progress.</p>
-    </article>
-    <article class="academic-cv-entry">
-      <div class="academic-cv-entry__header"><h3>Montgomery Bell Academy</h3><span>2025</span></div>
-      <p>High School Diploma.</p>
-    </article>
+    {% for item in academic.education %}
+      <article class="academic-cv-entry">
+        <div class="academic-cv-entry__header"><h3>{{ item.institution | escape }}</h3><span>{{ item.dates | escape }}</span></div>
+        <p>{{ item.qualification | escape }}{% if item.details != empty %}, {{ item.details | escape }}{% endif %}</p>
+      </article>
+    {% endfor %}
   </section>
 
   <section class="academic-cv-section" id="interests" aria-labelledby="cv-interests-heading">
     <h2 id="cv-interests-heading">Mathematical Interests</h2>
-    <p class="academic-cv-summary">Number theory, model theory, set theory, and connections between number theory and mathematical logic.</p>
+    <p class="academic-cv-summary">{{ academic.interests_summary | escape }}</p>
   </section>
 
   <section class="academic-cv-section" id="projects" aria-labelledby="cv-projects-heading">
     <h2 id="cv-projects-heading">Directed Reading and Academic Projects</h2>
-    <article class="academic-cv-entry">
-      <div class="academic-cv-entry__header"><h3><a href="/portfolio/lie-algebras-decompositions/">Lie Algebras and Representation Theory</a></h3><span>Fall 2026</span></div>
-      <p>UC Berkeley Mathematics Directed Reading Program; mentor: Sai Sanjeev Balakrishnan. Studied Lie algebras and finite-dimensional representations and completed an expository report on tensor product decompositions.</p>
-    </article>
-    <article class="academic-cv-entry">
-      <div class="academic-cv-entry__header"><h3><a href="/portfolio/Education-130-Paper/">Effects of Group Dynamics on Student Conjectures</a></h3><span>Summer 2026</span></div>
-      <p>EDUC 130 research project investigating student reasoning and collaboration in small-group mathematical tasks.</p>
-    </article>
-    <article class="academic-cv-entry">
-      <div class="academic-cv-entry__header"><h3><a href="/portfolio/collatz-non-trivial-cycles/">The Collatz Conjecture and Non Trivial Cycles</a></h3><span>Spring 2025</span></div>
-      <p>Senior research project and literature review at Montgomery Bell Academy, with particular attention to nontrivial cycles.</p>
-    </article>
+    {% assign cv_projects = site.portfolio | where: "cv", true | sort: "project_order" %}
+    {% for project in cv_projects %}
+      <article class="academic-cv-entry">
+        <div class="academic-cv-entry__header"><h3><a href="{{ project.url | relative_url }}">{{ project.cv_title | default: project.title | escape }}</a></h3><span>{{ project.completion_term | escape }}</span></div>
+        <p>{{ project.academic_context | escape }}{% if project.mentor %}; mentor: {{ project.mentor | escape }}{% endif %}. {{ project.cv_summary | default: project.excerpt | escape }} <a href="{{ project.paperurl | relative_url }}">Read the project PDF</a>.</p>
+      </article>
+    {% endfor %}
   </section>
 
   <section class="academic-cv-section" id="talks" aria-labelledby="cv-talks-heading">
     <h2 id="cv-talks-heading">Talks</h2>
-    <article class="academic-cv-entry">
-      <div class="academic-cv-entry__header"><h3><a href="/talks/collatz-non-trivial-cycles/">The Collatz Conjecture and Non Trivial Cycles</a></h3><span>May 4, 2025</span></div>
-      <p>Montgomery Bell Academy.</p>
-    </article>
+    {% assign cv_talks = site.talks | where: "cv", true | sort: "date" | reverse %}
+    {% for talk in cv_talks %}
+      <article class="academic-cv-entry">
+        <div class="academic-cv-entry__header"><h3><a href="{{ talk.url | relative_url }}">{{ talk.title | escape }}</a></h3><span>{{ talk.date | date: "%B %-d, %Y" }}</span></div>
+        <p>{{ talk.venue | escape }}. {{ talk.summary | escape }}</p>
+      </article>
+    {% endfor %}
   </section>
 
   <section class="academic-cv-section" id="honors" aria-labelledby="cv-honors-heading">
     <h2 id="cv-honors-heading">Honors and Academic Activities</h2>
     <ul class="academic-cv-list">
-      <li>Runner-up, UC Berkeley Integration Bee (2026).</li>
-      <li>Participant, William Lowell Putnam Mathematical Competition (2025, 2026).</li>
+      {% for honor in academic.honors %}<li>{{ honor | escape }}</li>{% endfor %}
     </ul>
   </section>
 
   <section class="academic-cv-section" id="coursework" aria-labelledby="cv-coursework-heading">
     <h2 id="cv-coursework-heading">Selected Mathematics Coursework</h2>
-    <article class="academic-cv-entry">
-      <p class="academic-card__eyebrow">Ongoing · Fall 2026</p>
-      <p>MATH H104 (Honors Introduction to Analysis), MATH H113 (Honors Introduction to Abstract Algebra), and MATH 125A (Mathematical Logic).</p>
-    </article>
-    <article class="academic-cv-entry">
-      <p class="academic-card__eyebrow">Completed · Summer 2026 and Earlier</p>
-      <p>MATH 128A (Numerical Analysis), MATH 53 (Multivariable Calculus), MATH 54 (Linear Algebra and Differential Equations), and MATH 55 (Discrete Mathematics).</p>
-    </article>
-    <article class="academic-cv-entry">
-      <p class="academic-card__eyebrow">Planned · Spring 2027 · Graduate Mathematics</p>
-      <p>MATH 236: Metamathematics of Set Theory.</p>
-    </article>
-    <article class="academic-cv-entry">
-      <p class="academic-card__eyebrow">Planned · Spring 2027 · Upper-Division Mathematics</p>
-      <p>MATH 110 (Abstract Linear Algebra) and MATH H185 (Honors Introduction to Complex Analysis).</p>
-    </article>
-    <p>See the <a href="/coursework/">full coursework page</a> for STEM education courses, independent study, and directed reading.</p>
+    {% for group in academic.cv.coursework_groups %}
+      <article class="academic-cv-entry">
+        <p class="academic-card__eyebrow">{{ group.label | escape }}</p>
+        <p>
+          {% assign first_course = true %}
+          {% for block in site.data.coursework %}
+            {% if block.status == group.status and group.levels contains block.level %}
+              {% for course in block.courses %}
+                {% if course.cv %}{% unless first_course %}; {% endunless %}<strong>{{ course.code | escape }}</strong> ({{ course.name | escape }}){% assign first_course = false %}{% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+        </p>
+      </article>
+    {% endfor %}
+    <p>See the <a href="{{ '/coursework/' | relative_url }}">full coursework page</a> for STEM education courses, independent study, and directed reading.</p>
   </section>
 
   <section class="academic-cv-section" id="teaching" aria-labelledby="cv-teaching-heading">
     <h2 id="cv-teaching-heading">Teaching Experience</h2>
-    <article class="academic-cv-entry">
-      <div class="academic-cv-entry__header"><h3><a href="/teaching/2026-fall-teaching-3/">Classroom Assistant · Westlake Middle School</a></h3><span>Fall 2026</span></div>
-      <p>CalTeach fieldwork for EDSTEM 131AC; mentor: Owen Konsmo. Supported sixth-grade mathematics instruction and implemented a lesson comparing discounts.</p>
-    </article>
-    <article class="academic-cv-entry">
-      <div class="academic-cv-entry__header"><h3><a href="/teaching/2026-summer-teaching-2/">Teaching Assistant · Montgomery Bell Academy</a></h3><span>Summer 2026</span></div>
-      <p>CalTeach fieldwork for EDUC 130; mentor: JoAnn Welch. Supported MATHCOUNTS camp and Algebra I/II remediation, including instruction and assessment supervision.</p>
-    </article>
-    <article class="academic-cv-entry">
-      <div class="academic-cv-entry__header"><h3><a href="/teaching/2026-spring-teaching-1/">Mathematics Tutor · Berkeley High School</a></h3><span>Spring 2026</span></div>
-      <p>CalTeach fieldwork for EDSTEM 82T; mentor: Spencer Pritchard. Provided individual tutoring in Mathematics II and Mathematics III.</p>
-    </article>
+    {% assign cv_teaching = site.teaching | where: "cv", true | sort: "date" | reverse %}
+    {% for experience in cv_teaching %}
+      <article class="academic-cv-entry">
+        <div class="academic-cv-entry__header"><h3><a href="{{ experience.url | relative_url }}">{{ experience.role | escape }} · {{ experience.venue | escape }}</a></h3><span>{{ experience.term | escape }}</span></div>
+        <p>CalTeach fieldwork for {{ experience.course | escape }}{% if experience.mentor %}; mentor: {{ experience.mentor | escape }}{% endif %}. {{ experience.summary | escape }}</p>
+      </article>
+    {% endfor %}
   </section>
 
   <section class="academic-cv-section" id="service" aria-labelledby="cv-service-heading">
     <h2 id="cv-service-heading">Academic Service</h2>
-    <article class="academic-cv-entry">
-      <div class="academic-cv-entry__header"><h3>Problem Writer and Volunteer · Berkeley Math Tournament</h3><span>Fall 2025–present</span></div>
-      <p>Write, revise, and test mathematics competition problems, particularly calculus, discrete mathematics, and Integration Bee problems.</p>
-    </article>
+    {% for activity in academic.service %}{% if activity.cv %}
+      <article class="academic-cv-entry">
+        <div class="academic-cv-entry__header"><h3>{{ activity.title | escape }} · {{ activity.organization | escape }}</h3><span>{{ activity.dates | escape }}</span></div>
+        <p>{{ activity.summary | escape }}</p>
+      </article>
+    {% endif %}{% endfor %}
   </section>
 
   <section class="academic-cv-section" id="skills" aria-labelledby="cv-skills-heading">
     <h2 id="cv-skills-heading">Technical Skills</h2>
-    <p class="academic-cv-summary">LaTeX, Python, Java, MATLAB; mathematical problem writing and testing.</p>
+    <p class="academic-cv-summary">{{ academic.skills.summary | escape }}</p>
   </section>
 </div>

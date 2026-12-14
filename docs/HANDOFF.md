@@ -2,25 +2,23 @@
 
 ## Current State
 
-- Latest `master`: `510fecbd32ac48dd95799247ee182d9fd9f57591` (PR #11 merged). PR #8 remains superseded by PR #9.
-- Current branch: `audit/audit-001-corrections`; PR #13 is the corrective review and is not merged. PR #12 merged the initial audit documentation only.
-- PR #11 deployment succeeded. This correction branch has not been deployed.
+- Latest `master`: `2215406926da75c7aeead9dfd8154e00015cea84` (PR #13 merged). Latest confirmed deployment run `49367856601` succeeded.
+- PR #14 (`site/teaching-responsive-grid`) remains open for SITE-012. Its hosted run passed 46 checks and failed two pre-existing browser assertions; do not merge until the review is resolved and the user approves.
+- ARCH-001 is approved and in progress on `maintenance/academic-data-cv-generator`, branched from current `master`. This work is separate from PR #14 and is not deployed.
+- GitHub Pages currently reports `build_type: legacy` with `master` as source. The new Actions publisher is under review; switch the Pages source to GitHub Actions after approval and merge before expecting it to publish.
 
-## AUDIT-001 Corrections
+## ARCH-001 Work
 
-- Addressed the six confirmed findings and theme-color metadata: improved text/focus contrast, guarded storage access, no-JavaScript mobile navigation fallback, current privacy wording, and automated quality/browser regression checks.
-- Added pinned Playwright and Axe dependencies, setup instructions, and GitHub Actions jobs for strict Jekyll build, content checks, internal links, JavaScript bundle consistency, and Chromium/WebKit/Firefox tests. No repository security settings or privacy practices were changed.
-- Deferred PDF tagging, shared academic-data migration, production dependency optimization, and architectural refactoring as requested.
+- Added `_data/academic.yml` for shared profile, education, interests, honors, service, skills, and homepage facts. Existing collection front matter and `_data/coursework.yml` remain the sources of truth for projects, talks, teaching, and courses.
+- Homepage and web CV now render selected records from canonical data. `homepage` and `cv` flags provide selective inclusion without changing collection URLs or ordering.
+- Added a pinned PyYAML CV generator, separate LaTeX template, PDF compiler/text comparison, and a Pages Actions workflow with permissions scoped to the build/deploy jobs. `CONTENT_GUIDE.md` and `AGENTS.md` describe the workflow.
 
 ## Validation
 
-- Local strict production Jekyll build passed.
-- `npm run validate:content`: passed (21 unique permalinks, 4 local PDFs, coursework/CV consistency checks).
-- `npm run check:js`: passed; generated minified bundle matches sources.
-- `npm run validate:links`: passed (804 local references across 28 generated pages).
-- Chromium Playwright: 10 tests passed across responsive routes and widths; includes no-JavaScript menu, restricted storage, theme and theme-color, navigation/history, filters, keyboard focus, reduced motion, and Axe WCAG 2.2 AA scans.
-- Local WebKit/Firefox execution remains unverified: this host cannot install Playwright system packages (`su: Authentication failure`); WebKit GTK/graphics libraries are absent, and Firefox launch was not confirmed. Hosted cross-engine Actions and physical iPhone testing remain outstanding. Do not infer real-device compatibility from emulation.
+- Generated LaTeX consistency, shared-data checks, LaTeX compilation, PDF text parity, and `npm run check:js` passed locally. The two-page PDF was rendered and visually inspected.
+- Local strict Jekyll build, Ruby content validation, internal-link validation, and browser suite could not run because this environment has no Ruby, Bundler, or Jekyll executable. The GitHub Actions checks are configured to run them after the PR opens.
+- Real iPhone testing remains outstanding. PR #14’s hosted Firefox/WebKit failures and environment limitations remain tracked under AUDIT-001/SITE-012.
 
 ## Next Step
 
-Review PR #12 and wait for hosted Chromium/WebKit/Firefox checks. Do not merge until the user approves. Confirm any deployment and deployed asset behavior after merge.
+Open the ARCH-001 review PR, resolve its hosted checks, and wait for user approval before merging. Do not change the Pages publishing source while the PR is under review.
