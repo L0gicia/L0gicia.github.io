@@ -5,8 +5,20 @@ permalink: /teaching/
 author_profile: true
 ---
 
-{% include base_path %}
+<div class="academic-collection academic-teaching">
+  <p class="academic-collection__intro">My mathematics education experience has grown through UC Berkeley’s CalTeach program, with fieldwork in middle and high school classrooms and summer mathematics instruction.</p>
 
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+  {% assign teaching_count = site.teaching | size %}
+  {% assign teaching_schools = site.teaching | map: "venue" | uniq | size %}
+  <p class="academic-collection__summary" aria-label="Teaching experience summary">
+    <span><strong>{{ teaching_count }}</strong> teaching experiences</span>
+    <span><strong>{{ teaching_schools }}</strong> distinct schools</span>
+  </p>
+
+  <ol class="teaching-timeline">
+    {% assign teaching_experiences = site.teaching | sort: "date" | reverse %}
+    {% for experience in teaching_experiences %}
+      {% include teaching-timeline-entry.html experience=experience %}
+    {% endfor %}
+  </ol>
+</div>

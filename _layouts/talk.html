@@ -30,20 +30,12 @@ layout: default
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
-        {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
-        {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
-        {% if page.talk_type %}<p>{{page.talk_type}} at {{ page.venue }},  {{page.location}} {% endif %}
-
-        {% if page.paperurl %}
-          <p><a href="{{ page.paperurl }}" class="btn btn--info">Download Abstract / Paper</a></p>
-        {% endif %}
-
-        {% if page.slidesurl %}
-          <p><a href="{{ page.slidesurl }}" class="btn btn--success">View Slides</a></p>
-        {% endif %}
+        <dl class="academic-detail-meta">
+          {% if page.context or page.type %}<div><dt>Presentation Type</dt><dd>{{ page.context | default: page.type | escape }}</dd></div>{% endif %}
+          {% if page.date %}<div><dt>Date</dt><dd><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></dd></div>{% endif %}
+          {% if page.venue %}<div><dt>Institution</dt><dd>{{ page.venue | escape }}</dd></div>{% endif %}
+          {% if page.location %}<div><dt>Location</dt><dd>{{ page.location | escape }}</dd></div>{% endif %}
+        </dl>
           
         </header>
       {% endunless %}

@@ -1,0 +1,23 @@
+{% assign talk = include.talk %}
+<article class="academic-card talk-card{% if talk.thumbnail %} talk-card--has-thumbnail{% endif %}">
+  {% if talk.thumbnail %}
+    <a class="talk-card__thumbnail" href="{{ talk.url | relative_url }}" aria-label="Open {{ talk.title | escape }} details">
+      <img src="{{ talk.thumbnail | relative_url }}" alt="{{ talk.thumbnail_alt | default: talk.title | escape }}" loading="lazy">
+    </a>
+  {% endif %}
+  <div class="academic-card__body">
+    <p class="academic-card__eyebrow">{{ talk.context | default: talk.type | escape }}</p>
+    <h3 class="academic-card__title"><a href="{{ talk.url | relative_url }}">{{ talk.title | escape }}</a></h3>
+    <dl class="academic-metadata">
+      {% if talk.date %}<div><dt>Date</dt><dd><time datetime="{{ talk.date | date: '%Y-%m-%d' }}">{{ talk.date | date: "%B %-d, %Y" }}</time></dd></div>{% endif %}
+      {% if talk.venue %}<div><dt>Institution</dt><dd>{{ talk.venue | escape }}</dd></div>{% endif %}
+      {% if talk.location %}<div><dt>Location</dt><dd>{{ talk.location | escape }}</dd></div>{% endif %}
+    </dl>
+    {% if talk.summary %}<p class="academic-card__summary">{{ talk.summary | escape }}</p>{% endif %}
+    <nav class="academic-resources" aria-label="Resources for {{ talk.title | escape }}">
+      {% if talk.slidesurl %}<a class="academic-button academic-button--primary" href="{{ talk.slidesurl }}">View Slides</a>{% endif %}
+      {% if talk.paperurl %}<a class="academic-button" href="{{ talk.paperurl | relative_url }}">Read Paper</a>{% endif %}
+      <a class="academic-button" href="{{ talk.url | relative_url }}">Talk Details</a>
+    </nav>
+  </div>
+</article>
