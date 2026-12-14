@@ -34,6 +34,20 @@
         </div>
 
         <ul id="site-nav-hidden-links" class="hidden-links hidden" aria-label="More navigation links" aria-hidden="true"></ul>
+        <details id="site-nav-fallback" class="masthead__fallback-nav">
+          <summary aria-label="Open navigation menu">Menu</summary>
+          <ul aria-label="Main navigation links">
+            <li><a href="{{ base_path }}/">Home</a></li>
+            {% for link in site.data.navigation.main %}
+              {% if link.url contains 'http' %}
+                {% assign fallback_domain = '' %}
+              {% else %}
+                {% assign fallback_domain = base_path %}
+              {% endif %}
+              <li><a href="{{ fallback_domain }}{{ link.url }}">{{ link.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </details>
       </nav>
     </div>
   </div>

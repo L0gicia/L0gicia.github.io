@@ -23,7 +23,7 @@ author_profile: true
   <div class="academic-card-list">
     {% for project in projects %}
       {% unless project.published == false %}
-        {% include portfolio-card.html project=project %}
+        {% include portfolio-card.html project=project heading_level="h2" %}
       {% endunless %}
     {% endfor %}
   </div>

@@ -1,4 +1,4 @@
-name: Jekyll build check
+name: Site validation and browser regression
 
 on:
   push:
@@ -11,12 +11,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: jekyll-check-${{ github.ref }}
+  group: site-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  quality:
+    name: Build, content, links, and bundle
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -25,7 +26,48 @@ jobs:
         with:
           ruby-version: "3.2"
           bundler-cache: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install pinned JavaScript dependencies
+        run: npm ci
+      - name: Validate academic content
+        run: npm run validate:content
+      - name: Check compiled JavaScript bundle
+        run: npm run check:js
       - name: Build site
         run: bundle exec jekyll build --strict_front_matter
         env:
           JEKYLL_ENV: production
+      - name: Validate generated internal links and assets
+        run: npm run validate:links
+
+  browser-regression:
+    name: Browser regression (Chromium, WebKit, Firefox)
+    needs: quality
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install pinned JavaScript dependencies
+        run: npm ci
+      - name: Build production site
+        run: bundle exec jekyll build --strict_front_matter --config _config.yml,_config.browser-tests.yml
+        env:
+          JEKYLL_ENV: production
+      - name: Install Playwright browsers and Linux system dependencies
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Run browser, responsive, keyboard, storage, theme, filter, and contrast checks
+        run: npm run test:browser

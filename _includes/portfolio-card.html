@@ -1,7 +1,7 @@
 {% assign project = include.project %}
 <article class="academic-card portfolio-card{% if include.compact %} portfolio-card--compact{% endif %}">
   <p class="academic-card__eyebrow">{{ project.project_type | default: "Academic Project" | escape }}</p>
-  <h3 class="academic-card__title"><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h3>
+  <{{ include.heading_level | default: "h3" }} class="academic-card__title"><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></{{ include.heading_level | default: "h3" }}>
   {% unless include.compact %}
     <p class="portfolio-card__meta">
       {% if project.academic_context %}<span>{{ project.academic_context | escape }}</span>{% endif %}

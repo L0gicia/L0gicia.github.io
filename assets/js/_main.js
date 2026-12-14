@@ -12,10 +12,27 @@ const MERMAID_URL = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.mi
 // Detect OS/browser preference
 const browserPref = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
+function readPreference(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch (error) {
+    return null;
+  }
+}
+
+function writePreference(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
 // Determine the computed theme, which can be "dark" or "light".
 function determineComputedTheme() {
   // Determine the expected state of the theme toggle, which can be "dark", "light", or default "system"
-  let themeSetting = localStorage.getItem("theme");
+  let themeSetting = readPreference("theme");
   themeSetting = (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") ? "system" : themeSetting;
 
   // Return the setting if set, or use the browser preference
@@ -27,7 +44,7 @@ function determineComputedTheme() {
 
 // Set the theme on page load or when explicitly called
 function setTheme(theme) {
-  const storedTheme = localStorage.getItem("theme");
+  const storedTheme = readPreference("theme");
   const explicitTheme = theme === "dark" || theme === "light";
   const storedThemeIsExplicit = storedTheme === "dark" || storedTheme === "light";
   const use_theme = explicitTheme ? theme :
@@ -37,11 +54,13 @@ function setTheme(theme) {
   if (use_theme === "dark") {
     $("html").attr("data-theme", "dark");
     document.documentElement.style.colorScheme = "dark";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#474747");
     $("#theme-icon").removeClass("fa-sun").addClass("fa-moon");
     $("#theme-toggle button").attr("aria-label", "Switch to light mode").attr("aria-pressed", "true");
   } else if (use_theme === "light") {
     $("html").removeAttr("data-theme");
     document.documentElement.style.colorScheme = "light";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#ffffff");
     $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
     $("#theme-toggle button").attr("aria-label", "Switch to dark mode").attr("aria-pressed", "false");
   }
@@ -51,7 +70,7 @@ function setTheme(theme) {
 function toggleTheme() {
   const current_theme = $("html").attr("data-theme");
   const new_theme = current_theme === "dark" ? "light" : "dark";
-  localStorage.setItem("theme", new_theme);
+  writePreference("theme", new_theme);
   setTheme(new_theme);
   redrawPlotly();
 }
@@ -150,12 +169,17 @@ $(document).ready(function () {
 
   // If the user hasn't chosen a theme, follow the OS preference
   setTheme();
-  window.matchMedia('(prefers-color-scheme: dark)')
-        .addEventListener("change", (e) => {
-          if (!localStorage.getItem("theme") || localStorage.getItem("theme") === "system") {
-            setTheme(e.matches ? "dark" : "light");
-          }
-        });
+  const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const onColorSchemeChange = (e) => {
+    if (!readPreference("theme") || readPreference("theme") === "system") {
+      setTheme(e.matches ? "dark" : "light");
+    }
+  };
+  if (colorScheme.addEventListener) {
+    colorScheme.addEventListener("change", onColorSchemeChange);
+  } else if (colorScheme.addListener) {
+    colorScheme.addListener(onColorSchemeChange);
+  }
 
   // Enable the theme toggle
   $('#theme-toggle').on('click', toggleTheme);
@@ -176,9 +200,7 @@ $(document).ready(function () {
     sidebarButton.addEventListener("click", function () {
       sidebarCollapsed = !sidebarCollapsed;
       updateSidebarToggle();
-      try {
-        localStorage.setItem("profile-sidebar-collapsed", String(sidebarCollapsed));
-      } catch (error) { /* The current-page preference still works without storage. */ }
+      writePreference("profile-sidebar-collapsed", String(sidebarCollapsed));
     });
   }
 
