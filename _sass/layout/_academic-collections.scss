@@ -235,6 +235,9 @@ html[data-theme="dark"] .academic-button--primary {
 }
 
 .teaching-timeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8em;
   margin: 0;
   padding: 0 0 0 1.1em;
   border-left: 1px solid var(--global-border-color);
@@ -242,7 +245,8 @@ html[data-theme="dark"] .academic-button--primary {
 
   &__item {
     position: relative;
-    margin: 0 0 1.2em;
+    min-width: 0;
+    margin: 0;
 
     &::before {
       position: absolute;
@@ -634,6 +638,14 @@ html[data-theme="dark"] .academic-button--primary {
   .academic-navigation-cards,
   .academic-highlight-list,
   .course-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .teaching-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    border: 0;
+  }
+
+  .teaching-timeline__item::before { content: none; }
 }
 
 @container academic-layout (min-width: 70rem) {
@@ -642,6 +654,7 @@ html[data-theme="dark"] .academic-button--primary {
   .academic-highlight-list,
   .course-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
+  .teaching-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @container academic-layout (min-width: 58rem) {

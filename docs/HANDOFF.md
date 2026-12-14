@@ -2,25 +2,18 @@
 
 ## Current State
 
-- Latest `master`: `510fecbd32ac48dd95799247ee182d9fd9f57591` (PR #11 merged). PR #8 remains superseded by PR #9.
-- Current branch: `audit/audit-001-corrections`; PR #13 is the corrective review and is not merged. PR #12 merged the initial audit documentation only.
-- PR #11 deployment succeeded. This correction branch has not been deployed.
+- Latest `master`: `2215406926da75c7aeead9dfd8154e00015cea84` (PR #13 merged). Pages deployment `49367856601` succeeded.
+- Current branch: `site/teaching-responsive-grid`; Teaching correction PR is being prepared separately.
+- PR #8 remains superseded by PR #9. PR #13 introduced AUDIT-001 fixes and browser regression infrastructure.
 
-## AUDIT-001 Corrections
+## Recent Validation and Outstanding Issue
 
-- Addressed the six confirmed findings and theme-color metadata: improved text/focus contrast, guarded storage access, no-JavaScript mobile navigation fallback, current privacy wording, and automated quality/browser regression checks.
-- Added pinned Playwright and Axe dependencies, setup instructions, and GitHub Actions jobs for strict Jekyll build, content checks, internal links, JavaScript bundle consistency, and Chromium/WebKit/Firefox tests. No repository security settings or privacy practices were changed.
-- Deferred PDF tagging, shared academic-data migration, production dependency optimization, and architectural refactoring as requested.
+- Strict build, content validation, internal-link checking, and JS bundle consistency passed on PR #13; Chromium passed locally.
+- Latest master browser job `49367858033` failed on two existing regression assertions: Firefox measured one masthead target at 43.99998px vs. the 44px threshold; iPhone-sized WebKit Axe reported CV section anchor targets below WCAG 2.2 AA target-size/spacing. Keep AUDIT-001 in Review until corrected and cross-engine CI passes. No real iPhone has been tested.
 
-## Validation
+## Active Tasks
 
-- Local strict production Jekyll build passed.
-- `npm run validate:content`: passed (21 unique permalinks, 4 local PDFs, coursework/CV consistency checks).
-- `npm run check:js`: passed; generated minified bundle matches sources.
-- `npm run validate:links`: passed (804 local references across 28 generated pages).
-- Chromium Playwright: 10 tests passed across responsive routes and widths; includes no-JavaScript menu, restricted storage, theme and theme-color, navigation/history, filters, keyboard focus, reduced motion, and Axe WCAG 2.2 AA scans.
-- Local WebKit/Firefox execution remains unverified: this host cannot install Playwright system packages (`su: Authentication failure`); WebKit GTK/graphics libraries are absent, and Firefox launch was not confirmed. Hosted cross-engine Actions and physical iPhone testing remain outstanding. Do not infer real-device compatibility from emulation.
+- SITE-012: Teaching now uses width-aware 1–3 column cards and retains the vertical rail on narrow screens. At 1180px, the card container grew from 573px with the profile visible to 889px when hidden; at 1440px it used three columns. Local Chromium checks passed for responsive routes, profile states, Teaching columns, and the other collection grids. Strict build, content, link, and bundle checks passed.
+- ARCH-001: prepare a shared academic-data and CV-generation architecture proposal. It is Proposed only. Do not migrate data or generate CV files until the user approves the plan.
 
-## Next Step
-
-Review PR #12 and wait for hosted Chromium/WebKit/Firefox checks. Do not merge until the user approves. Confirm any deployment and deployed asset behavior after merge.
+The Teaching correction is separate from ARCH-001. Existing collection metadata and `_data/coursework.yml` should be evaluated as possible authoritative sources before proposing duplicate shared records. Preserve all approved academic facts, URLs, publication dates, and PDFs.
