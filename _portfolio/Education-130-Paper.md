@@ -3,6 +3,7 @@ title: "Effects of Group Dynamics on Student Conjectures"
 excerpt: "Summer 2026 mathematics education research project examining how undergraduate students share and revise conjectures about magic-square transformations during small-group discussion."
 collection: portfolio
 permalink: /portfolio/Education-130-Paper/
+date: 2026-08-20
 project_order: 2
 paperurl: /files/Education_130_Research_Paper.pdf
 published: true
