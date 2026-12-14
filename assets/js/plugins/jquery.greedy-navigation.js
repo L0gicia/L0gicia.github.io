@@ -6,83 +6,86 @@
 */
 
 var $nav = $('#site-nav');
-var $btn = $('#site-nav > button');
+var $btn = $('#site-nav-toggle');
 var $vlinks = $('#site-nav .visible-links');
-var $vlinks_persist_tail = $vlinks.children("*.persist.tail");
-var $hlinks = $('#site-nav .hidden-links');
+var $hlinks = $('#site-nav-hidden-links');
+var $toolbar = $('#masthead-toolbar');
 
 var breaks = [];
 
+function availableNavSpace() {
+  // Reserve the flex toolbar before deciding which navigation links fit.
+  var toolbarWidth = $toolbar.outerWidth(true) || 0;
+  var navGap = parseFloat(window.getComputedStyle($nav[0]).columnGap) || 0;
+  var navWidth = $nav.width() - toolbarWidth - navGap;
+  return Math.max(0, Math.min($vlinks.width(), navWidth));
+}
+
+function visibleLinkContentWidth() {
+  return $vlinks[0] ? $vlinks[0].scrollWidth : 0;
+}
+
+function setMenuOpen(open) {
+  $hlinks.toggleClass('hidden', !open);
+  $hlinks.attr('aria-hidden', String(!open));
+  $btn.toggleClass('close', open);
+  $btn.attr('aria-expanded', String(open));
+  $btn.attr('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+}
+
 function updateNav() {
+  var availableSpace = availableNavSpace();
 
-  var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
-
-  // The visible list is overflowing the nav
-  if ($vlinks.width() > availableSpace) {
-
-    while ($vlinks.width() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
-      // Record the width of the list
-      breaks.push($vlinks.width());
-
-      // Move item to the hidden list
+  // Move lowest-priority navigation links into the toolbar dropdown.
+  if (visibleLinkContentWidth() > availableSpace) {
+    while (visibleLinkContentWidth() > availableNavSpace() && $vlinks.children("*:not(.persist)").length > 0) {
+      breaks.push(visibleLinkContentWidth());
       $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
-
-      availableSpace = $btn.hasClass("hidden") ? $nav.width() : $nav.width() - $btn.width() - 30;
-
-      // Show the dropdown btn
-      $btn.removeClass("hidden");
+      $btn.removeClass('hidden');
     }
-
-    // The visible list is not overflowing
   } else {
-
-    // There is space for another item in the nav
-    while (breaks.length > 0 && availableSpace > breaks[breaks.length - 1]) {
-      // Move the item to the visible list
-      if ($vlinks_persist_tail.children().length > 0) {
-        $hlinks.children().first().insertBefore($vlinks_persist_tail);
-      } else {
-        $hlinks.children().first().appendTo($vlinks);
-      }
+    // Restore links as the available space grows after a resize/orientation change.
+    while (breaks.length > 0 && availableNavSpace() > breaks[breaks.length - 1]) {
+      $hlinks.children().first().appendTo($vlinks);
       breaks.pop();
     }
 
-    // Hide the dropdown btn if hidden list is empty
     if (breaks.length < 1) {
       $btn.addClass('hidden');
-      $btn.removeClass('close');
-      $hlinks.addClass('hidden');
-      $btn.attr('aria-expanded', 'false');
+      setMenuOpen(false);
     }
   }
 
-  // Keep counter updated
-  $btn.attr("count", breaks.length);
+  $btn.attr('count', breaks.length);
 
-  // update masthead height and the body/sidebar top padding
+  // Recompute the content offset when navigation wraps or the viewport changes.
   var mastheadHeight = $('.masthead').height();
   $('body').css('padding-top', mastheadHeight + 'px');
-  if ($(".author__urls-wrapper button").is(":visible")) {
-    $(".sidebar").css("padding-top", "");
+  if ($('.author__urls-wrapper button').is(':visible')) {
+    $('.sidebar').css('padding-top', '');
   } else {
-    $(".sidebar").css("padding-top", mastheadHeight + "px");
+    $('.sidebar').css('padding-top', mastheadHeight + 'px');
   }
-
 }
 
-// Window listeners
-
-$(window).on('resize', function () {
-  updateNav();
-});
-screen.orientation.addEventListener("change", function () {
-  updateNav();
-});
+$(window).on('resize', updateNav);
+if (screen.orientation && typeof screen.orientation.addEventListener === 'function') {
+  screen.orientation.addEventListener('change', updateNav);
+}
 
 $btn.on('click', function () {
-  $hlinks.toggleClass('hidden');
-  $(this).toggleClass('close');
-  $(this).attr('aria-expanded', String(!$hlinks.hasClass('hidden')));
+  setMenuOpen($hlinks.hasClass('hidden'));
+});
+
+$hlinks.on('click', 'a', function () {
+  setMenuOpen(false);
+});
+
+$(document).on('keydown', function (event) {
+  if (event.key === 'Escape' && !$hlinks.hasClass('hidden')) {
+    setMenuOpen(false);
+    $btn.trigger('focus');
+  }
 });
 
 updateNav();

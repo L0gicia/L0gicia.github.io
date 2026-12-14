@@ -1,0 +1,16 @@
+{
+  "viewportHeight": 844,
+  "browser": "Playwright Chromium, mobile touch emulation",
+  "profileHeights": {
+    "375": {
+      "before": 425.71875,
+      "after": 158.171875,
+      "reductionPercent": 62.8
+    },
+    "390": {
+      "before": 425.71875,
+      "after": 158.828125,
+      "reductionPercent": 62.7
+    }
+  }
+}

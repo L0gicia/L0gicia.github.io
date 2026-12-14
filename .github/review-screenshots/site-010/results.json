@@ -1,0 +1,495 @@
+{
+  "widths": [
+    320,
+    375,
+    390,
+    393,
+    430,
+    768,
+    925,
+    1180,
+    1440
+  ],
+  "routes": [
+    "home",
+    "research",
+    "talks",
+    "teaching",
+    "coursework",
+    "cv",
+    "lie-algebras",
+    "education-project",
+    "collatz-project",
+    "collatz-talk"
+  ],
+  "combinations": 360,
+  "controlChecks": 1008,
+  "pointerFailures": [],
+  "failures": [],
+  "profileHeights": {
+    "320": {
+      "outer": 196.203125,
+      "person": 178.203125,
+      "unused": 18
+    },
+    "375": {
+      "outer": 158.171875,
+      "person": 139.671875,
+      "unused": 18.5
+    },
+    "390": {
+      "outer": 158.828125,
+      "person": 139.671875,
+      "unused": 19.15625
+    },
+    "393": {
+      "outer": 158.953125,
+      "person": 139.671875,
+      "unused": 19.28125
+    },
+    "430": {
+      "outer": 141.3125,
+      "person": 120.40625,
+      "unused": 20.90625
+    },
+    "final-375": 158.171875,
+    "final-390": 158.828125
+  },
+  "menuMetrics": {
+    "320": {
+      "expanded": "true",
+      "hidden": false,
+      "ariaHidden": "false",
+      "links": [
+        {
+          "text": "Research & Writing",
+          "left": 127.078125,
+          "right": 304.609375,
+          "top": 61.78125,
+          "bottom": 105.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "Talks",
+          "left": 127.078125,
+          "right": 304.609375,
+          "top": 106.78125,
+          "bottom": 150.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "Teaching",
+          "left": 127.078125,
+          "right": 304.609375,
+          "top": 151.78125,
+          "bottom": 195.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "Coursework",
+          "left": 127.078125,
+          "right": 304.609375,
+          "top": 196.78125,
+          "bottom": 240.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "CV",
+          "left": 127.078125,
+          "right": 304.609375,
+          "top": 241.78125,
+          "bottom": 285.78125,
+          "visible": "visible"
+        }
+      ],
+      "mastheadBottom": 53.59375,
+      "menuRect": {
+        "left": 120.484375,
+        "right": 311.203125,
+        "top": 55.1875,
+        "bottom": 292.375
+      }
+    },
+    "375": {
+      "expanded": "true",
+      "hidden": false,
+      "ariaHidden": "false",
+      "links": [
+        {
+          "text": "Research & Writing",
+          "left": 182.078125,
+          "right": 359.609375,
+          "top": 61.78125,
+          "bottom": 105.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "Talks",
+          "left": 182.078125,
+          "right": 359.609375,
+          "top": 106.78125,
+          "bottom": 150.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "Teaching",
+          "left": 182.078125,
+          "right": 359.609375,
+          "top": 151.78125,
+          "bottom": 195.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "Coursework",
+          "left": 182.078125,
+          "right": 359.609375,
+          "top": 196.78125,
+          "bottom": 240.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "CV",
+          "left": 182.078125,
+          "right": 359.609375,
+          "top": 241.78125,
+          "bottom": 285.78125,
+          "visible": "visible"
+        }
+      ],
+      "mastheadBottom": 53.59375,
+      "menuRect": {
+        "left": 175.484375,
+        "right": 366.203125,
+        "top": 55.1875,
+        "bottom": 292.375
+      }
+    },
+    "390": {
+      "expanded": "true",
+      "hidden": false,
+      "ariaHidden": "false",
+      "links": [
+        {
+          "text": "Talks",
+          "left": 249.25,
+          "right": 374.609375,
+          "top": 61.78125,
+          "bottom": 105.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "Teaching",
+          "left": 249.25,
+          "right": 374.609375,
+          "top": 106.78125,
+          "bottom": 150.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "Coursework",
+          "left": 249.25,
+          "right": 374.609375,
+          "top": 151.78125,
+          "bottom": 195.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "CV",
+          "left": 249.25,
+          "right": 374.609375,
+          "top": 196.78125,
+          "bottom": 240.78125,
+          "visible": "visible"
+        }
+      ],
+      "mastheadBottom": 53.59375,
+      "menuRect": {
+        "left": 242.65625,
+        "right": 381.203125,
+        "top": 55.1875,
+        "bottom": 247.375
+      }
+    },
+    "393": {
+      "expanded": "true",
+      "hidden": false,
+      "ariaHidden": "false",
+      "links": [
+        {
+          "text": "Talks",
+          "left": 252.25,
+          "right": 377.609375,
+          "top": 61.78125,
+          "bottom": 105.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "Teaching",
+          "left": 252.25,
+          "right": 377.609375,
+          "top": 106.78125,
+          "bottom": 150.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "Coursework",
+          "left": 252.25,
+          "right": 377.609375,
+          "top": 151.78125,
+          "bottom": 195.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "CV",
+          "left": 252.25,
+          "right": 377.609375,
+          "top": 196.78125,
+          "bottom": 240.78125,
+          "visible": "visible"
+        }
+      ],
+      "mastheadBottom": 53.59375,
+      "menuRect": {
+        "left": 245.65625,
+        "right": 384.203125,
+        "top": 55.1875,
+        "bottom": 247.375
+      }
+    },
+    "430": {
+      "expanded": "true",
+      "hidden": false,
+      "ariaHidden": "false",
+      "links": [
+        {
+          "text": "Teaching",
+          "left": 289.25,
+          "right": 414.609375,
+          "top": 61.78125,
+          "bottom": 105.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "Coursework",
+          "left": 289.25,
+          "right": 414.609375,
+          "top": 106.78125,
+          "bottom": 150.78125,
+          "visible": "visible"
+        },
+        {
+          "text": "CV",
+          "left": 289.25,
+          "right": 414.609375,
+          "top": 151.78125,
+          "bottom": 195.78125,
+          "visible": "visible"
+        }
+      ],
+      "mastheadBottom": 53.59375,
+      "menuRect": {
+        "left": 282.65625,
+        "right": 421.203125,
+        "top": 55.1875,
+        "bottom": 202.375
+      }
+    },
+    "768": {
+      "expanded": "true",
+      "hidden": false,
+      "ariaHidden": "false",
+      "links": [
+        {
+          "text": "Research & Writing",
+          "left": 549.78125,
+          "right": 744.515625,
+          "top": 70.28125,
+          "bottom": 117.28125,
+          "visible": "visible"
+        },
+        {
+          "text": "Talks",
+          "left": 549.78125,
+          "right": 744.515625,
+          "top": 118.28125,
+          "bottom": 165.28125,
+          "visible": "visible"
+        },
+        {
+          "text": "Teaching",
+          "left": 549.78125,
+          "right": 744.515625,
+          "top": 166.28125,
+          "bottom": 213.28125,
+          "visible": "visible"
+        },
+        {
+          "text": "Coursework",
+          "left": 549.78125,
+          "right": 744.515625,
+          "top": 214.28125,
+          "bottom": 261.28125,
+          "visible": "visible"
+        },
+        {
+          "text": "CV",
+          "left": 549.78125,
+          "right": 744.515625,
+          "top": 262.28125,
+          "bottom": 309.28125,
+          "visible": "visible"
+        }
+      ],
+      "mastheadBottom": 62.09375,
+      "menuRect": {
+        "left": 542.484375,
+        "right": 751.8125,
+        "top": 62.984375,
+        "bottom": 316.578125
+      }
+    },
+    "925": {
+      "expanded": "true",
+      "hidden": false,
+      "ariaHidden": "false",
+      "links": [
+        {
+          "text": "Research & Writing",
+          "left": 706.78125,
+          "right": 901.515625,
+          "top": 70.28125,
+          "bottom": 117.28125,
+          "visible": "visible"
+        },
+        {
+          "text": "Talks",
+          "left": 706.78125,
+          "right": 901.515625,
+          "top": 118.28125,
+          "bottom": 165.28125,
+          "visible": "visible"
+        },
+        {
+          "text": "Teaching",
+          "left": 706.78125,
+          "right": 901.515625,
+          "top": 166.28125,
+          "bottom": 213.28125,
+          "visible": "visible"
+        },
+        {
+          "text": "Coursework",
+          "left": 706.78125,
+          "right": 901.515625,
+          "top": 214.28125,
+          "bottom": 261.28125,
+          "visible": "visible"
+        },
+        {
+          "text": "CV",
+          "left": 706.78125,
+          "right": 901.515625,
+          "top": 262.28125,
+          "bottom": 309.28125,
+          "visible": "visible"
+        }
+      ],
+      "mastheadBottom": 62.09375,
+      "menuRect": {
+        "left": 699.484375,
+        "right": 908.8125,
+        "top": 62.984375,
+        "bottom": 316.578125
+      }
+    }
+  },
+  "screenshots": [
+    ".github/review-screenshots/site-010/after/home-375.png",
+    ".github/review-screenshots/site-010/after/home-375-dark.png",
+    ".github/review-screenshots/site-010/after/home-390.png",
+    ".github/review-screenshots/site-010/after/home-390-dark.png"
+  ],
+  "orientation": [
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "header": 53.59375,
+      "padding": 53.5938
+    },
+    {
+      "width": 844,
+      "scrollWidth": 844,
+      "header": 62.09375,
+      "padding": 62.0938
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "header": 53.59375,
+      "padding": 53.5938
+    }
+  ],
+  "pageErrors": [],
+  "webkitAvailable": false,
+  "webkitExecutable": "/home/agent/.cache/ms-playwright/webkit-2336/pw_run.sh",
+  "touchWidths": [
+    320,
+    375,
+    390,
+    393,
+    430,
+    768,
+    925
+  ],
+  "touchControls": [
+    "navigation menu",
+    "profile toggle",
+    "theme toggle",
+    "Follow"
+  ],
+  "keyboard": {
+    "menuFocus": {
+      "label": "Open navigation menu",
+      "outline": "solid",
+      "target": [
+        44,
+        44
+      ]
+    },
+    "menuOpened": "true",
+    "escapeClosesAndReturnsFocus": {
+      "expanded": "false",
+      "focus": "site-nav-toggle"
+    },
+    "profileFocus": {
+      "label": "Hide profile sidebar",
+      "outline": "solid"
+    },
+    "profileSpace": {
+      "expanded": "false",
+      "display": "none"
+    },
+    "profileEnter": "true",
+    "themeFocus": {
+      "label": "Switch to dark mode",
+      "outline": "solid"
+    },
+    "themeEnter": {
+      "pressed": "true",
+      "stored": "dark"
+    }
+  },
+  "validation": {
+    "strictProductionBuild": true,
+    "strictLocalBuild": true,
+    "internalLinksChecked": 124,
+    "generatedPages": 28,
+    "brokenInternalLinks": 0,
+    "collaborationDocsExcluded": true,
+    "publicationDatesPreserved": true,
+    "cvPdfUnchanged": true,
+    "jsBundleRebuilt": true,
+    "keyboardAndTouchNavigationPassed": true,
+    "liveSiteChecked": false
+  }
+}

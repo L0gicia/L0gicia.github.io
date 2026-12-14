@@ -180,15 +180,18 @@ $(document).ready(function () {
 
   // Follow menu drop down
   $(".author__urls-wrapper button").on("click", function () {
-    $(".author__urls").fadeToggle("fast", function () { });
-    $(".author__urls-wrapper button").toggleClass("open");
-    $(".author__urls-wrapper button").attr("aria-expanded", String($(".author__urls-wrapper button").hasClass("open")));
+    const followButton = $(this);
+    const open = !followButton.hasClass("open");
+    followButton.toggleClass("open", open);
+    followButton.attr("aria-expanded", String(open));
+    followButton.closest(".author__urls-wrapper").find(".author__urls").toggleClass("open", open);
   });
 
-  // Restore the follow menu if toggled on a window resize
+  // Close the mobile Follow dropdown when resizing into the desktop profile.
   jQuery(window).on('resize', function () {
-    if ($('.author__urls.social-icons').css('display') == 'none' && $(window).width() >= scssLarge) {
-      $(".author__urls").css('display', 'block')
+    if ($(window).width() >= scssLarge) {
+      $(".author__urls-wrapper button").removeClass("open").attr("aria-expanded", "false");
+      $(".author__urls").removeClass("open");
     }
   });
 
