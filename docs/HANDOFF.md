@@ -8,7 +8,8 @@
 
 ## Recent Validation and Outstanding Issue
 
-- Strict build, content validation, internal-link checking, and JS bundle consistency passed on PR #13; Chromium passed locally.
+- Strict Jekyll, content validation, internal-link checking (804 references), and JS bundle consistency passed locally and in the PR #14 quality job. New teaching and shared-collection layout checks passed locally and across the four hosted Playwright projects.
+- PR #14 browser run `49372336367`: 46 passed, 2 failed. The failures match the pre-existing master failures below; the new responsive grid checks passed.
 - Latest master browser job `49367858033` failed on two existing regression assertions: Firefox measured one masthead target at 43.99998px vs. the 44px threshold; iPhone-sized WebKit Axe reported CV section anchor targets below WCAG 2.2 AA target-size/spacing. Keep AUDIT-001 in Review until corrected and cross-engine CI passes. No real iPhone has been tested.
 
 ## Active Tasks
