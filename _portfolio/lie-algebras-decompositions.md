@@ -3,6 +3,7 @@ title: "Decompositions of Vₙ ⊗ Vₘ as Irreducible sl(2, ℂ) Modules"
 excerpt: "Fall 2026 Directed Reading Program. An expository derivation of the tensor product decomposition for irreducible sl(2, ℂ) modules using Weyl's theorem and weight spaces."
 collection: portfolio
 permalink: /portfolio/lie-algebras-decompositions/
+date: 2026-12-13
 project_order: 1
 paperurl: "/files/David_Ni_Lie_Algebras_Decompositions_of_V_n_otimes_V_m_as_Irreducible_sl_2_C__Modules.pdf"
 published: true
