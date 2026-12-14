@@ -1,0 +1,19 @@
+{% assign experience = include.experience %}
+<li class="teaching-timeline__item">
+  <article class="academic-card teaching-card">
+    <p class="academic-card__eyebrow">{{ experience.term | escape }}{% if experience.course %}<span aria-hidden="true"> · </span>{{ experience.course | escape }}{% endif %}</p>
+    <h2 class="academic-card__title"><a href="{{ experience.url | relative_url }}">{{ experience.venue | escape }}</a></h2>
+    <p class="teaching-card__role">{{ experience.role | default: experience.type | escape }}{% if experience.location %}<span aria-hidden="true"> · </span>{{ experience.location | escape }}{% endif %}</p>
+    <dl class="academic-metadata academic-metadata--teaching">
+      {% if experience.grade_levels %}<div><dt>Grade Level</dt><dd>{{ experience.grade_levels | join: ", " | escape }}</dd></div>{% endif %}
+      {% if experience.mentor %}<div><dt>Mentor Teacher</dt><dd>{{ experience.mentor | escape }}</dd></div>{% endif %}
+    </dl>
+    {% if experience.summary %}<p class="academic-card__summary">{{ experience.summary | escape }}</p>{% endif %}
+    {% if experience.tags %}
+      <ul class="academic-tags" aria-label="Experience topics">
+        {% for tag in experience.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    <a class="academic-card__detail-link" href="{{ experience.url | relative_url }}">View Teaching Experience <span aria-hidden="true">→</span></a>
+  </article>
+</li>

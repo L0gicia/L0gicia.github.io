@@ -35,7 +35,21 @@ layout: default
         {% endif %}
         
         {% if page.collection == 'teaching' %}
-          <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+          <dl class="academic-detail-meta">
+            {% if page.term %}<div><dt>Academic Term</dt><dd>{{ page.term | escape }}</dd></div>{% endif %}
+            {% if page.venue %}<div><dt>School</dt><dd>{{ page.venue | escape }}</dd></div>{% endif %}
+            {% if page.location %}<div><dt>Location</dt><dd>{{ page.location | escape }}</dd></div>{% endif %}
+            {% if page.role %}<div><dt>Role</dt><dd>{{ page.role | escape }}</dd></div>{% endif %}
+            {% if page.course %}<div><dt>CalTeach Course</dt><dd>{{ page.course | escape }}</dd></div>{% endif %}
+            {% if page.mentor %}<div><dt>Mentor Teacher</dt><dd>{{ page.mentor | escape }}</dd></div>{% endif %}
+          </dl>
+        {% elsif page.collection == 'talks' %}
+          <dl class="academic-detail-meta">
+            {% if page.context %}<div><dt>Presentation Type</dt><dd>{{ page.context | escape }}</dd></div>{% endif %}
+            {% if page.date %}<div><dt>Date</dt><dd><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></dd></div>{% endif %}
+            {% if page.venue %}<div><dt>Institution</dt><dd>{{ page.venue | escape }}</dd></div>{% endif %}
+            {% if page.location %}<div><dt>Location</dt><dd>{{ page.location | escape }}</dd></div>{% endif %}
+          </dl>
         {% elsif page.venue and page.date %}
           <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.date %}

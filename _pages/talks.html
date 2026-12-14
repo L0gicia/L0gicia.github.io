@@ -1,16 +1,26 @@
 ---
 layout: archive
-title: "Talks and presentations"
+title: "Talks & Presentations"
 permalink: /talks/
 author_profile: true
 ---
 
-{% if site.talkmap_link == true %}
+<div class="academic-collection academic-talks">
+  <p class="academic-collection__intro">A selection of research presentations and academic talks.</p>
+  {% if site.talkmap_link == true %}
+    <p class="academic-talks__map-link"><a href="{{ '/talkmap.html' | relative_url }}">See a map of all the places I’ve given a talk</a></p>
+  {% endif %}
 
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-
-{% endif %}
-
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
-{% endfor %}
+  {% assign talks_by_year = site.talks | group_by_exp: "talk", "talk.date | date: '%Y'" | sort: "name" | reverse %}
+  {% for year_group in talks_by_year %}
+    <section class="academic-year" aria-labelledby="talks-{{ year_group.name }}">
+      <h2 class="academic-year__title" id="talks-{{ year_group.name }}">{{ year_group.name }}</h2>
+      <div class="academic-card-list">
+        {% assign year_talks = year_group.items | sort: "date" | reverse %}
+        {% for talk in year_talks %}
+          {% include talk-card.html talk=talk %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</div>

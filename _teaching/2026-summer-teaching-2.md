@@ -2,10 +2,19 @@
 title: "Teaching Assistant (CalTeach) at Montgomery Bell Academy"
 collection: teaching
 type: "Teaching"
+term: "Summer 2026"
+role: "Teaching Assistant"
+course: "EDUC 130"
+mentor: "JoAnn Welch"
+summary: "Supported the MATHCOUNTS camp and Algebra I and Algebra II remediation through supervision, instruction, grading, and assessment support."
+tags:
+  - Competition Mathematics
+  - Algebra I & II
+  - Assessment
 permalink: /teaching/2026-summer-teaching-2/
 venue: "Montgomery Bell Academy"
 date: 2026-06-22
-location: "Nashville, TN, USA"
+location: "Nashville, Tennessee"
 ---
 
 Four weeks of fieldwork in June and July 2026 for EDUC 130.
