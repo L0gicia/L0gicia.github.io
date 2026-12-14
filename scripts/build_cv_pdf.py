@@ -25,10 +25,13 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="cv-build-") as temporary:
         temp = Path(temporary)
         for _ in range(2):
-            subprocess.run([
+            result = subprocess.run([
                 "pdflatex", "-interaction=nonstopmode", "-halt-on-error",
                 f"-output-directory={temp}", str(ROOT / "files/cv.tex"),
-            ], check=True, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            ], check=False, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            if result.returncode:
+                diagnostic = "\n".join(result.stdout.splitlines()[-45:])
+                raise SystemExit(f"LaTeX compilation failed (exit {result.returncode}):\n{diagnostic}")
         generated = temp / "cv.pdf"
         if not generated.exists():
             raise SystemExit("LaTeX did not produce a PDF")
