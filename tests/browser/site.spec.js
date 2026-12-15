@@ -635,7 +635,10 @@ test("coursework schedule metadata and expandable course details render accessib
     await expect(course.locator(".course-row__subtitle")).toHaveText("The Emergence of Modern Medicine in Europe");
     await expect(course.locator(".course-row__details")).toContainText("Monica Libell");
     await expect(course.locator(".course-row__details")).toContainText("LEC 002");
-    await expect(course.locator(".course-row__note")).toContainText("HISTORY 100B/HISTORY 100ST");
+    await expect(course.locator(".course-row__note")).toHaveText("Shared lectures with HISTORY 100B, with a separate CalTeach discussion section.");
+    await expect(course.locator(".course-row__link").first()).toHaveText("Official Course Listing");
+    await expect(course.locator(".course-row__title")).toContainText("Special Topics in European History (CalTeach)");
+    await expect(course.locator(".course-row__details")).toContainText("Spring 2027");
 
     const description = course.locator("details").filter({ has: page.locator("summary", { hasText: "Course details" }) });
     await expect(description).toHaveCount(1);
@@ -645,10 +648,8 @@ test("coursework schedule metadata and expandable course details render accessib
     await expect(description).toContainText("medicine has been defined, practiced, and developed");
 
     const biography = course.locator("details").filter({ has: page.locator("summary", { hasText: "Instructor biography" }) });
-    await expect(biography).toHaveCount(1);
-    await biography.locator("summary").click();
-    await expect(biography).toHaveJSProperty("open", true);
-    await expect(biography).toContainText("Lund University, Sweden");
+    await expect(biography).toHaveCount(0);
+    await expect(page.getByText("Monica Libell earned her PhD", { exact: false })).toHaveCount(0);
     const widths = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
     expect(widths.document, `course detail layout at ${width}px`).toBeLessThanOrEqual(widths.viewport);
   }
