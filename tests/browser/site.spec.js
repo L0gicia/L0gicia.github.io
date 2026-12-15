@@ -30,6 +30,16 @@ test.beforeEach(async ({ context }) => {
   });
 });
 
+test("MathJax loads only on explicitly opted-in mathematical pages", async ({ page }) => {
+  await page.goto("/cv/");
+  await expect(page.locator("#MathJax-script")).toHaveAttribute("src", /mathjax@4\.0\.0/);
+  await expect(page.locator("body")).toContainText("\\mathfrak{sl}(2,\\mathbb{C})");
+  expect(await page.evaluate(() => window.MathJax.tex.inlineMath)).toContainEqual(["$", "$"]);
+
+  await page.goto("/portfolio/");
+  await expect(page.locator("#MathJax-script")).toHaveCount(0);
+});
+
 test("responsive routes have no overflow, duplicate IDs, or overlapping masthead controls", async ({ page }) => {
   for (const width of viewportWidths) {
     await page.setViewportSize({ width, height: 900 });

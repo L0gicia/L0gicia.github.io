@@ -36,7 +36,7 @@ For new shared academic records, assign a stable `work_id` and add stages to the
 
 Course records may optionally have a `mathematical_topics` list containing any of `Logic`, `Algebra and Number Theory`, and `Analysis`, without duplicates. Add classifications only when verified and approved; the current academic-level view does not use them. A future topic or semester view can group or filter the same canonical course records by this list or `term`, respectively, without copying records. Such a public interface requires a separately reviewed activation and should preserve the default level view, filtering, and accessible controls. `npm run validate:content` validates the optional topic values.
 
-Use the shared math conventions in [MATH_WRITING.md](MATH_WRITING.md) and the `academic-math` component. This setup keeps standard TeX portable, uses MathJax already present on the site, and avoids a new build dependency. Custom macros should be generic, documented, and added centrally only when reused.
+Use the shared math conventions in [MATH_WRITING.md](MATH_WRITING.md) and the `academic-math` component. This setup keeps standard TeX portable and avoids a new build dependency. Pages that need rendered TeX opt into MathJax with `mathjax: true` in front matter; other routes do not request the renderer. Custom macros should be generic, documented, and added centrally only when reused.
 
 ## Larger future improvements (not part of activation)
 

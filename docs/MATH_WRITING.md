@@ -47,3 +47,7 @@ Use a visible label plus a semantic wrapper so statements stay understandable wi
 Use ordered headings and standard Markdown lists for multi-step proofs. Cite sources with descriptive inline links and a references list; do not use color or an unexplained symbol as the sole citation cue. Do not claim the embedded math renderer is a tagged-PDF or screen-reader math solution; MathJax rendering varies by assistive technology.
 
 Set `mathematical: true` on an academic record to apply the shared readable measure and statement styles. The same markup works with the ordinary content flow and does not need section-specific CSS.
+
+## Enabling the renderer
+
+MathJax is loaded only for pages that contain TeX requiring browser rendering. Set `mathjax: true` in that page's front matter; the CV page is the reference example. Ordinary pages do not contact the MathJax CDN. Keep TeX source readable when the external renderer is unavailable, and use the shared macros configured in `_includes/footer/custom.html`. A site-wide override is available through `mathjax: true` in `_config.yml` only when a documented site-wide need is established.
