@@ -30,6 +30,16 @@ test.beforeEach(async ({ context }) => {
   });
 });
 
+test("profile links use local SVG icons without the unused Academicons stylesheet", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('link[href*="academicons"]')).toHaveCount(0);
+  const icons = page.locator("#profile-sidebar .author__urls svg.profile-social-icon");
+  await expect(icons).not.toHaveCount(0);
+  await expect(icons.first()).toHaveAttribute("aria-hidden", "true");
+  await expect(icons.first()).toHaveAttribute("width", "1.25em");
+  await expect(icons.first()).toHaveAttribute("height", "1em");
+});
+
 test("responsive routes have no overflow, duplicate IDs, or overlapping masthead controls", async ({ page }) => {
   for (const width of viewportWidths) {
     await page.setViewportSize({ width, height: 900 });
@@ -71,6 +81,7 @@ test("development styleguide exposes the documented component variants and synth
     await expect(page.getByText(fixture, { exact: false }).first()).toBeVisible();
   }
   await expect(page.locator(".academic-empty-state")).toBeVisible();
+  await expect(page.locator("#styleguide-profile-icons svg")).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "Configured future section example" }).locator("..").locator(".academic-publication-list")).toBeVisible();
   await expect(page.locator(".academic-timeline")).toBeVisible();
   await expect(page.locator(".academic-record-list")).toBeVisible();
@@ -348,6 +359,13 @@ test("first paint keeps masthead geometry and control states stable with cold an
                 themeButtonRect: controlRect("#theme-toggle button"),
                 profileRect: profileRect ? [profileRect.x, profileRect.y, profileRect.width, profileRect.height] : null,
                 profileImageRect: controlRect("#profile-sidebar .author__avatar img"),
+                profileIcons: [...document.querySelectorAll("#profile-sidebar .profile-social-icon")].map((icon) => {
+                  const rect = icon.getBoundingClientRect();
+                  const parent = icon.parentElement.getBoundingClientRect();
+                  const style = getComputedStyle(icon);
+                  const listStyle = getComputedStyle(icon.closest(".author__urls"));
+                  return { rect: [rect.x, rect.y, rect.width, rect.height].map((v) => Math.round(v * 100) / 100), parent: [parent.x, parent.y, parent.width, parent.height].map((v) => Math.round(v * 100) / 100), expectedVisible: !document.documentElement.classList.contains("profile-sidebar-collapsed") && listStyle.visibility === "visible" && listStyle.display !== "none", visible: rect.width > 0 && rect.height > 0 && style.visibility === "visible" && style.fill !== "none" && !!icon.querySelector("path") };
+                }),
                 footerRect: footerRect ? [footerRect.x, footerRect.y, footerRect.width, footerRect.height] : null,
                 footerIconRects: [...document.querySelectorAll(".page__footer-follow .footer-social-icon")].map((icon) => {
                   const rect = icon.getBoundingClientRect();
@@ -410,6 +428,10 @@ test("first paint keeps masthead geometry and control states stable with cold an
             expect(frame.bodyFont, `${cacheState} sans-serif body token`).toContain("sans-serif");
             expect(frame.bodyFont, `${cacheState} body font is not the serif fallback`).not.toContain("Times New Roman");
             expect(frame.bodyLineHeight, `${cacheState} restored line-height`).toBe(width < 768 ? "24px" : "27px");
+            expect(frame.profileIcons.length).toBeGreaterThan(0);
+            for (const icon of frame.profileIcons) {
+              if (icon.expectedVisible) expect(icon.visible, `${cacheState} icon remains visible`).toBe(true);
+            }
             expect(frame.initialAnimationNames, `${cacheState} has no page-load entrance animations`).toEqual(["none", "none", "none", "none"]);
             expect(frame.menuExpanded, `${cacheState} menu starts closed`).toBe("false");
             if (width <= 600) {
@@ -419,7 +441,7 @@ test("first paint keeps masthead geometry and control states stable with cold an
               expect(frame.visibleHeaderItems, `${cacheState} header keeps only the site label visible`).toBe(1);
             }
           }
-          const geometry = (frame) => [frame.mastheadHeight, frame.mastheadBottom, frame.mainTop, frame.menuButtonRect, frame.profileButtonRect, frame.themeButtonRect, frame.profileRect, frame.profileImageRect, frame.footerRect, frame.footerIconRects];
+          const geometry = (frame) => [frame.mastheadHeight, frame.mastheadBottom, frame.mainTop, frame.menuButtonRect, frame.profileButtonRect, frame.themeButtonRect, frame.profileRect, frame.profileImageRect, frame.profileIcons, frame.footerRect, frame.footerIconRects];
           expect(frames.map(geometry), `${cacheState} ${width}px masthead controls remain stationary`).toEqual(Array(frames.length).fill(geometry(first)));
         }
 
@@ -556,6 +578,40 @@ test("coursework filters remain functional and report the visible count", async 
   await expect(page.locator('[data-course-card][data-level="graduate"]')).toBeVisible();
   await page.locator("#course-filters button[type=reset]").click();
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
+});
+
+test("home highlights and CV and profile separators remain distinguishable", async ({ browser }) => {
+  for (const theme of ["light", "dark"]) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await context.addInitScript((value) => localStorage.setItem("theme", value), theme);
+    const page = await context.newPage();
+    await page.goto("/");
+    const highlights = page.locator(".academic-highlight-list > li");
+    expect(await highlights.count()).toBeGreaterThan(1);
+    for (const item of await highlights.all()) {
+      const colors = await item.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return [style.backgroundColor, style.borderTopColor, getComputedStyle(document.body).backgroundColor, style.borderTopWidth];
+      });
+      expect(colors[0]).not.toBe(colors[2]);
+      expect(colors[1]).not.toBe(colors[0]);
+      expect(parseFloat(colors[3])).toBeGreaterThan(0);
+    }
+    const sidebar = await page.locator(".profile-sidebar").evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.borderTopColor, style.backgroundColor, style.borderTopWidth];
+    });
+    expect(sidebar[0]).not.toBe(sidebar[1]);
+    expect(parseFloat(sidebar[2])).toBeGreaterThan(0);
+    await page.goto("/cv/");
+    const separator = await page.locator(".academic-cv-entry").first().evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.borderBottomColor, getComputedStyle(document.body).backgroundColor, style.borderBottomWidth];
+    });
+    expect(separator[0]).not.toBe(separator[1]);
+    expect(parseFloat(separator[2])).toBeGreaterThan(0);
+    await context.close();
+  }
 });
 
 test("course category disclosures work with filters and keyboard", async ({ page }) => {

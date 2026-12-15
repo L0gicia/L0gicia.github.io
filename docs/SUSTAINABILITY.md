@@ -12,7 +12,12 @@ The Pages workflow verifies the published primary routes, canonical links, gener
 
 `Gemfile.lock` records the resolved Bundler graph, including the portable Ruby and x86_64 Linux platforms. The initial lock retains the previously resolved gem versions; adding the Ruby platform adds source variants of native gems. Use `bundle install` with the lock rather than `bundle update` for routine builds. CI currently uses Ruby 3.2, Node 22, Python 3.12, Ubuntu 24.04, pinned npm and Python inputs, and the TeX and Playwright setup in the workflows. TeX packages, operating system packages and hosted runner images may change, so locked dependencies do not establish byte-identical builds. Review dependency and license changes before updating the lock.
 
-This is a maintenance review and proposal, not an implementation of the proposed workflow changes. Review basis: `master` at `abee873e154b2aea4eb3d5c4ed4998d398e28764`, after PR #17. GitHub Pages deployment run `49423225537` succeeded. Quality validation run `49423225574` passed its build job; its cross-browser job was still running when this review was prepared. No security settings or privacy practices were changed.
+
+## Dependency update proposals
+
+`.github/dependabot.yml` schedules monthly grouped version proposals for Bundler, npm, pip, and GitHub Actions, with a limit of three open version-update PRs per ecosystem. Proposals are not automatically merged: review dependency and license changes and require the usual checks. Dependabot security alerts and security updates depend on repository settings and provider availability; an owner should inspect those settings. The configuration does not enable or change them.
+
+The following historical review and proposals describe `master` at `abee873e154b2aea4eb3d5c4ed4998d398e28764`, after PR #17; they are not a current implementation checklist. GitHub Pages deployment run `49423225537` succeeded. Quality validation run `49423225574` passed its build job; its cross-browser job was still running when this review was prepared. No security settings or privacy practices were changed by that review.
 
 ## Current Support and Remaining Gaps
 
@@ -69,4 +74,4 @@ If a domain is chosen, first make the CV generator and link checks derive their 
 
 ## External Services and Privacy Note
 
-The current Terms and Privacy page describes GA4, local storage, GitHub Pages, and currently disabled comments/advertising. The site also requests MathJax and Academicons assets from jsDelivr. That is a potential disclosure gap because those requests contact a CDN; changing the text can be reviewed as a wording-only update without changing the current services or privacy practices. This proposal does not change analytics, cookies, storage, or external requests.
+The current Terms and Privacy page describes GA4, local storage, GitHub Pages, and currently disabled comments/advertising. The site requests MathJax assets from jsDelivr, while social profile icons are rendered with local inline SVG and do not depend on the Academicons CDN. These third-party asset requests contact external hosts. No analytics, cookies, or local-storage behavior is changed by this implementation.
