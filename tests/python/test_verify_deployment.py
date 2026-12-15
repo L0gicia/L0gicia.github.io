@@ -97,6 +97,16 @@ class DeploymentVerificationTests(unittest.TestCase):
         errors = verify(self.fixture.root, ORIGIN, SHA, self.fixture.fetch)
         self.assertTrue(any("main.min.js: HTTP 404" in value for value in errors))
 
+    def test_external_script_is_not_required_from_pages_artifact(self):
+        home = self.fixture.root / "index.html"
+        data = home.read_text().replace(
+            "</head>", '<script src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script></head>')
+        home.write_text(data)
+        live_path = BASE + "/"
+        self.fixture.live[live_path] = data.encode()
+        errors = verify(self.fixture.root, ORIGIN, SHA, self.fixture.fetch)
+        self.assertFalse(any("mathjax" in error.lower() for error in errors))
+
     def test_missing_pdf_and_public_development_fixture_fail(self):
         (self.fixture.root / "files/cv.pdf").unlink()
         self.fixture.dev_fixture = True
