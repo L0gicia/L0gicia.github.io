@@ -64,6 +64,8 @@
       section: "LEC 001"
       schedule_url: "https://classes.berkeley.edu/content/2027-spring-math-h185-001-lec-001"
 - category: "Lower-Division Mathematics"
+  disclosure: true
+  disclosure_open: true
   level: "lower-division"
   status: "completed"
   courses:
@@ -89,6 +91,8 @@
       section: "LEC 001"
       schedule_url: "https://classes.berkeley.edu/content/2026-spring-math-55-001-lec-001"
 - category: "STEM Education"
+  disclosure: true
+  disclosure_open: true
   level: "stem-education"
   status: "completed"
   courses:
