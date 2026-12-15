@@ -1,5 +1,9 @@
 # Long-Term Sustainability and Portability
 
+## Alternate-origin checkpoint
+
+The CV generator and local-link validator derive the site origin and base path from `_config.yml`; the validator accepts `SITE_CONFIG` for a test configuration. A build using `https://example.org` at the origin root passed local-link validation, and generated CV links used an alternate origin and subpath in a separate rendering check. This does not establish complete portability: an alternate `/academic` base path exposed 61 references outside the base path, including favicon, sitemap, PDF and collection links. Correct those references and repeat the alternate-base-path validation before deploying under a subpath. An origin-root test can also miss absolute links to the original domain, which are treated as external.
+
 This is a maintenance review and proposal, not an implementation of the proposed workflow changes. Review basis: `master` at `abee873e154b2aea4eb3d5c4ed4998d398e28764`, after PR #17. GitHub Pages deployment run `49423225537` succeeded. Quality validation run `49423225574` passed its build job; its cross-browser job was still running when this review was prepared. No security settings or privacy practices were changed.
 
 ## Current Support and Remaining Gaps

@@ -3,7 +3,11 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { execFileSync } = require("node:child_process");
 const root = path.resolve(__dirname, "..", "_site");
+const siteConfig = JSON.parse(execFileSync("python3", ["-c", "import json,sys,yaml; c=yaml.safe_load(open(sys.argv[1])); print(json.dumps({'url': c['url'], 'baseurl': c.get('baseurl', '')}))", process.env.SITE_CONFIG || path.resolve(__dirname, "..", "_config.yml")], { encoding: "utf8" }));
+const origin = new URL(siteConfig.url).origin;
+const basePath = (siteConfig.baseurl || "").replace(/\/$/, "");
 const htmlFiles = [];
 const errors = [];
 
@@ -36,10 +40,14 @@ function targetFile(urlPath) {
 
 function validateReference(reference, sourceName) {
   if (!reference || /^(?:mailto:|tel:|javascript:|data:|blob:)/i.test(reference)) return;
-  const resolved = new URL(reference, `https://l0gicia.github.io/${sourceName}`);
-  if (resolved.origin !== "https://l0gicia.github.io") return;
+  const resolved = new URL(reference, `${origin}${basePath}/${sourceName}`);
+  if (resolved.origin !== origin) return;
   linkCount += 1;
-  const target = targetFile(resolved.pathname);
+  if (basePath && resolved.pathname !== basePath && !resolved.pathname.startsWith(`${basePath}/`)) {
+    errors.push(`${sourceName}: local target outside baseurl ${reference}`);
+    return;
+  }
+  const target = targetFile(resolved.pathname.slice(basePath.length) || "/");
   if (!target) {
     errors.push(`${sourceName}: missing local target ${reference}`);
     return;
