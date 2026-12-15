@@ -1,5 +1,9 @@
 # Long-Term Sustainability and Portability
 
+## Monthly advisory
+
+The `Monthly maintenance advisory` workflow runs on the first of each month at 12:17 UTC and can be started with Actions → workflow → Run workflow. It checks public academic URLs with bounded timeouts and retries, flags potentially stale planned or ongoing terms and missing basic course fields, runs existing content validation, and collects npm audit/outdated, pip outdated and Bundler outdated output. Reports are advisory and retained for 14 days; no academic data is changed or issues opened automatically. A 404 or 410 still needs manual confirmation; access restrictions, rate limits, network errors and server failures are inconclusive. The URL check is capped at 60 links, and scheduled GitHub workflows can be delayed or disabled for inactive repositories. npm audit and version checks are not complete security audits; GitHub security alerts and updates depend on repository settings and permissions. An owner should review available alerts and dependency proposals. The generated report directory is excluded from the site.
+
 This is a maintenance review and proposal, not an implementation of the proposed workflow changes. Review basis: `master` at `abee873e154b2aea4eb3d5c4ed4998d398e28764`, after PR #17. GitHub Pages deployment run `49423225537` succeeded. Quality validation run `49423225574` passed its build job; its cross-browser job was still running when this review was prepared. No security settings or privacy practices were changed.
 
 ## Current Support and Remaining Gaps
