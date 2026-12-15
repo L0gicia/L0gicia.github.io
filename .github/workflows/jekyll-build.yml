@@ -179,8 +179,16 @@ jobs:
       - name: Measure local performance baseline
         if: github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
         run: node scripts/measure_performance.js
+      - name: Capture same-run deployed-master visual reference
+        if: matrix.group == 'chromium'
+        env:
+          VISUAL_REFERENCE_URL: https://l0gicia.github.io/
+          VISUAL_SNAPSHOT_DIR: ${{ runner.temp }}/phase1-visual-reference
+        run: node scripts/capture_visual_reference.js
       - name: Verify pinned visual snapshot comparison and failure detection
         if: matrix.group == 'chromium'
+        env:
+          VISUAL_SNAPSHOT_DIR: ${{ runner.temp }}/phase1-visual-reference
         run: npm run test:visual
       - name: Run browser, responsive, keyboard, storage, theme, filter, and contrast checks
         run: |
