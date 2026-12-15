@@ -1,34 +1,59 @@
-# Project Handoff
+# Phase 1–3 Implementation Handoff
 
-## Phase 1–3 implementation checkpoint
+Updated 2026-12-15. The complete authorized plan is [PHASES_1_3_IMPLEMENTATION.md](PHASES_1_3_IMPLEMENTATION.md). Continue until its feasible acceptance criteria are implemented, tested, merged through required protections, deployed and documented. The user explicitly authorized in-scope sequential PR merges; do not wait for routine approvals. Preserve privacy, dependency-review and repository-protection safeguards.
 
-- Planning PR #22 contains the authorized plan at `e45f7cd`; its required browser check was pending when this checkpoint was written. Merge only after both required checks pass and GitHub permits it.
-- Branch `implementation/phases-1-3` starts at master `6ff20d4`. Initial scoped work changes the HIST 100ST public note, defaults instructor biographies to hidden in HTML, and changes schedule-link labels. Canonical biography and course metadata remain in source. Focused browser coverage was updated; acceptance remains unverified.
-- Local content validation, strict Jekyll build, internal-link validation, and the focused Chromium test passed. Browser binaries were installed under `/workspace/.playwright-browsers`; WebKit lacks system libraries and `sudo` is unavailable. The multi-engine focused run was interrupted while Firefox was launching. Required hosted checks and deployment verification remain outstanding.
-- Independent checkpoints: draft PR #24, branch `implementation/course-topics` (`a4a0a80`), validates optional topic lists; branch `implementation/dependency-maintenance` (`2bc783e`) proposes monthly Dependabot updates but has not been opened as a PR or hosted-tested. Neither is merged.
-- Next: check #22's required browser run and merge only after required checks succeed; update implementation branches from the resulting master without rewriting published history. Complete focused cross-browser and hosted validation before merging #23 or #24, and finish the Phase 1 acceptance matrix and remaining corrections. All other P1 items and all P2/P3 items remain unverified, and no candidate visual baseline has been approved.
+## Current master and deployments
 
-## Current State
+- `master` is `e7e9d086b523132149dddbbf01db8d1fde1e228a` (PR #37). Pages run `49528480120` passed site generation, publishing and post-publish artifact verification.
+- PR #42 tagged PDF (`eafac4a`) passed deployment verification in `49526546772`; the hosted build confirmed `Tagged: yes`. PR #44 report fix (`3283b4e`) passed deployment verification in `49524604720`.
+- PR #32 monthly advisory (`c235587`) deployment `49522158955`, PR #28 navigation (`7ebb92f`) deployment `49520450154`, PR #34 (`0bbf6c1`) deployment `49517970225`, and PR #26 (`2a8926d`) deployment `49515905120` passed post-publish artifact verification.
+- Earlier verified Pages deployments: PR #30 run `49513856087`; PR #36 run `49511278750`; PR #35 run `49509099971`; PR #33 run `49502784292` (validation `49502784387`).
 
-- Latest `master`: `0c9cad0dcae9e80fffa5b80d0dcdb89c1c6c4124`; PR #20 is merged. GitHub Pages deployment run `49446868852` and validation run `49446868854` both succeeded, including Chromium, WebKit, and Firefox.
-- Current task: SITE-015, proposed palette refinement, responsive Coursework header, and homepage-title update. PR #21 is open from `site/theme-coursework-refinement`, based on latest master `0c9cad0`; the latest code fix is `ad80931`. Palette screenshots are review candidates; do not replace the approved visual baseline before user approval.
+## Merged scope
 
-## Recently Completed
+| PR | Result |
+| --- | --- |
+| #22 | Approved Phase 1–3 plan, `c06fb60` |
+| #23, #24 | Optional biography and course-topic corrections, `5ba4514`, `903f03f` |
+| #25 | Monthly grouped Dependabot proposal configuration, `0b0d375`; no automatic merges |
+| #27 | Coursework disclosures, columns and compact cards, `9d509de` |
+| #29 | Locked build inputs, `b7ab0ec` |
+| #33 | SHA-versioned assets and post-deployment verification, `d4a160e` |
+| #35 | Stable inline profile/social icons, `919fcfd` |
+| #36 | Surface separators and theme treatment, `058d7d8` |
+| #30 | Configured-origin and base-path handling, `983d373`; alternate-origin validation covered 933 internal references |
+| #26 | Redirect input validation, `2a8926d`; deployment verification passed |
+| #34 | Same-run browser-test-site artifact reuse, `0bbf6c1`; checks and deployment verification passed. Hosted total was 9m22s versus a 9m16s baseline, so no wall-time gain was demonstrated. |
+| #28 | Corrected homepage navigation state, `7ebb92f`; hosted checks and deployment verification passed. |
+| #32 | Monthly maintenance advisory workflow, `c235587`; checks, deployment and advisory report passed. |
+| #44 | Fixed monthly Ruby outdated-gem reporting, `3283b4e`; checks and deployment verification passed. |
+| #42 | Tagged CV PDF, `eafac4a`; checks, PDF build (`Tagged: yes`) and deployment verification passed. |
+| #37 | Page-scoped MathJax loading, `e7e9d08`; checks and deployment verification passed. |
 
-- DESIGN-001 is complete in PR #17. It established semantic tokens and reusable components, a registry-backed section workflow, math-writing conventions, and a development-only showcase. Its hosted checks passed 68 browser tests across Chromium, WebKit, Firefox, and iPhone-sized WebKit.
-- STAB-002 is complete in PR #16; first-paint stability, deterministic navigation, and reduced-motion-aware user transitions passed hosted cross-browser checks.
-- ARCH-001 remains complete: `_data/academic.yml`, `_data/coursework.yml`, collection front matter, and the generated LaTeX/PDF CV workflow are the approved sources and outputs.
+## Monthly advisory results
 
-## Recently Completed Validation
+The initial master run `49522182304` checked 16 external URLs (all HTTP 200), passed content validation for 21 unique permalinks, four local PDFs, coursework statuses and synchronized CV course codes, and found two moderate npm audit issues with no high or critical issues. `bundle outdated` was blocked by deployment mode.
 
-- SUST-001 is complete in PR #18: `docs/SUSTAINABILITY.md` distinguishes existing support from gaps and proposes a staged maintenance plan. No services, privacy practices, security settings, or domain configuration changed.
-- SITE-013 is complete in PR #19: 15 supplied Berkeley schedule destinations were verified; Spring 2027 HISTORY 100B/HISTORY 100ST is the shared LEC 002 offering; the record retains `HIST 100ST` and all expanded details.
-- SITE-014 completed in PR #20 (`0c9cad0`); deployment and cross-browser validation passed.
-- The SITE-014 comparison found that CSS custom-property interpolation dropped quotes from the system font stack, causing the browser to fall back to Times New Roman. The approved pre-PR #17 sans-serif stack and 1.5 line-height are documented in `docs/VISUAL_BASELINE.md` with representative screenshot captures.
-- SITE-014 introduces a shared container-width panel pair for homepage and CV lead content, reserves avatar/footer icon dimensions, removes page-load entrance animations and broad transitions, and restores the exact `Special Topics in European History (CalTeach)` title.
-- Local `npm run validate:content`, `npm run check:cv`, strict production Jekyll build, `npm run validate:links` (933 references), `npm run check:js`, and 18 Chromium tests passed on the SITE-013 merged master.
-- SITE-014 strict test-config and production Jekyll builds passed. Local content validation passed (21 unique permalinks, 4 local PDFs, synchronized CV metadata); CV consistency passed; 933 internal references passed; the compiled JavaScript bundle matches source. The test now resets persistent sidebar state at each route/viewport so it is independent of prior browser storage. Hosted run `49442934954` passed build/content/link/JS/CV checks and all 76 browser checks across Chromium, WebKit, Firefox, and iPhone-sized WebKit. Local rerun was unavailable because this environment has no Playwright browser executable.
-- Before/after captures were compared at identical 390px and 1440px widths, in both themes and sidebar states, for the homepage and CV. Captures are review artifacts; no visual screenshot comparison dependency was added.
-- SITE-015 local checks passed: strict production and styleguide Jekyll builds; content/course synchronization (21 unique permalinks, 4 PDFs); CV generation/artifact consistency; 933 internal references; compiled JavaScript consistency; and all 20 Chromium browser tests. Axe WCAG 2.2 AA checks passed on primary pages in both themes. Responsive/theme screenshots are in `docs/visual-candidates/SITE-015/`, with the comparison documented in `docs/THEME_PALETTE_PROPOSAL.md`.
-- Hosted run `49455136106` passed its build job and 79/80 browser checks; iPhone-sized WebKit found the Talks 2025 year heading at 4.37:1 on the light canvas. The heading now uses the full-opacity shared muted-text token in commit `ad80931`. Strict production build and the focused local Chromium WCAG check pass; rerun hosted checks after this update.
-- Local Firefox/WebKit remain unavailable because browser system libraries cannot be installed in this environment. The palette remains unapproved, and no live deployment is expected before review and merge.
+After PR #44, run `49524637766` succeeded and uploaded `monthly-maintenance-report` (artifact ID `16871086104`, 2,968 bytes). Its `bundler-outdated.txt` contains a populated current/latest gem table. The advisory remains informational; do not update dependencies automatically. Repository security alerts still depend on settings/access.
+
+## Deployed MathJax request and payload check
+
+Before PR #37, on master `c235587`, homepage, portfolio and CV each requested the MathJax script. Their HTML sizes were 20,149, 19,256 and 23,268 bytes. The MathJax 4.0.0 script measured 961,702 bytes and the shared main JavaScript bundle 103,977 bytes (identity encoding).
+
+After PR #37 deployed, `https://l0gicia.github.io/`, `/portfolio/` and `/cv/` all returned HTTP 200. Their HTML measured 19,640, 18,747 and 23,310 bytes. Homepage and portfolio no longer request MathJax; CV still requests it for its TeX content. The shared main JavaScript bundle remains 103,977 bytes. The MathJax script remains 961,702 bytes and is limited to opted-in pages. GA4 and local-storage/cookie behavior were not changed.
+
+## Open implementation PRs and remaining limits
+
+- PR #31 recovery and handoff documentation is the remaining implementation PR. The current branch has been refreshed through master `e7e9d08`; its previous run `49526293550` passed before this final documentation update. Run current hosted checks, mark ready, merge under protections, then verify the resulting Pages deployment.
+- Dependabot PRs #38, #40 and #41 are proposals outside this implementation sequence; #39 previously failed. Do not merge these proposals automatically.
+- Repository security-alert/settings API reads returned 403 `Resource not accessible by integration`. An owner must inspect those repository settings; no setting was changed.
+- Hosted CI supplies Firefox and WebKit verification because local system libraries are unavailable. Local Chromium is available. Real iPhone hardware and screen-reader operation have not been tested; tagged structure presence does not establish screen-reader reading order or universal math accessibility.
+- MathJax remains a CDN dependency on opted-in pages. The styleguide test fixture uses pinned local MathJax/font packages, while production continues to use jsDelivr.
+- Do not alter GA4, local-storage/cookie behavior, academic facts or third-party services outside the plan. Keep visual screenshots as review candidates rather than pixel-diff gates.
+
+## Next steps
+
+1. Finish PR #31’s current hosted checks, mark it ready and merge under required protections.
+2. Verify the resulting Pages deployment against its artifact.
+3. Complete the plan acceptance matrix and update final documentation with deployment evidence.
+4. Keep repository security-settings inspection as an explicit owner-only blocker if access remains unavailable. Do not mark the initiative complete while other feasible work remains.

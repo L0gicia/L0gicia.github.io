@@ -1,5 +1,7 @@
 # Content Update Guide
 
+For a fresh checkout, deployment recovery, rollback, and static-hosting considerations, see [docs/RECOVERY.md](docs/RECOVERY.md).
+
 To make a coursework category collapsible, set `disclosure: true` on its first category block. Set `disclosure_open: true` to expand it initially; omit or set it to false for a closed default. Repeated blocks of the same category share that first block's configuration. The heading and visible course count remain available when closed, and native disclosure works without JavaScript.
 
 Course `instructor_bio` is retained in canonical data but omitted from rendered HTML by default. Set `show_instructor_bio: true` on an individual course only when its public display is approved. Data in this public repository is not private.
