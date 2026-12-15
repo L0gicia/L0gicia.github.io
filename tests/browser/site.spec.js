@@ -557,6 +557,28 @@ test("coursework filters remain functional and report the visible count", async 
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
 });
 
+test("home and other primary links share the selected indicator", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const theme of ["light", "dark"]) {
+    await page.goto("/");
+    await page.evaluate((value) => localStorage.setItem("theme", value), theme);
+    const selected = [];
+    for (const route of ["/", "/coursework/"]) {
+      await page.goto(route);
+      const link = page.locator(".visible-links a[aria-current=page]");
+      await expect(link).toHaveCount(1);
+      selected.push(await link.evaluate((element) => {
+        const style = getComputedStyle(element, "::before");
+        return { transform: style.transform, height: style.height, background: style.backgroundColor };
+      }));
+      await link.focus();
+      await expect(link).toBeFocused();
+    }
+    expect(selected[0]).toEqual(selected[1]);
+    expect(selected[0].transform).not.toBe("matrix(0, 0, 0, 1, 0, 0)");
+  }
+});
+
 test("theme surfaces and coursework header remain distinguishable and use available width", async ({ browser }) => {
   for (const theme of ["light", "dark"]) {
     for (const width of [390, 768, 1024, 1180, 1440]) {
