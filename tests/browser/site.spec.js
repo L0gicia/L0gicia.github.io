@@ -30,14 +30,43 @@ test.beforeEach(async ({ context }) => {
   });
 });
 
-test("MathJax loads only on explicitly opted-in mathematical pages", async ({ page }) => {
+test("MathJax renders opted-in TeX pages, preserves blocked-CDN fallback, and stays off other routes", async ({ page }) => {
+  test.setTimeout(90000);
+  const mathjaxRequests = [];
+  page.on("request", (request) => {
+    if (request.url().includes("mathjax@4.0.0")) mathjaxRequests.push(request.url());
+  });
+
   await page.goto("/cv/");
   await expect(page.locator("#MathJax-script")).toHaveAttribute("src", /mathjax@4\.0\.0/);
   await expect(page.locator("body")).toContainText("\\mathfrak{sl}(2,\\mathbb{C})");
   expect(await page.evaluate(() => window.MathJax.tex.inlineMath)).toContainEqual(["$", "$"]);
+  await expect(page.locator("mjx-container")).toHaveCount(0);
 
+  await page.route("https://cdn.jsdelivr.net/npm/mathjax@4.0.0/**", (route) => route.continue());
+  await page.goto("/cv/");
+  await page.waitForFunction(() => document.querySelectorAll("mjx-container").length > 0, null, { timeout: 60000 });
+  expect(await page.locator("mjx-container").count()).toBeGreaterThan(0);
+
+  await page.goto("/__dev/style-guide/");
+  await expect(page.locator("#MathJax-script")).toHaveAttribute("src", /mathjax@4\.0\.0/);
+  await expect(page.getByText("Synthetic MathJax equation")).toBeVisible();
+  await page.waitForFunction(() => document.querySelectorAll("mjx-container").length > 0, null, { timeout: 60000 });
+
+  const beforePlainPage = mathjaxRequests.length;
   await page.goto("/portfolio/");
   await expect(page.locator("#MathJax-script")).toHaveCount(0);
+  expect(mathjaxRequests).toHaveLength(beforePlainPage);
+});
+
+test("profile links use local SVG icons without the unused Academicons stylesheet", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('link[href*="academicons"]')).toHaveCount(0);
+  const icons = page.locator("#profile-sidebar .author__urls svg.profile-social-icon");
+  await expect(icons).not.toHaveCount(0);
+  await expect(icons.first()).toHaveAttribute("aria-hidden", "true");
+  await expect(icons.first()).toHaveAttribute("width", "1.25em");
+  await expect(icons.first()).toHaveAttribute("height", "1em");
 });
 
 test("responsive routes have no overflow, duplicate IDs, or overlapping masthead controls", async ({ page }) => {
@@ -81,6 +110,7 @@ test("development styleguide exposes the documented component variants and synth
     await expect(page.getByText(fixture, { exact: false }).first()).toBeVisible();
   }
   await expect(page.locator(".academic-empty-state")).toBeVisible();
+  await expect(page.locator("#styleguide-profile-icons svg")).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "Configured future section example" }).locator("..").locator(".academic-publication-list")).toBeVisible();
   await expect(page.locator(".academic-timeline")).toBeVisible();
   await expect(page.locator(".academic-record-list")).toBeVisible();
@@ -358,6 +388,13 @@ test("first paint keeps masthead geometry and control states stable with cold an
                 themeButtonRect: controlRect("#theme-toggle button"),
                 profileRect: profileRect ? [profileRect.x, profileRect.y, profileRect.width, profileRect.height] : null,
                 profileImageRect: controlRect("#profile-sidebar .author__avatar img"),
+                profileIcons: [...document.querySelectorAll("#profile-sidebar .profile-social-icon")].map((icon) => {
+                  const rect = icon.getBoundingClientRect();
+                  const parent = icon.parentElement.getBoundingClientRect();
+                  const style = getComputedStyle(icon);
+                  const listStyle = getComputedStyle(icon.closest(".author__urls"));
+                  return { rect: [rect.x, rect.y, rect.width, rect.height].map((v) => Math.round(v * 100) / 100), parent: [parent.x, parent.y, parent.width, parent.height].map((v) => Math.round(v * 100) / 100), expectedVisible: !document.documentElement.classList.contains("profile-sidebar-collapsed") && listStyle.visibility === "visible" && listStyle.display !== "none", visible: rect.width > 0 && rect.height > 0 && style.visibility === "visible" && style.fill !== "none" && !!icon.querySelector("path") };
+                }),
                 footerRect: footerRect ? [footerRect.x, footerRect.y, footerRect.width, footerRect.height] : null,
                 footerIconRects: [...document.querySelectorAll(".page__footer-follow .footer-social-icon")].map((icon) => {
                   const rect = icon.getBoundingClientRect();
@@ -420,6 +457,10 @@ test("first paint keeps masthead geometry and control states stable with cold an
             expect(frame.bodyFont, `${cacheState} sans-serif body token`).toContain("sans-serif");
             expect(frame.bodyFont, `${cacheState} body font is not the serif fallback`).not.toContain("Times New Roman");
             expect(frame.bodyLineHeight, `${cacheState} restored line-height`).toBe(width < 768 ? "24px" : "27px");
+            expect(frame.profileIcons.length).toBeGreaterThan(0);
+            for (const icon of frame.profileIcons) {
+              if (icon.expectedVisible) expect(icon.visible, `${cacheState} icon remains visible`).toBe(true);
+            }
             expect(frame.initialAnimationNames, `${cacheState} has no page-load entrance animations`).toEqual(["none", "none", "none", "none"]);
             expect(frame.menuExpanded, `${cacheState} menu starts closed`).toBe("false");
             if (width <= 600) {
@@ -429,7 +470,7 @@ test("first paint keeps masthead geometry and control states stable with cold an
               expect(frame.visibleHeaderItems, `${cacheState} header keeps only the site label visible`).toBe(1);
             }
           }
-          const geometry = (frame) => [frame.mastheadHeight, frame.mastheadBottom, frame.mainTop, frame.menuButtonRect, frame.profileButtonRect, frame.themeButtonRect, frame.profileRect, frame.profileImageRect, frame.footerRect, frame.footerIconRects];
+          const geometry = (frame) => [frame.mastheadHeight, frame.mastheadBottom, frame.mainTop, frame.menuButtonRect, frame.profileButtonRect, frame.themeButtonRect, frame.profileRect, frame.profileImageRect, frame.profileIcons, frame.footerRect, frame.footerIconRects];
           expect(frames.map(geometry), `${cacheState} ${width}px masthead controls remain stationary`).toEqual(Array(frames.length).fill(geometry(first)));
         }
 
