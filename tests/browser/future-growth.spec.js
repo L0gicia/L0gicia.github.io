@@ -8,7 +8,7 @@ const mathJaxFontRoot = path.dirname(require.resolve("@mathjax/mathjax-newcm-fon
 const requiresIsolatedGrowthSite = manifest.navigation_routes.includes("/publications/") &&
   manifest.navigation_routes.includes("/mathematical-notes/");
 
-test("isolated future sections, course lifecycle, and selected records render through browser UI", async ({ page }) => {
+test("@synthetic-growth isolated future sections, course lifecycle, and selected records render through browser UI", async ({ page }) => {
   test.skip(!requiresIsolatedGrowthSite, "future growth assertions require the disposable synthetic site manifest");
   test.setTimeout(90000);
   await page.goto("/");
@@ -69,7 +69,7 @@ test("isolated future sections, course lifecycle, and selected records render th
   }
 });
 
-test("no-JavaScript future coursework and generated routes retain all content", async ({ browser, baseURL }) => {
+test("@synthetic-growth no-JavaScript future coursework and generated routes retain all content", async ({ browser, baseURL }) => {
   test.skip(!requiresIsolatedGrowthSite, "future growth assertions require the disposable synthetic site manifest");
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();

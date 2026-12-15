@@ -246,7 +246,7 @@ jobs:
       - name: Run browser, responsive, keyboard, storage, theme, filter, and contrast checks
         run: |
           start=$SECONDS
-          if npx playwright test $PLAYWRIGHT_PROJECTS --reporter=list,html,json; then status=0; else status=$?; fi
+          if npx playwright test $PLAYWRIGHT_PROJECTS --grep-invert '@synthetic-growth' --reporter=list,html,json; then status=0; else status=$?; fi
           duration=$((SECONDS - start))
           echo "$duration" > browser-test-duration.txt
           echo "${PROJECT_GROUP} Playwright duration: ${duration}s (test execution only; setup and queue excluded)." >> "$GITHUB_STEP_SUMMARY"

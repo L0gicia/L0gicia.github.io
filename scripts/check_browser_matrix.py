@@ -6,9 +6,6 @@ from pathlib import Path
 
 
 EXPECTED = {"chromium": {"chromium"}, "firefox": {"firefox"}, "webkit": {"webkit", "webkit-iphone17"}}
-# The two synthetic-growth-only tests are intentionally skipped on the ordinary
-# production-site fixture. WebKit runs both desktop and iPhone projects.
-EXPECTED_SKIPS = {"chromium": 2, "firefox": 2, "webkit": 4}
 
 
 def check_results(root: Path, matrix_result: str) -> list[str]:
@@ -45,9 +42,7 @@ def check_results(root: Path, matrix_result: str) -> list[str]:
                 continue
             if name == "total-tests.txt" and count <= 0:
                 errors.append(f"{group} ran no tests")
-            if name == "skipped-tests.txt" and count != EXPECTED_SKIPS[group]:
-                errors.append(f"{group} reported {count} skipped-tests; expected exactly {EXPECTED_SKIPS[group]} synthetic-only tests")
-            elif name != "total-tests.txt" and name != "skipped-tests.txt" and count != 0:
+            if name != "total-tests.txt" and count != 0:
                 errors.append(f"{group} reported {count} {name.removesuffix('.txt')}")
     return errors
 

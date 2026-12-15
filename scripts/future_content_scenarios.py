@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import os
 from pathlib import Path
 import shutil
@@ -16,11 +17,52 @@ import urllib.request
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+FUTURE_GROWTH_BROWSER_TESTS = {
+    "@synthetic-growth isolated future sections, course lifecycle, and selected records render through browser UI",
+    "@synthetic-growth no-JavaScript future coursework and generated routes retain all content",
+}
 
 
 def run(command: list[str], cwd: Path, env: dict[str, str] | None = None) -> None:
     print("$ " + " ".join(command), flush=True)
     subprocess.run(command, cwd=cwd, env=env, check=True)
+
+
+def verify_future_growth_browser_report(report: dict) -> None:
+    """Require both named synthetic cases to pass in the isolated Chromium run."""
+    errors = []
+    stats = report.get("stats", {})
+    if stats.get("expected") != len(FUTURE_GROWTH_BROWSER_TESTS):
+        errors.append(f"expected {len(FUTURE_GROWTH_BROWSER_TESTS)} executed browser tests, got {stats.get('expected')!r}")
+    for key in ("skipped", "unexpected", "flaky"):
+        if stats.get(key, 0) != 0:
+            errors.append(f"browser report has {stats[key]} {key} tests")
+
+    specs = []
+
+    def collect(suites):
+        for suite in suites:
+            specs.extend(suite.get("specs", []))
+            collect(suite.get("suites", []))
+
+    collect(report.get("suites", []))
+    observed_titles = [spec.get("title") for spec in specs]
+    if set(observed_titles) != FUTURE_GROWTH_BROWSER_TESTS or len(observed_titles) != len(FUTURE_GROWTH_BROWSER_TESTS):
+        errors.append("browser report test identities differ from the two required synthetic-growth cases")
+    for spec in specs:
+        if spec.get("title") not in FUTURE_GROWTH_BROWSER_TESTS:
+            continue
+        if spec.get("ok") is not True:
+            errors.append(f"synthetic browser test did not pass: {spec.get('title')!r}")
+        tests = spec.get("tests", [])
+        if len(tests) != 1 or tests[0].get("projectName") != "chromium":
+            errors.append(f"synthetic browser test did not run exactly once in Chromium: {spec.get('title')!r}")
+            continue
+        results = tests[0].get("results", [])
+        if tests[0].get("status") != "expected" or len(results) != 1 or results[0].get("status") != "passed":
+            errors.append(f"synthetic browser test result was not a single pass: {spec.get('title')!r}")
+    if errors:
+        raise RuntimeError("isolated future-growth browser acceptance failed: " + "; ".join(errors))
 
 
 def front_matter(meta: dict, body: str = "") -> str:
@@ -54,9 +96,9 @@ def exercise(root: Path, keep: bool = False) -> None:
 
     # Retain the source-PDF inventory while adding only an isolated fixture.
     pdf_manifest = root / "scripts/pdf-integrity.json"
-    integrity = __import__("json").loads(pdf_manifest.read_text())
+    integrity = json.loads(pdf_manifest.read_text())
     integrity["generated"] = ["cv.pdf", "synthetic-future.pdf"]
-    pdf_manifest.write_text(__import__("json").dumps(integrity, indent=2) + "\n")
+    pdf_manifest.write_text(json.dumps(integrity, indent=2) + "\n")
 
     coursework_path = root / "_data/coursework.yml"
     coursework = yaml.safe_load(coursework_path.read_text())
@@ -125,8 +167,8 @@ def exercise(root: Path, keep: bool = False) -> None:
                     return response.read()
             except urllib.error.HTTPError:
                 raise
-        manifest = __import__("json").loads(manifest_file.read_text())
-        integrity = __import__("json").loads((root / "scripts/pdf-integrity.json").read_text())
+        manifest = json.loads(manifest_file.read_text())
+        integrity = json.loads((root / "scripts/pdf-integrity.json").read_text())
         errors = verify(root / "_site-synthetic", origin, scenario_sha, local_fetch, root, manifest, integrity)
         if errors:
             raise RuntimeError("isolated live route/asset/PDF verification failed: " + "; ".join(errors))
@@ -137,8 +179,11 @@ def exercise(root: Path, keep: bool = False) -> None:
         browser_env = os.environ.copy()
         browser_env["PLAYWRIGHT_SITE_DIR"] = str(root / "_site-synthetic")
         browser_env["SITE_MANIFEST_PATH"] = str(manifest_file)
-        run(["npx", "playwright", "test", "tests/browser/future-growth.spec.js", "--project=chromium"], root, browser_env)
-    site_manifest = __import__("json").loads(manifest_file.read_text())
+        browser_report = root / "future-growth-browser-results.json"
+        browser_env["PLAYWRIGHT_JSON_OUTPUT_NAME"] = str(browser_report)
+        run(["npx", "playwright", "test", "tests/browser/future-growth.spec.js", "--project=chromium", "--grep", "@synthetic-growth", "--reporter=list,json"], root, browser_env)
+        verify_future_growth_browser_report(json.loads(browser_report.read_text()))
+    site_manifest = json.loads(manifest_file.read_text())
     expected_routes = [route for _, route, _, _ in section_definitions]
     if not all(route in site_manifest["routes"] and route in site_manifest["navigation_routes"] for route in expected_routes):
         raise RuntimeError("source manifest omitted one or more newly activated sections")
