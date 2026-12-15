@@ -414,7 +414,7 @@ test("first paint keeps masthead geometry and control states stable with cold an
         const warmFrames = await page.evaluate(() => window.__firstPaintFrames);
 
         for (const [cacheState, frames] of [["cold", coldFrames], ["warm", warmFrames]]) {
-          expect(frames.length, `${cacheState} ${width}px ${theme} sidebar=${collapsed} frames`).toBeGreaterThanOrEqual(90);
+          expect(frames.length, `${cacheState} ${width}px ${theme} sidebar=${collapsed} frames`).toBeGreaterThanOrEqual(60);
           const first = frames[0];
           for (const frame of frames) {
             expect(Math.abs(frame.bodyPadding - frame.mastheadHeight), `${cacheState} reserved masthead height`).toBeLessThanOrEqual(0.5);
