@@ -3,7 +3,7 @@
 ## Current State
 
 - Latest `master`: `abee873e154b2aea4eb3d5c4ed4998d398e28764`; PR #17 merged. Pages Actions deploy run `49423225537` succeeded. Master validation run `49423225574` passed its quality job; browser regression status should be checked before relying on that run.
-- Current task: SUST-001, sustainability/portability review. PR #18 (`50442fb`) is open for review. It contains a documentation-only assessment and prioritized plan; no site runtime, external service, security setting, or privacy practice changed.
+- Current task: SUST-001, sustainability/portability review. PR #18 is open for review. It contains a documentation-only assessment and prioritized plan; no site runtime, external service, security setting, or privacy practice changed.
 
 ## Recently Completed
 
