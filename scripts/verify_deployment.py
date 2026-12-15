@@ -92,7 +92,7 @@ def verify(root, origin, sha):
         except (OSError, urllib.error.URLError):
             errors.append(f"{file.name}: PDF unavailable")
     try:
-        fetch(urllib.parse.urljoin(origin, "/styleguide/"))
+        fetch(urllib.parse.urljoin(origin, "/__dev/style-guide/"))
         errors.append("Development styleguide is publicly reachable")
     except urllib.error.HTTPError as error:
         if error.code != 404:
