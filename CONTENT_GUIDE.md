@@ -1,6 +1,6 @@
 # Content Update Guide
 
-Use the templates in [docs/content-templates](docs/content-templates/) and edit the matching Markdown or YAML file. Ordinary additions should not require changes to Liquid, HTML, SCSS, JavaScript, or layout files. Read [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) for shared components and [FUTURE_SECTIONS.md](FUTURE_SECTIONS.md) before creating a section. Collection records are the source of truth for their own academic facts; `coursework.yml` owns course facts; `academic.yml` owns shared profile, education, interests, honors, service, skills, and homepage copy.
+Use the templates in [docs/content-templates](docs/content-templates/) and edit the matching Markdown or YAML file. Ordinary additions should not require changes to Liquid, HTML, SCSS, JavaScript, or layout files. Read [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for shared components, [FUTURE_SECTIONS.md](docs/FUTURE_SECTIONS.md) before creating a section, and [SUSTAINABILITY.md](docs/SUSTAINABILITY.md) before changing dependency, citation, external-service, hosting, or URL policies. Collection records are the source of truth for their own academic facts; `coursework.yml` owns course facts; `academic.yml` owns shared profile, education, interests, honors, service, skills, and homepage copy.
 
 ## Add a Research Paper or Project
 
@@ -50,7 +50,7 @@ The current display order is Lie Algebras, Effects of Group Dynamics on Student 
 
 ## Reuse the Academic Design System
 
-1. Read [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) and [FUTURE_SECTIONS.md](FUTURE_SECTIONS.md) before adding a component or section.
+1. Read [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) and [FUTURE_SECTIONS.md](docs/FUTURE_SECTIONS.md) before adding a component or section.
 2. Choose the closest supported presentation and compose its documented includes for page headers, record metadata, tags, resource links, empty states, or mathematical text.
 3. Keep content in front matter or structured data and use semantic design tokens. Routine entries must not need section-specific HTML, SCSS, JavaScript, or a new layout.
 4. Add a new component or variant only when the existing interfaces cannot express the content structure; document its arguments, variants, accessibility behavior, and example in the design guide and add synthetic coverage to the development showcase.
