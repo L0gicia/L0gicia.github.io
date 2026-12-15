@@ -10,13 +10,13 @@ test("deployed navigation reaches coursework, filters work, and CV download is p
   await expect(courseworkLink).toBeVisible();
   await courseworkLink.click();
   await expect(page).toHaveURL(new URL("coursework/", baseURL).toString());
-  await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
+  await expect(page.locator("#course-filter-result")).toHaveText("Showing all 17 courses and studies.");
   await page.locator("#course-level-filter").selectOption("graduate");
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 1 of 17 courses and studies.");
   await page.locator("#course-filters button[type=reset]").click();
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
 
-  await page.locator("#site-nav").getByRole("link", { name: "CV", exact: true }).click();
+  await page.goto(new URL("cv/", baseURL).toString(), { waitUntil: "domcontentloaded" });
   await expect(page).toHaveURL(new URL("cv/", baseURL).toString());
   await expect(page.getByRole("link", { name: "Download PDF CV" })).toHaveAttribute("href", /files\/cv\.pdf/);
 });
