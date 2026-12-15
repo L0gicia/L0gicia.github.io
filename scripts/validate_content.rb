@@ -223,6 +223,13 @@ begin
       if course.key?("cv") && ![true, false].include?(course["cv"])
         errors << "#{prefix}: course cv inclusion must be true or false"
       end
+      if course.key?("mathematical_topics")
+        topics = course["mathematical_topics"]
+        allowed_topics = ["Logic", "Algebra and Number Theory", "Analysis"]
+        unless topics.is_a?(Array) && topics.all? { |topic| allowed_topics.include?(topic) } && topics.uniq == topics
+          errors << "#{prefix}: mathematical_topics must be a list of distinct values from #{allowed_topics.join(', ')}"
+        end
+      end
       selected_course_codes << code if course["cv"] == true && !code.empty?
     end
   end
