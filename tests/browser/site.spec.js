@@ -14,6 +14,11 @@ const graduateCourseCount = sourceManifest.coursework.by_level.graduate || 0;
 const totalCourseCount = sourceManifest.coursework.total;
 const viewportWidths = [320, 375, 390, 430, 768, 925, 1024, 1180, 1280, 1440, 1920];
 
+test("footer identifies the timestamp as the site build date", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".page__footer-copyright")).toContainText(/Site built on \d{4}-\d{2}-\d{2}/);
+});
+
 async function clickControl(page, locator, testInfo) {
   if (testInfo.project.name === "webkit-iphone17") {
     const box = await locator.boundingBox();

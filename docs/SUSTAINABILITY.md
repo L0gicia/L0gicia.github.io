@@ -32,6 +32,8 @@ The optional pinned-Chromium performance lab compares the deployed master refere
 
 The workflow preserves least privilege: read-only content permissions for build/verify and `pages: write` plus `id-token: write` only for deployment. This initiative does not change repository permissions, security settings, Pages configuration, the domain, analytics, cookies, local storage or third-party integrations. The existing site disclosure remains authoritative. Opted-in MathJax pages still contact jsDelivr; ordinary pages do not request that renderer. A previously measured 961,702-byte identity-encoded MathJax script was removed from ordinary pages by page-scoped loading; this is an historical resource-size measurement, not a compressed-transfer claim.
 
+The footer labels its timestamp as the site build date (`site.time`), not as an academic-content update date.
+
 ## Feature freeze
 
 After final acceptance, favor curated academic content updates, reviewed dependency/security maintenance, confirmed defects, accessibility corrections and activation of existing capabilities when needed. Do not activate new sections, change approved academic facts or pursue speculative infrastructure without a separately authorized task.

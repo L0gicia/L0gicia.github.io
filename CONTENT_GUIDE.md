@@ -2,6 +2,8 @@
 
 This is the owner-facing operating manual for approved academic content changes. A public repository is not a secure place for private biography or unpublished records. A registry flag does not create a new presentation by itself; ordinary records must use the supported schema and templates below.
 
+The footer's date is the site build date from `site.time`; it does not claim that academic content changed on that day.
+
 For a fresh checkout, deployment recovery, rollback, and static-hosting considerations, see [docs/RECOVERY.md](docs/RECOVERY.md).
 
 To make a coursework category collapsible, set `disclosure: true` on its first category block. Set `disclosure_open: true` to expand it initially; omit or set it to false for a closed default. Repeated blocks of the same category share that first block's configuration. The heading and visible course count remain available when closed, and native disclosure works without JavaScript.

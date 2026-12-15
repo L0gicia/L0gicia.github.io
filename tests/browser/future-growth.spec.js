@@ -2,8 +2,11 @@
 
 const { test, expect } = require("@playwright/test");
 const manifest = require("./site-manifest");
+const requiresIsolatedGrowthSite = manifest.navigation_routes.includes("/publications/") &&
+  manifest.navigation_routes.includes("/mathematical-notes/");
 
 test("isolated future sections, course lifecycle, and selected records render through browser UI", async ({ page }) => {
+  test.skip(!requiresIsolatedGrowthSite, "future growth assertions require the disposable synthetic site manifest");
   await page.goto("/");
   await expect(page.locator("#site-nav")).toHaveClass(/greedy-nav--compact/);
   for (const width of [320, 375, 768, 1200, 1201, 1280, 1440, 1920]) {
@@ -51,6 +54,7 @@ test("isolated future sections, course lifecycle, and selected records render th
 });
 
 test("no-JavaScript future coursework and generated routes retain all content", async ({ browser, baseURL }) => {
+  test.skip(!requiresIsolatedGrowthSite, "future growth assertions require the disposable synthetic site manifest");
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto(new URL("/coursework/", baseURL).toString());
