@@ -3,7 +3,7 @@
 ## Current State
 
 - Latest `master`: `0c9cad0dcae9e80fffa5b80d0dcdb89c1c6c4124`; PR #20 is merged. GitHub Pages deployment run `49446868852` and validation run `49446868854` both succeeded, including Chromium, WebKit, and Firefox.
-- Current task: SITE-015, proposed palette refinement, responsive Coursework header, and homepage-title update. Branch `site/theme-coursework-refinement` starts from latest master; PR review is being prepared. Palette screenshots are review candidates; do not replace the approved visual baseline before user approval.
+- Current task: SITE-015, proposed palette refinement, responsive Coursework header, and homepage-title update. PR #21 is open from `site/theme-coursework-refinement` at `e685209`, based on latest master `0c9cad0`. Palette screenshots are review candidates; do not replace the approved visual baseline before user approval.
 
 ## Recently Completed
 
@@ -22,4 +22,4 @@
 - SITE-014 strict test-config and production Jekyll builds passed. Local content validation passed (21 unique permalinks, 4 local PDFs, synchronized CV metadata); CV consistency passed; 933 internal references passed; the compiled JavaScript bundle matches source. The test now resets persistent sidebar state at each route/viewport so it is independent of prior browser storage. Hosted run `49442934954` passed build/content/link/JS/CV checks and all 76 browser checks across Chromium, WebKit, Firefox, and iPhone-sized WebKit. Local rerun was unavailable because this environment has no Playwright browser executable.
 - Before/after captures were compared at identical 390px and 1440px widths, in both themes and sidebar states, for the homepage and CV. Captures are review artifacts; no visual screenshot comparison dependency was added.
 - SITE-015 local checks passed: strict production and styleguide Jekyll builds; content/course synchronization (21 unique permalinks, 4 PDFs); CV generation/artifact consistency; 933 internal references; compiled JavaScript consistency; and all 20 Chromium browser tests. Axe WCAG 2.2 AA checks passed on primary pages in both themes. Responsive/theme screenshots are in `docs/visual-candidates/SITE-015/`, with the comparison documented in `docs/THEME_PALETTE_PROPOSAL.md`.
-- Local Firefox/WebKit remain unavailable because browser system libraries cannot be installed in this environment; required hosted cross-browser checks are pending for SITE-015. The palette remains unapproved, and no live deployment is expected before review and merge.
+- Local Firefox/WebKit remain unavailable because browser system libraries cannot be installed in this environment; PR #21's hosted cross-browser checks are pending. The palette remains unapproved, and no live deployment is expected before review and merge.
