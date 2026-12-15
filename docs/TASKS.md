@@ -29,7 +29,7 @@ Status describes present evidence on current master; candidate visuals and owner
 
 | Requirement | Current status | Evidence and remaining acceptance |
 |---|---|---|
-| P1-01 coursework header | Partial | `tests/browser/site.spec.js` width/geometry checks and hosted run #49564229051 pass; final candidate screenshot matrix pending. |
+| P1-01 coursework header | Partial | `tests/browser/site.spec.js` width/geometry checks and hosted run #49564229051 pass; two mobile/desktop route themes are in the technical candidate snapshots; full matrix remains pending. |
 | P1-02 stable/shared icons | Partial | Shared SVG and cold/warm first-paint coverage in `tests/browser/site.spec.js`; synthetic future-link and visual matrix evidence pending. |
 | P1-03 primary navigation states | Partial | Interaction and `aria-current` regression in `tests/browser/site.spec.js`; candidate screenshots pending. |
 | P1-04 theme-aware surfaces/separators | Partial | Computed surface and separator checks in `tests/browser/site.spec.js`; candidate screenshots/personal approval pending. |
@@ -52,7 +52,7 @@ Status describes present evidence on current master; candidate visuals and owner
 | P3-03 repeatable performance assessment | Partial | Pinned-Chromium lab script records cold/warm bytes/requests, LCP/CLS observations and synthetic sidebar/navigation/filter timings with stable budgets. Hosted artifact evidence is pending. |
 | P3-04 accessibility/usability | Partial | Cross-browser axe/interaction coverage remains; tagged PDF extraction now checks section order and link annotations, and a manual iPhone/VoiceOver/AT checklist is documented. Owner hardware/AT checks remain pending. |
 | P3-05 reusable component stress tests | Partial | Development-only fixture now covers minimal metadata, eight records, multiple resources, long text, empty/single/multiple/math/future-link states; hosted browser run is pending. |
-| P3-06 visual regression protection | Partial | Historical approved baseline is retained. Pinned Chromium fixture comparison passes locally and detects an intentionally changed fixture; full current-site matrix and selected page/component snapshots await hosted capture. Personal visual approval remains pending. |
+| P3-06 visual regression protection | Partial | Historical approved baseline is retained. Twelve pinned Chromium route/theme/viewport/sidebar candidate snapshots match locally; the controlled fixture proves changed pixels are detected. Full capture matrix and hosted comparison remain pending. Personal visual approval remains pending. |
 | P3-07 review artifacts/reporting | Partial | Exact-commit check summaries, production-equivalent preview, development/browser artifacts, per-engine reports and optional candidate/performance artifacts are implemented; hosted evidence is pending. |
 | P3-08 deployment verification | Partial | Exact primary/detail/redirect HTML, all linked CSS/JS, SHA, all PDFs, base paths and fixture exclusion have positive/negative tests; live Chromium navigation/filter/CV smoke is wired to deployment and pending hosted verification. |
 | P3-09 consolidation/feature restraint | Partial | Durable instructions, task matrix, recovery/testing/sustainability guides and a maintenance-oriented freeze are in place; final handoff and completion statuses remain to be recorded. |

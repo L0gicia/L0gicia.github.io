@@ -2,19 +2,29 @@
 
 const { defineConfig } = require("@playwright/test");
 
+const baseURL = process.env.VISUAL_BASE_URL || "http://127.0.0.1:4178";
+
 module.exports = defineConfig({
   testDir: "./tests/visual",
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: "list",
-  timeout: 15000,
+  timeout: 90000,
   expect: { timeout: 3000 },
   snapshotPathTemplate: "{testDir}/{testFilePath}-snapshots/{arg}-{projectName}-{platform}{ext}",
   use: {
     browserName: "chromium",
+    baseURL,
+    ignoreHTTPSErrors: true,
     viewport: { width: 96, height: 80 },
     deviceScaleFactor: 1,
     trace: "retain-on-failure"
+  },
+  webServer: process.env.VISUAL_BASE_URL ? undefined : {
+    command: "python3 -m http.server 4178 --bind 127.0.0.1 --directory _site",
+    url: "http://127.0.0.1:4178/",
+    reuseExistingServer: !process.env.CI,
+    timeout: 15000
   }
 });

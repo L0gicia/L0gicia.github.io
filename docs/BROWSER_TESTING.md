@@ -16,6 +16,6 @@ These checks remain pending until the owner or a qualified reviewer performs the
 - With VoiceOver on iOS, follow heading/landmark order, hear link/control labels and current-page state, operate filter and disclosure controls, and confirm focus/reading order after navigation.
 - With a desktop screen reader (for example VoiceOver or NVDA) and keyboard only, repeat the primary-page navigation, focus order, labels, hidden biography behavior, filters/disclosures, resource links, math fallback and PDF CV reading order/link activation.
 - Review the tagged PDF with text extraction and a screen reader/PDF viewer. Automated tag presence, PDF text comparison and extracted link annotations do not establish that a screen reader announces the content usefully.
-- Review the candidate screenshot matrix in both themes and sidebar states. It remains unapproved until personal visual review is recorded; keep the older approved baseline intact.
+- Review the full candidate screenshot matrix in both themes, widths and sidebar states. The pinned comparison suite protects 12 technical candidate route states; neither those snapshots nor the capture matrix imply owner visual approval. Keep the older approved baseline intact.
 
 Browser emulation, axe, static semantics and a tagged PDF are useful automated evidence, not a substitute for these real-device and assistive-technology checks. No current report should claim they were completed unless the owner records that they were.
