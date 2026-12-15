@@ -1,5 +1,9 @@
 # Long-Term Sustainability and Portability
 
+## Dependency update proposals
+
+`.github/dependabot.yml` schedules monthly grouped version proposals for Bundler, npm, pip, and GitHub Actions, with a limit of three open version-update PRs per ecosystem. Proposals are not automatically merged: review dependency and license changes and require the usual checks. Dependabot security alerts and security updates depend on repository settings and provider availability; an owner should inspect those settings. The configuration does not enable or change them.
+
 This is a maintenance review and proposal, not an implementation of the proposed workflow changes. Review basis: `master` at `abee873e154b2aea4eb3d5c4ed4998d398e28764`, after PR #17. GitHub Pages deployment run `49423225537` succeeded. Quality validation run `49423225574` passed its build job; its cross-browser job was still running when this review was prepared. No security settings or privacy practices were changed.
 
 ## Current Support and Remaining Gaps
