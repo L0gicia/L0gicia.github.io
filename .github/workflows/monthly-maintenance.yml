@@ -34,6 +34,7 @@ jobs:
           (npm audit --json > maintenance-artifacts/npm-audit.json 2>&1) || true
           (npm outdated --json > maintenance-artifacts/npm-outdated.json 2>&1) || true
           (python -m pip list --outdated --format=json > maintenance-artifacts/python-outdated.json 2>&1) || true
+          bundle config unset deployment --local
           (bundle outdated > maintenance-artifacts/bundler-outdated.txt 2>&1) || true
       - name: Summarize
         if: always()
