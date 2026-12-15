@@ -15,6 +15,8 @@
 - Support responsive desktop and mobile layouts, plus consistent light and dark modes.
 - Preserve AcademicPages unless a targeted modification is justified.
 - Prevent sidebar, footer, and content overlap.
+- Preserve the approved semi-casual academic sans-serif typography, type sizes, weights, heading hierarchy, and information density. Do not make site-wide serif changes or substantial visual-density changes without explicit approval; keep mathematical and LaTeX/PDF typography appropriate to their formats.
+- Use available content width efficiently. Prefer documented responsive panel compositions for related content; stack panels at narrow widths, keep prose readable, and avoid excessive internal whitespace or artificial minimum heights.
 
 ## Academic Accuracy
 
@@ -27,6 +29,7 @@
 - Preserve original website publication dates independently of build dates.
 - Use Pacific Time (`America/Los_Angeles`) for website dates.
 - Do not change approved academic facts without authorization.
+- Preserve approved course wording and metadata verbatim, including parenthetical qualifiers, subtitles, instructor names, codes, descriptions, biographies, and schedule associations. Do not silently replace approved wording with catalog wording.
 
 ## CV
 
@@ -50,6 +53,7 @@
 - Do not claim Ruby/Jekyll builds are reproducible while `Gemfile.lock` is untracked or ignored. Review dependency diffs before changing the Ruby build graph; keep npm installs lockfile-based with `npm ci` and Python requirements exactly pinned.
 - When a route changes, test that every declared historical `redirect_from` alias is emitted in the generated site and reaches the canonical content. Existing validation checks path collisions but is not itself proof that deployed aliases work.
 - Keep semantic tokens in `_sass/design-system/_tokens.scss`, palette values in `_sass/theme/`, and responsive breakpoints in `_sass/_themes.scss`. Do not add parallel token scales. Remove legacy styling only after usage and visual/browser checks prove it is obsolete.
+- Preserve stable first paint across the masthead, navigation, sidebar, content, images, and footer. Give images and icons reserved dimensions, prefer inline SVG for frequently displayed icons, avoid load-time entrance animation and broad `transition: all`, and animate only deliberate user actions with explicit properties. Keep the approved sidebar interaction transition and honor reduced motion.
 - Use the active section registry and generic `academic_records` collection for future sections. Navigation links and homepage cards are generated from active registry entries plus page metadata. Keep inactive sections and synthetic style-guide fixtures out of production output.
 - Preserve canonical public URLs. A requested route change must retain a permanent `redirect_from` alias, preserve referenced PDFs, update internal links, and verify old/new URLs after build and deployment. See `docs/FUTURE_SECTIONS.md`.
 - Academic records that evolve from projects to preprints and publications should keep a stable `work_id` and record stage history in one canonical record where practical. Do not duplicate the work across sections; use `section_ids` for multiple views.
@@ -95,6 +99,7 @@
 - Keep the iPhone 17-sized WebKit project at 402×874 CSS pixels, DPR 3, with touch enabled. This emulation does not establish real-device compatibility.
 - Keep regression coverage for JavaScript-disabled mobile navigation, storage exceptions, theme and theme-color initialization, bright-frame sampling, sidebar controls and saved preference, pointer/touch controls, mobile page destinations, back/forward state, coursework filters, keyboard focus, responsive widths, reduced motion, and WCAG 2.2 AA contrast/accessibility checks.
 - Keep regression assertions for first-paint geometry and initial theme/profile/menu control states. Run the frame-sampled cold/warm-cache checks under throttled CSS, JavaScript, and icon-font loading in all three browser engines.
+- Frame-sampled first-paint checks must include sidebar/profile-image and footer/social-icon geometry as well as masthead and main content, both before and after warm-cache navigation. Keep the approved pre-PR #17 typography baseline documented in `docs/VISUAL_BASELINE.md`; do not silently update it to accept visual regressions.
 - Navigation tests must confirm every primary destination is visible and reachable at every supported width, including after repeated in-site navigation, browser back/forward restoration, resize, zoom, and portrait/landscape changes. Exercise actual pointer or touch activation and JavaScript-disabled fallbacks. Prefer static CSS breakpoints over runtime width measurement or DOM reordering.
 - For visual changes, test appropriate desktop and mobile viewports.
 - For navigation or asset changes, confirm functional navigation, versioned asset URLs, and deployed asset contents after deployment.

@@ -2,8 +2,8 @@
 
 ## Current State
 
-- Latest `master`: `c5750ae733dd449e4562f4c82298b6e166e8d9c9`; PR #18 merged. Pages deployment run `49427116573` succeeded. Validation run `49427116545` passed the quality and Chromium/WebKit/Firefox browser jobs.
-- Current task: SITE-013, verified coursework schedule metadata and expanded HIST 100ST record. PR #19 (`5ae6c85`) is open against current master for review.
+- Latest `master`: `d48a94c8004d158c6b4c65e0b0361a55b50f5803`; PR #19 merged. Pages deployment run `49433851662` succeeded. Validation run `49433851710` passed quality and Chromium/WebKit/Firefox browser jobs.
+- Current task: SITE-014, targeted typography/layout/first-paint polish on branch `site/visual-polish-pass`, based on latest master. PR not yet opened.
 
 ## Recently Completed
 
@@ -14,6 +14,10 @@
 ## Recently Completed Validation
 
 - SUST-001 is complete in PR #18: `docs/SUSTAINABILITY.md` distinguishes existing support from gaps and proposes a staged maintenance plan. No services, privacy practices, security settings, or domain configuration changed.
-- SITE-013 verified all 15 supplied Berkeley schedule destinations; the Spring 2027 class page identifies HISTORY 100B/HISTORY 100ST as the shared LEC 002 offering. The coursework record keeps `HIST 100ST`.
-- Local `npm run validate:content`, `npm run check:cv`, strict production Jekyll build, `npm run validate:links` (933 references), `npm run check:js`, and all 18 Chromium browser tests passed. The suite includes the new schedule/details test at 375px and 1440px. The site data leaves course descriptions and instructor biographies out of both CV presentations.
-- Local Firefox/WebKit validation remains unavailable: Playwright browser files were downloaded, but the environment lacks required libraries and cannot install them without root authentication. GitHub Actions cross-browser validation on current master passed; current branch checks will run through its PR.
+- SITE-013 is complete in PR #19: 15 supplied Berkeley schedule destinations were verified; Spring 2027 HISTORY 100B/HISTORY 100ST is the shared LEC 002 offering; the record retains `HIST 100ST` and all expanded details.
+- The SITE-014 comparison found that CSS custom-property interpolation dropped quotes from the system font stack, causing the browser to fall back to Times New Roman. The approved pre-PR #17 sans-serif stack and 1.5 line-height are documented in `docs/VISUAL_BASELINE.md` with representative screenshot captures.
+- SITE-014 introduces a shared container-width panel pair for homepage and CV lead content, reserves avatar/footer icon dimensions, removes page-load entrance animations and broad transitions, and restores the exact `Special Topics in European History (CalTeach)` title.
+- Local `npm run validate:content`, `npm run check:cv`, strict production Jekyll build, `npm run validate:links` (933 references), `npm run check:js`, and 18 Chromium tests passed on the SITE-013 merged master.
+- SITE-014 strict test-config and production Jekyll builds passed. The final local Chromium run passed 19/19 tests, including typography, compact panels, sidebar reflow, mobile navigation, WCAG checks, and cold/warm first-paint geometry. Local content validation passed (21 permalinks, 4 local PDFs, synchronized CV metadata); CV consistency passed; 933 internal references passed; the compiled JavaScript bundle matches source. The initial 17/19 run exposed two stale assertions; the final assertions were corrected to recognize the designed two-column Explore panel and actual coursework row markup.
+- Before/after captures were compared at identical 390px and 1440px widths, in both themes and sidebar states, for the homepage and CV. Captures are review artifacts; no visual screenshot comparison dependency was added.
+- Local Chromium validation is complete. Local Firefox/WebKit remain unavailable because browser system libraries cannot be installed in this environment. The PR's required GitHub Actions cross-browser workflow will provide current-branch Firefox/WebKit verification.

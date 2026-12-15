@@ -23,10 +23,11 @@
   --color-code-background: var(--global-code-background-color);
   --color-code-text: var(--global-code-text-color);
 
-  --font-body: #{$global-font-family};
-  --font-heading: #{$header-font-family};
-  --font-reading: #{$serif};
-  --font-monospace: #{$monospace};
+  /* inspect() preserves quotes around multiword and platform font names. */
+  --font-body: #{inspect($global-font-family)};
+  --font-heading: #{inspect($header-font-family)};
+  --font-reading: #{inspect($serif)};
+  --font-monospace: #{inspect($monospace)};
   --type-xs: #{$type-size-7};
   --type-sm: #{$type-size-6};
   --type-base: #{$type-size-5};
@@ -35,7 +36,7 @@
   --type-2xl: #{$type-size-2};
   --type-3xl: #{$type-size-1};
   --type-xxs: #{$type-size-8};
-  --line-body: 1.55;
+  --line-body: 1.5;
   --line-heading: 1.2;
   --measure-reading: 68ch;
   --measure-wide: 78ch;

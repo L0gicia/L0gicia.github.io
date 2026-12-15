@@ -5,7 +5,7 @@ This site uses the AcademicPages/Jekyll foundation with a shared token layer and
 ## Sources of truth
 
 - `_sass/design-system/_tokens.scss` is the semantic CSS-token source for colors, fonts, type sizes, reading measures, spacing, borders, radii, shadows, controls, and animation timing. It maps the current light/dark palette values to semantic names without changing their appearance.
-- `_sass/_themes.scss` owns Sass breakpoint values used by media and container queries, including the 600px mobile breakpoint, 40rem two-column threshold, 58rem CV threshold, and 70rem three-column threshold. These thresholds are not duplicated in page styles.
+- `_sass/_themes.scss` owns Sass breakpoint values used by media and container queries, including the 600px mobile breakpoint, the 48rem shared panel composition threshold, the 40rem/70rem academic-grid thresholds, and the 58rem CV detail-column threshold. These thresholds are not duplicated in page styles.
 - `_sass/theme/` holds the existing theme palette values. Do not put component-specific colors there.
 - `_sass/design-system/_components.scss` and `_sass/design-system/_math.scss` style the reusable design-system components. Existing AcademicPages layout partials consume the same semantic tokens.
 - `_data/academic_sections.yml` controls section activation, record source, presentation variant, navigation order, and homepage-card inclusion. The page front matter remains the source of its public title and permalink.
@@ -35,6 +35,7 @@ The theme palette partials supply the current AcademicPages primitive color valu
 | PDF embed | `academic/pdf-embed.html`; `src`, accessible `title`, optional `download_label` | Responsive native iframe with an explicit download/open link. |
 | Navigation links | `academic/navigation-links.html`; `current_url`, optional `item_class` | Reads active registry entries and resolves the matching page title/URL from `site.pages`. Desktop, mobile, and no-JavaScript menus share it. |
 | Homepage cards | `academic/navigation-cards.html` | Uses active entries marked `home: true`; eyebrow labels live on the page as `home_eyebrow`. |
+| Responsive panel pair | `.academic-panel-pair` wrapper | One column by default; at 48rem of available container width, places two panels side by side. Use for a primary/supporting pair such as homepage introduction + site navigation or CV download + section navigation. Children keep their own semantic card classes and remain top-aligned. |
 | Existing portfolio/talk/coursework/teaching cards | `portfolio-card.html` (`project`, optional `compact`, `heading_level`); `talk-card.html` (`talk`); `coursework-card.html` (`course`, `level`, `status`); `teaching-timeline-entry.html` (`experience`) | Keep these collection-specific interfaces where their metadata differs. They share the academic card, metadata, tag, resource, and focus tokens. |
 
 ### Example: add a configured section page
@@ -68,6 +69,23 @@ For a custom page that composes a single shared record, pass record metadata rat
 ```
 
 The dispatcher selects one of the documented presentation variants; do not nest variants to get extra spacing or columns. Use `.academic-math` with the semantic statement classes from [MATH_WRITING.md](MATH_WRITING.md) for long-form mathematical content.
+
+Compose compact landing-page panels without custom layout CSS:
+
+```liquid
+<div class="academic-panel-pair">
+  <section class="academic-card">Primary introduction</section>
+  <nav class="academic-card" aria-label="Related links">Supporting links</nav>
+</div>
+```
+
+The pair responds to the `.academic-collection` content container, so hiding the profile panel can enable the two-column composition without tying it to a viewport-only breakpoint. Do not force wide prose into the narrower supporting panel; use the primary panel for the main text.
+
+## Typography and First-Paint Stability
+
+The approved website font stack is the semi-casual AcademicPages system sans-serif stack declared in `_sass/_themes.scss`. Semantic `--font-body` and `--font-heading` tokens use Sass `inspect()` so quotes around platform and multiword font names survive CSS custom-property compilation. Keep the body line-height at the pre-PR #17 value of 1.5; use Georgia/Times only for captions and appropriate mathematical or document contexts. The separately generated PDF CV retains its LaTeX typography.
+
+Do not add load-time entrance animations or broad `transition: all` rules. Geometry and initial state must be stable before first paint; animate only explicit interactions and only the properties that change. Give avatars explicit dimensions, reserve fixed icon slots, and prefer inline SVG for frequent footer controls. First-paint regression checks sample the masthead, sidebar/avatar, content, and footer icons under delayed CSS, JavaScript, and icon-font loading.
 
 ## Mathematics and document content
 
