@@ -1,5 +1,12 @@
 # Project Handoff
 
+## Phase 1–3 implementation checkpoint
+
+- Planning PR #22 contains the authorized plan at `e45f7cd`; its required browser check was pending when this checkpoint was written. Merge only after both required checks pass and GitHub permits it.
+- Branch `implementation/phases-1-3` starts at master `6ff20d4`. Initial scoped work changes the HIST 100ST public note, defaults instructor biographies to hidden in HTML, and changes schedule-link labels. Canonical biography and course metadata remain in source. Focused browser coverage was updated; acceptance remains unverified.
+- Local content validation, strict Jekyll build, and internal-link validation passed. The first focused browser run could not launch because Playwright browser binaries were absent; browser installation was started. Required hosted checks and deployment verification remain outstanding.
+- Next: finish browser setup and focused checks; merge #22 only after required checks succeed; update this branch from the resulting master without rewriting published history; finish the Phase 1 acceptance matrix and remaining corrections. All other P1 items and all P2/P3 items remain unverified, and no candidate visual baseline has been approved.
+
 ## Current State
 
 - Latest `master`: `0c9cad0dcae9e80fffa5b80d0dcdb89c1c6c4124`; PR #20 is merged. GitHub Pages deployment run `49446868852` and validation run `49446868854` both succeeded, including Chromium, WebKit, and Firefox.
