@@ -1,5 +1,13 @@
 # Project Handoff
 
+## Phase 1–3 continuation checkpoint
+
+Master `903f03f` includes PR #24 (optional course topics); its Pages deployment run `49467417814` succeeded. PR #22 merged the plan. Drafts #23 and #25–#31 contain separate pending changes; inspect their current head and checks before any merge. In particular, #23 and #25 were updated from master after earlier checks, so those earlier results do not validate the new heads. The historical checkpoint below predates these changes.
+
+Phase 1 acceptance remains incomplete. Initial evidence and current work: P1-01 header geometry remains to be verified; P1-02 stable icons remain to be implemented and frame-tested; P1-03 draft #28 changes home selection, with focused Chromium coverage but full responsive/theme review pending; P1-04 surface and separator review pending; P1-05 canonical title and a prior browser assertion exist but full gate evidence remains pending; P1-06 and P1-07 draft #23 implements wording/visibility with focused coverage and hosted checks pending on its updated head; P1-08 draft #27 adds disclosures with focused Chromium and no-JS checks, with visual and cross-browser review pending; P1-09 merged in #24 with hosted checks and an invalid-topic check, but deployment/acceptance documentation should be completed; P1-10 compact layout geometry remains unverified; P1-11 curation needs a publication and fixture audit. No new visual baseline has been approved.
+
+Phase 2 checkpoints: #25 dependency proposals; #26 generated redirect validation; #29 Ruby lock with a clean-archive build and CV check; #30 origin and base-path portability; #31 recovery guide. They are drafts and not production evidence. Phase 3 remains outstanding. Next: inspect hosted checks, update behind branches without history rewriting, perform each PR's specific acceptance review, merge eligible PRs sequentially and verify deployment. Continue independent work while checks run.
+
 ## Current State
 
 - Latest `master`: `0c9cad0dcae9e80fffa5b80d0dcdb89c1c6c4124`; PR #20 is merged. GitHub Pages deployment run `49446868852` and validation run `49446868854` both succeeded, including Chromium, WebKit, and Firefox.
