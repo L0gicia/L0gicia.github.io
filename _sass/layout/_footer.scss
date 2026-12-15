@@ -11,10 +11,6 @@
   width: 100%;
   flex-shrink: 0;
 
-  -webkit-animation: intro 0.3s both;
-          animation: intro 0.3s both;
-  -webkit-animation-delay: 0.45s;
-          animation-delay: 0.45s;
   border-top: 1px solid var(--color-border-strong);
 
   footer {
@@ -83,4 +79,13 @@
       white-space: nowrap;
     }
   }
+}
+
+.footer-social-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.2em;
+  vertical-align: -0.12em;
+  fill: currentColor;
 }

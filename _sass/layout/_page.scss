@@ -10,8 +10,6 @@
   margin-top: 2em;
   padding-left: 1em;
   padding-right: 1em;
-  animation: intro 0.3s both;
-  animation-delay: 0.35s;
 
   @include breakpoint($x-large) {
     max-width: $site-content-max-width;
@@ -209,8 +207,6 @@
   position: relative;
   margin-bottom: 2em;
   @include clearfix;
-  animation: intro 0.3s both;
-  animation-delay: 0.25s;
 
   &--overlay {
     position: relative;
@@ -220,8 +216,6 @@
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    animation: intro 0.3s both;
-    animation-delay: 0.25s;
 
     a {
       color: #fff;
@@ -395,7 +389,7 @@
 .page__comments-form {
   padding: 1em;
   background: var(--color-border);
-  transition: all var(--motion-standard) var(--motion-ease);
+  transition: opacity var(--motion-standard) var(--motion-ease), background-color var(--motion-standard) var(--motion-ease);
 
   &.disabled {
     input,

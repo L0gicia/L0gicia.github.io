@@ -64,7 +64,7 @@ test("development styleguide exposes the documented component variants and synth
   await page.setViewportSize({ width: 1180, height: 900 });
   await page.goto("/__dev/style-guide/");
   await expect(page.getByRole("heading", { name: "Design System Showcase" })).toBeVisible();
-  for (const label of ["Theme Tokens", "Content States", "Presentation Variants", "Page Structures and Mathematical Writing", "Controls and Inline Components"]) {
+  for (const label of ["Theme Tokens", "Content States", "Presentation Variants", "Responsive Panel Composition", "Page Structures and Mathematical Writing", "Controls and Inline Components"]) {
     await expect(page.getByRole("heading", { name: label })).toBeVisible();
   }
   for (const fixture of ["Synthetic single entry", "Synthetic entry Alpha", "Synthetic Long Title"]) {
@@ -127,14 +127,72 @@ test("other academic collections keep the shared width-aware card grids", async 
       const columns = getComputedStyle(element).gridTemplateColumns.split(" ").length;
       const children = [...element.children].filter((child) => child.getBoundingClientRect().width > 0);
       const widestChild = Math.max(0, ...children.map((child) => child.getBoundingClientRect().width));
-      return { width, columns, widestChild };
+      const compactPanel = Boolean(element.closest(".academic-home__navigation"));
+      return { width, columns, widestChild, compactPanel };
     }));
     expect(grids.length, `${route} should have an academic card grid`).toBeGreaterThan(0);
     for (const grid of grids) {
-      expect(grid.columns, `${route} columns`).toBe(3);
-      if (grid.columns > 1) expect(grid.widestChild, `${route} card should not fill all grid columns`).toBeLessThan(grid.width / 1.5);
+      expect(grid.columns, `${route} columns`).toBe(grid.compactPanel ? 2 : 3);
+      if (grid.columns > 1) expect(grid.widestChild, `${route} card should not fill all grid columns`).toBeLessThan(grid.width / (grid.columns === 2 ? 1.45 : 1.5));
     }
   }
+});
+
+test("shared sans-serif typography and compact lead panels follow available content width", async ({ page }) => {
+  for (const route of ["/", "/cv/"]) {
+    for (const width of [390, 1024, 1180, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route);
+      // This test exercises both layouts at every viewport. Reset any saved
+      // collapsed preference from the previous iteration so its baseline is
+      // deterministic across browser engines.
+      const profileToggle = page.locator("#profile-sidebar-toggle button");
+      if (width >= 925 && await profileToggle.getAttribute("aria-expanded") !== "true") {
+        await profileToggle.click();
+        await expect(page.locator("#profile-sidebar")).toBeVisible();
+      }
+      const check = async (collapsed) => {
+        const measurements = await page.evaluate(({ leadSelector }) => {
+          const bodyStyle = getComputedStyle(document.body);
+          const layout = document.querySelector(leadSelector);
+          const rects = [...layout.children].map((element) => {
+            const rect = element.getBoundingClientRect();
+            return { x: rect.x, y: rect.y, right: rect.right, bottom: rect.bottom, width: rect.width };
+          });
+          return {
+            font: bodyStyle.fontFamily,
+            rootFontSize: parseFloat(getComputedStyle(document.documentElement).fontSize),
+            lineHeightRatio: parseFloat(bodyStyle.lineHeight) / parseFloat(bodyStyle.fontSize),
+            layoutWidth: layout.getBoundingClientRect().width,
+            columns: getComputedStyle(layout).gridTemplateColumns.split(" ").length,
+            rects
+          };
+        }, { leadSelector: route === "/" ? ".academic-home__lead" : ".academic-cv__lead" });
+        expect(measurements.font, `${route} ${width}px`).toContain("sans-serif");
+        expect(measurements.font, `${route} ${width}px`).not.toContain("Times New Roman");
+        expect(measurements.lineHeightRatio).toBeCloseTo(1.5, 2);
+        expect(measurements.rects).toHaveLength(2);
+        const shouldPair = measurements.layoutWidth >= 48 * measurements.rootFontSize;
+        expect(measurements.columns, `${route} ${width}px sidebar=${collapsed}`).toBe(shouldPair ? 2 : 1);
+        if (shouldPair) {
+          expect(measurements.rects[0].y).toBe(measurements.rects[1].y);
+          expect(measurements.rects[0].right).toBeLessThanOrEqual(measurements.rects[1].x);
+        } else {
+          expect(measurements.rects[0].bottom).toBeLessThanOrEqual(measurements.rects[1].y);
+        }
+      };
+
+      await check(false);
+      if (width >= 925) {
+        await profileToggle.click();
+        await expect(page.locator("#profile-sidebar")).toBeHidden();
+        await check(true);
+      }
+    }
+  }
+
+  await page.goto("/coursework/");
+  await expect(page.locator(".course-row__title").filter({ hasText: "Special Topics in European History (CalTeach)" })).toBeVisible();
 });
 
 test("JavaScript-disabled mobile navigation exposes every primary destination", async ({ browser }) => {
@@ -253,6 +311,8 @@ test("first paint keeps masthead geometry and control states stable with cold an
             if (stylesheetReady && masthead && main && themeButton && menuButton) {
               const mastheadRect = masthead.getBoundingClientRect();
               const mainRect = main.getBoundingClientRect();
+              const profileRect = document.querySelector("#profile-sidebar")?.getBoundingClientRect();
+              const footerRect = document.querySelector(".page__footer")?.getBoundingClientRect();
               const controlRect = (selector) => {
                 const rect = document.querySelector(selector)?.getBoundingClientRect();
                 return rect ? [rect.x, rect.y, rect.width, rect.height].map((value) => Math.round(value * 100) / 100) : null;
@@ -265,6 +325,8 @@ test("first paint keeps masthead geometry and control states stable with cold an
                 stylesheetReady,
                 jsLoaded: Boolean(jsResource && jsResource.responseEnd > 0),
                 bodyPadding: parseFloat(getComputedStyle(document.body).paddingTop),
+                bodyFont: getComputedStyle(document.body).fontFamily,
+                bodyLineHeight: getComputedStyle(document.body).lineHeight,
                 mastheadHeight: mastheadRect.height,
                 mastheadBottom: mastheadRect.bottom,
                 mainTop: mainRect.top,
@@ -282,7 +344,15 @@ test("first paint keeps masthead geometry and control states stable with cold an
                   .filter((item) => getComputedStyle(item).display !== "none").length,
                 menuButtonRect: controlRect("#site-nav-toggle"),
                 profileButtonRect: controlRect("#profile-sidebar-toggle button"),
-                themeButtonRect: controlRect("#theme-toggle button")
+                themeButtonRect: controlRect("#theme-toggle button"),
+                profileRect: profileRect ? [profileRect.x, profileRect.y, profileRect.width, profileRect.height] : null,
+                profileImageRect: controlRect("#profile-sidebar .author__avatar img"),
+                footerRect: footerRect ? [footerRect.x, footerRect.y, footerRect.width, footerRect.height] : null,
+                footerIconRects: [...document.querySelectorAll(".page__footer-follow .footer-social-icon")].map((icon) => {
+                  const rect = icon.getBoundingClientRect();
+                  return [rect.x, rect.y, rect.width, rect.height].map((value) => Math.round(value * 100) / 100);
+                }),
+                initialAnimationNames: [".masthead", "#main", "#profile-sidebar", ".page__footer"].map((selector) => getComputedStyle(document.querySelector(selector)).animationName)
               });
             }
             if (window.__firstPaintFrames.length < 100) requestAnimationFrame(sample);
@@ -320,6 +390,7 @@ test("first paint keeps masthead geometry and control states stable with cold an
         // then capture a second navigation with the ordinary warm HTTP cache.
         await page.goto("/talks/", { waitUntil: "load" });
         await page.goto("/teaching/", { waitUntil: "load" });
+        await page.goto("/", { waitUntil: "load" });
         await page.waitForFunction(() => window.__firstPaintFrames?.length >= 90);
         const warmFrames = await page.evaluate(() => window.__firstPaintFrames);
 
@@ -335,6 +406,10 @@ test("first paint keeps masthead geometry and control states stable with cold an
             expect(frame.sunDisplay, `${cacheState} sun glyph`).toBe(theme === "dark" ? "none" : "block");
             expect(frame.moonDisplay, `${cacheState} moon glyph`).toBe(theme === "dark" ? "block" : "none");
             expect(frame.profileExpanded, `${cacheState} restored profile control`).toBe(collapsed ? "false" : "true");
+            expect(frame.bodyFont, `${cacheState} sans-serif body token`).toContain("sans-serif");
+            expect(frame.bodyFont, `${cacheState} body font is not the serif fallback`).not.toContain("Times New Roman");
+            expect(frame.bodyLineHeight, `${cacheState} restored line-height`).toBe(width < 768 ? "24px" : "27px");
+            expect(frame.initialAnimationNames, `${cacheState} has no page-load entrance animations`).toEqual(["none", "none", "none", "none"]);
             expect(frame.menuExpanded, `${cacheState} menu starts closed`).toBe("false");
             if (width <= 600) {
               expect(frame.menuDisplay, `${cacheState} mobile hamburger`).not.toBe("none");
@@ -343,7 +418,7 @@ test("first paint keeps masthead geometry and control states stable with cold an
               expect(frame.visibleHeaderItems, `${cacheState} header keeps only the site label visible`).toBe(1);
             }
           }
-          const geometry = (frame) => [frame.mastheadHeight, frame.mastheadBottom, frame.menuButtonRect, frame.profileButtonRect, frame.themeButtonRect];
+          const geometry = (frame) => [frame.mastheadHeight, frame.mastheadBottom, frame.mainTop, frame.menuButtonRect, frame.profileButtonRect, frame.themeButtonRect, frame.profileRect, frame.profileImageRect, frame.footerRect, frame.footerIconRects];
           expect(frames.map(geometry), `${cacheState} ${width}px masthead controls remain stationary`).toEqual(Array(frames.length).fill(geometry(first)));
         }
 

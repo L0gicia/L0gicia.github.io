@@ -36,11 +36,12 @@ The current display order is Lie Algebras, Effects of Group Dynamics on Student 
 1. Edit `_data/coursework.yml`; do not create a page for an ordinary course addition.
 2. Add the course under the matching category and level. Set the category block's status to `completed`, `ongoing`, or `planned`.
 3. Preserve the official course code, semester-specific title, term, and status. Verify schedule details on the matching Berkeley Class Schedule page; use the exact semester listing rather than a general catalog entry. Add `schedule_url`, `section`, and verified `instructor` values when available. Titles link directly to the class listing.
-4. Use `subtitle` for a verified topic subtitle. Use `schedule_note` only to explain a confirmed shared or cross-listed schedule; retain the actual enrolled course code and identify when the linked schedule is for a cross-listed offering. Do not represent a related listing as an exact course schedule when cross-listing cannot be verified.
-5. Add longer `description` and `instructor_bio` text as separate fields; the shared coursework component renders them in native accessible expandable details. Keep study/project links in `url`; do not use that field for class schedules.
-6. Keep directed reading and independent study in their existing blocks and include their detail links when applicable.
-7. Set `cv: true` on selected courses that belong on the CV. The web and PDF CV use that same flag, course name, and code; descriptions, biographies, sections, and schedule notes are not copied to the CV.
-8. Run `npm run validate:content`, `npm run build:cv`, and the strict Jekyll build. Verify schedule links against the actual semester-specific listing before publication.
+4. Preserve approved wording verbatim, including parenthetical course qualifiers such as `Special Topics in European History (CalTeach)`. Do not replace it with a shortened catalog title without authorization.
+5. Use `subtitle` for a verified topic subtitle. Use `schedule_note` only to explain a confirmed shared or cross-listed schedule; retain the actual enrolled course code and identify when the linked schedule is for a cross-listed offering. Do not represent a related listing as an exact course schedule when cross-listing cannot be verified.
+6. Add longer `description` and `instructor_bio` text as separate fields; the shared coursework component renders them in native accessible expandable details. Keep study/project links in `url`; do not use that field for class schedules.
+7. Keep directed reading and independent study in their existing blocks and include their detail links when applicable.
+8. Set `cv: true` on selected courses that belong on the CV. The web and PDF CV use that same flag, course name, and code; descriptions, biographies, sections, and schedule notes are not copied to the CV.
+9. Run `npm run validate:content`, `npm run build:cv`, and the strict Jekyll build. Verify schedule links against the actual semester-specific listing before publication.
 
 ## Activate or Add an Academic Section
 

@@ -9,26 +9,28 @@ redirect_from:
 
 {% assign academic = site.data.academic %}
 <div class="academic-collection academic-home">
-  <section class="academic-card academic-home__intro" aria-labelledby="home-intro-heading">
-    <p class="academic-card__eyebrow">{{ academic.homepage.eyebrow | escape }}</p>
-    <h2 class="academic-home__title" id="home-intro-heading">{{ academic.homepage.title | escape }}</h2>
-    <p>{{ academic.homepage.introduction | escape }}</p>
-    <p>{{ academic.interests_summary | escape }}</p>
-    <p class="academic-home__focus-inline"><strong>Current focus:</strong> {{ academic.homepage.focus | escape }}</p>
-    <ul class="academic-tags" aria-label="Mathematical interests">
-      {% for interest in academic.homepage.interests %}<li>{{ interest | escape }}</li>{% endfor %}
-    </ul>
-    <nav class="academic-resources academic-home__links" aria-label="Featured links">
-      <a class="academic-button academic-button--primary" href="{{ '/files/cv.pdf' | relative_url }}">Download PDF CV</a>
-      <a class="academic-button" href="{{ '/cv/' | relative_url }}">Web CV</a>
-      <a class="academic-button" href="{{ '/portfolio/' | relative_url }}">Research &amp; Writing</a>
-    </nav>
-  </section>
+  <div class="academic-panel-pair academic-home__lead">
+    <section class="academic-card academic-home__intro" aria-labelledby="home-intro-heading">
+      <p class="academic-card__eyebrow">{{ academic.homepage.eyebrow | escape }}</p>
+      <h2 class="academic-home__title" id="home-intro-heading">{{ academic.homepage.title | escape }}</h2>
+      <p>{{ academic.homepage.introduction | escape }}</p>
+      <p>{{ academic.interests_summary | escape }}</p>
+      <p class="academic-home__focus-inline"><strong>Current focus:</strong> {{ academic.homepage.focus | escape }}</p>
+      <ul class="academic-tags" aria-label="Mathematical interests">
+        {% for interest in academic.homepage.interests %}<li>{{ interest | escape }}</li>{% endfor %}
+      </ul>
+      <nav class="academic-resources academic-home__links" aria-label="Featured links">
+        <a class="academic-button academic-button--primary" href="{{ '/files/cv.pdf' | relative_url }}">Download PDF CV</a>
+        <a class="academic-button" href="{{ '/cv/' | relative_url }}">Web CV</a>
+        <a class="academic-button" href="{{ '/portfolio/' | relative_url }}">Research &amp; Writing</a>
+      </nav>
+    </section>
 
-  <section class="academic-home__navigation" aria-labelledby="home-navigation-heading">
-    <h2 id="home-navigation-heading">Explore the Site</h2>
-    {% include academic/navigation-cards.html %}
-  </section>
+    <section class="academic-card academic-home__navigation" aria-labelledby="home-navigation-heading">
+      <h2 id="home-navigation-heading">Explore the Site</h2>
+      {% include academic/navigation-cards.html %}
+    </section>
+  </div>
 
   <section class="academic-home__highlights" aria-labelledby="home-highlights-heading">
     <h2 id="home-highlights-heading">Academic Activities and Recognition</h2>

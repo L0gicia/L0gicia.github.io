@@ -12,29 +12,31 @@ redirect_from:
 
 {% assign academic = site.data.academic %}
 <div class="academic-collection academic-cv">
-  <section class="academic-card academic-cv-download" aria-labelledby="cv-download-heading">
-    <div>
-      <p class="academic-card__eyebrow">Updated {{ academic.profile.cv_updated | escape }}</p>
-      <h2 id="cv-download-heading">Downloadable Curriculum Vitae</h2>
-      <p>The PDF provides a print-ready copy of this web CV.</p>
-    </div>
-    <a class="academic-button academic-button--primary" href="{{ '/files/cv.pdf' | relative_url }}">Download PDF CV</a>
-  </section>
+  <div class="academic-panel-pair academic-cv__lead">
+    <section class="academic-card academic-cv-download" aria-labelledby="cv-download-heading">
+      <div>
+        <p class="academic-card__eyebrow">Updated {{ academic.profile.cv_updated | escape }}</p>
+        <h2 id="cv-download-heading">Downloadable Curriculum Vitae</h2>
+        <p>The PDF provides a print-ready copy of this web CV.</p>
+      </div>
+      <a class="academic-button academic-button--primary" href="{{ '/files/cv.pdf' | relative_url }}">Download PDF CV</a>
+    </section>
 
-  <nav class="academic-card academic-cv-navigation" aria-label="CV sections">
-    <h2>On This Page</h2>
-    <ul>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#interests">Mathematical Interests</a></li>
-      <li><a href="#projects">Directed Reading and Academic Projects</a></li>
-      <li><a href="#talks">Talks</a></li>
-      <li><a href="#honors">Honors and Academic Activities</a></li>
-      <li><a href="#coursework">Selected Mathematics Coursework</a></li>
-      <li><a href="#teaching">Teaching Experience</a></li>
-      <li><a href="#service">Academic Service</a></li>
-      <li><a href="#skills">Technical Skills</a></li>
-    </ul>
-  </nav>
+    <nav class="academic-card academic-cv-navigation" aria-label="CV sections">
+      <h2>On This Page</h2>
+      <ul>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#interests">Mathematical Interests</a></li>
+        <li><a href="#projects">Directed Reading and Academic Projects</a></li>
+        <li><a href="#talks">Talks</a></li>
+        <li><a href="#honors">Honors and Academic Activities</a></li>
+        <li><a href="#coursework">Selected Mathematics Coursework</a></li>
+        <li><a href="#teaching">Teaching Experience</a></li>
+        <li><a href="#service">Academic Service</a></li>
+        <li><a href="#skills">Technical Skills</a></li>
+      </ul>
+    </nav>
+  </div>
 
   <section class="academic-cv-section" id="education" aria-labelledby="cv-education-heading">
     <h2 id="cv-education-heading">Education</h2>

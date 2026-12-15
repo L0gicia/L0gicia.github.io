@@ -370,6 +370,14 @@
   .author__urls::after { display: none; }
   .author__urls li { min-width: 0; }
   .author__urls a { margin: 0; padding: 0.18em 0; font-size: 0.86em; line-height: 1.4; }
+  .author__urls i,
+  .author__urls .ai {
+    display: inline-block;
+    width: 1.285714em;
+    height: 1em;
+    line-height: 1;
+    vertical-align: -0.08em;
+  }
 }
 
 @include breakpoint(max-width $large) {
