@@ -1,5 +1,10 @@
 # Long-Term Sustainability and Portability
 
+## Locked build inputs
+
+`Gemfile.lock` records the resolved Bundler graph, including the portable Ruby and x86_64 Linux platforms. The initial lock retains the previously resolved gem versions; adding the Ruby platform adds source variants of native gems. Use `bundle install` with the lock rather than `bundle update` for routine builds. CI currently uses Ruby 3.2, Node 22, Python 3.12, Ubuntu 24.04, pinned npm and Python inputs, and the TeX and Playwright setup in the workflows. TeX packages, operating system packages and hosted runner images may change, so locked dependencies do not establish byte-identical builds. Review dependency and license changes before updating the lock.
+
+
 ## Dependency update proposals
 
 `.github/dependabot.yml` schedules monthly grouped version proposals for Bundler, npm, pip, and GitHub Actions, with a limit of three open version-update PRs per ecosystem. Proposals are not automatically merged: review dependency and license changes and require the usual checks. Dependabot security alerts and security updates depend on repository settings and provider availability; an owner should inspect those settings. The configuration does not enable or change them.
