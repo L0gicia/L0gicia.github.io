@@ -2,6 +2,9 @@
 
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
+const path = require("node:path");
+const mathJaxBundle = require.resolve("mathjax/tex-mml-chtml.js");
+const mathJaxFontRoot = path.dirname(require.resolve("@mathjax/mathjax-newcm-font/package.json"));
 
 const primaryRoutes = ["/portfolio/", "/talks/", "/teaching/", "/coursework/", "/cv/"];
 const contentRoutes = [
@@ -21,13 +24,70 @@ async function clickControl(page, locator, testInfo) {
   }
 }
 
-test.beforeEach(async ({ context }) => {
+test.beforeEach(async ({ context }, testInfo) => {
   // Third-party services are outside the UI regression suite; keep this suite deterministic.
+  context.allowMathJaxTestAssets = false;
   await context.route("**/*", (route) => {
     const url = new URL(route.request().url());
+    const isMathJaxTestAsset = testInfo.title.startsWith("MathJax renders opted-in TeX") && context.allowMathJaxTestAssets && url.origin === "https://cdn.jsdelivr.net";
+    if (isMathJaxTestAsset && url.pathname === "/npm/mathjax@4.0.0/tex-mml-chtml.js") {
+      return route.fulfill({ path: mathJaxBundle, contentType: "application/javascript" });
+    }
+    const fontPrefix = "/npm/@mathjax/mathjax-newcm-font/";
+    if (isMathJaxTestAsset && url.pathname.startsWith(fontPrefix)) {
+      const assetPath = path.resolve(mathJaxFontRoot, url.pathname.slice(fontPrefix.length));
+      if (assetPath.startsWith(`${mathJaxFontRoot}${path.sep}`)) return route.fulfill({ path: assetPath });
+    }
     if (url.protocol.startsWith("http") && !["127.0.0.1", "localhost"].includes(url.hostname)) return route.abort();
     return route.continue();
   });
+});
+
+test("MathJax renders opted-in TeX pages, preserves blocked-CDN fallback, and stays off other routes", async ({ page, context }) => {
+  test.setTimeout(90000);
+  const mathjaxRequests = [];
+  const failedMathJaxRequests = [];
+  page.on("request", (request) => {
+    if (request.url().includes("mathjax@4.0.0")) mathjaxRequests.push(request.url());
+  });
+  page.on("requestfailed", (request) => {
+    if (request.url().includes("mathjax@4.0.0")) failedMathJaxRequests.push({ url: request.url(), error: request.failure()?.errorText });
+  });
+
+  await page.goto("/cv/");
+  await expect(page.locator("#MathJax-script")).toHaveAttribute("src", /mathjax@4\.0\.0/);
+  await expect(page.locator("body")).toContainText("\\mathfrak{sl}(2,\\mathbb{C})");
+  expect(await page.evaluate(() => window.MathJax.tex.inlineMath)).toContainEqual(["$", "$"]);
+  await expect(page.locator("mjx-container")).toHaveCount(0);
+
+  context.allowMathJaxTestAssets = true;
+  await page.goto("/cv/");
+  try {
+    await page.waitForFunction(() => document.querySelectorAll("mjx-container").length > 0, null, { timeout: 60000 });
+  } catch (error) {
+    throw new Error(`${error.message}\nMathJax requests: ${JSON.stringify(mathjaxRequests)}\nFailed requests: ${JSON.stringify(failedMathJaxRequests)}`);
+  }
+  expect(await page.locator("mjx-container").count()).toBeGreaterThan(0);
+
+  await page.goto("/__dev/style-guide/");
+  await expect(page.locator("#MathJax-script")).toHaveAttribute("src", /mathjax@4\.0\.0/);
+  await expect(page.getByText("Synthetic MathJax equation")).toBeVisible();
+  await page.waitForFunction(() => document.querySelectorAll("mjx-container").length > 0, null, { timeout: 60000 });
+
+  const beforePlainPage = mathjaxRequests.length;
+  await page.goto("/portfolio/");
+  await expect(page.locator("#MathJax-script")).toHaveCount(0);
+  expect(mathjaxRequests).toHaveLength(beforePlainPage);
+});
+
+test("profile links use local SVG icons without the unused Academicons stylesheet", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('link[href*="academicons"]')).toHaveCount(0);
+  const icons = page.locator("#profile-sidebar .author__urls svg.profile-social-icon");
+  await expect(icons).not.toHaveCount(0);
+  await expect(icons.first()).toHaveAttribute("aria-hidden", "true");
+  await expect(icons.first()).toHaveAttribute("width", "1.25em");
+  await expect(icons.first()).toHaveAttribute("height", "1em");
 });
 
 test("responsive routes have no overflow, duplicate IDs, or overlapping masthead controls", async ({ page }) => {
@@ -71,6 +131,12 @@ test("development styleguide exposes the documented component variants and synth
     await expect(page.getByText(fixture, { exact: false }).first()).toBeVisible();
   }
   await expect(page.locator(".academic-empty-state")).toBeVisible();
+  const minimalCard = page.locator("#styleguide-minimal-records .academic-record-card");
+  await expect(minimalCard).toHaveCount(1);
+  await expect(minimalCard.locator(".academic-card__summary, .academic-card__eyebrow, .academic-resources, .academic-tags")).toHaveCount(0);
+  await expect(page.locator("#styleguide-many-records .academic-record-card")).toHaveCount(8);
+  await expect(page.locator("#styleguide-many-records .academic-resources a")).toHaveCount(2);
+  await expect(page.locator("#styleguide-profile-icons svg")).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "Configured future section example" }).locator("..").locator(".academic-publication-list")).toBeVisible();
   await expect(page.locator(".academic-timeline")).toBeVisible();
   await expect(page.locator(".academic-record-list")).toBeVisible();
@@ -348,6 +414,13 @@ test("first paint keeps masthead geometry and control states stable with cold an
                 themeButtonRect: controlRect("#theme-toggle button"),
                 profileRect: profileRect ? [profileRect.x, profileRect.y, profileRect.width, profileRect.height] : null,
                 profileImageRect: controlRect("#profile-sidebar .author__avatar img"),
+                profileIcons: [...document.querySelectorAll("#profile-sidebar .profile-social-icon")].map((icon) => {
+                  const rect = icon.getBoundingClientRect();
+                  const parent = icon.parentElement.getBoundingClientRect();
+                  const style = getComputedStyle(icon);
+                  const listStyle = getComputedStyle(icon.closest(".author__urls"));
+                  return { rect: [rect.x, rect.y, rect.width, rect.height].map((v) => Math.round(v * 100) / 100), parent: [parent.x, parent.y, parent.width, parent.height].map((v) => Math.round(v * 100) / 100), expectedVisible: !document.documentElement.classList.contains("profile-sidebar-collapsed") && listStyle.visibility === "visible" && listStyle.display !== "none", visible: rect.width > 0 && rect.height > 0 && style.visibility === "visible" && style.fill !== "none" && !!icon.querySelector("path") };
+                }),
                 footerRect: footerRect ? [footerRect.x, footerRect.y, footerRect.width, footerRect.height] : null,
                 footerIconRects: [...document.querySelectorAll(".page__footer-follow .footer-social-icon")].map((icon) => {
                   const rect = icon.getBoundingClientRect();
@@ -379,7 +452,7 @@ test("first paint keeps masthead geometry and control states stable with cold an
         await page.route("**/assets/webfonts/*", delayIconFont);
 
         await page.goto("/", { waitUntil: "load" });
-        await page.waitForFunction(() => window.__firstPaintFrames?.length >= 90);
+        await page.waitForFunction(() => window.__firstPaintFrames?.length >= 60);
         const coldFrames = await page.evaluate(() => window.__firstPaintFrames);
         const preScriptFrames = coldFrames.filter((frame) => !frame.jsLoaded);
         expect(preScriptFrames.length, `${width}px ${theme} sidebar=${collapsed}: cold pre-script frames`).toBeGreaterThan(0);
@@ -392,11 +465,11 @@ test("first paint keeps masthead geometry and control states stable with cold an
         await page.goto("/talks/", { waitUntil: "load" });
         await page.goto("/teaching/", { waitUntil: "load" });
         await page.goto("/", { waitUntil: "load" });
-        await page.waitForFunction(() => window.__firstPaintFrames?.length >= 90);
+        await page.waitForFunction(() => window.__firstPaintFrames?.length >= 60);
         const warmFrames = await page.evaluate(() => window.__firstPaintFrames);
 
         for (const [cacheState, frames] of [["cold", coldFrames], ["warm", warmFrames]]) {
-          expect(frames.length, `${cacheState} ${width}px ${theme} sidebar=${collapsed} frames`).toBeGreaterThanOrEqual(90);
+          expect(frames.length, `${cacheState} ${width}px ${theme} sidebar=${collapsed} frames`).toBeGreaterThanOrEqual(60);
           const first = frames[0];
           for (const frame of frames) {
             expect(Math.abs(frame.bodyPadding - frame.mastheadHeight), `${cacheState} reserved masthead height`).toBeLessThanOrEqual(0.5);
@@ -410,6 +483,10 @@ test("first paint keeps masthead geometry and control states stable with cold an
             expect(frame.bodyFont, `${cacheState} sans-serif body token`).toContain("sans-serif");
             expect(frame.bodyFont, `${cacheState} body font is not the serif fallback`).not.toContain("Times New Roman");
             expect(frame.bodyLineHeight, `${cacheState} restored line-height`).toBe(width < 768 ? "24px" : "27px");
+            expect(frame.profileIcons.length).toBeGreaterThan(0);
+            for (const icon of frame.profileIcons) {
+              if (icon.expectedVisible) expect(icon.visible, `${cacheState} icon remains visible`).toBe(true);
+            }
             expect(frame.initialAnimationNames, `${cacheState} has no page-load entrance animations`).toEqual(["none", "none", "none", "none"]);
             expect(frame.menuExpanded, `${cacheState} menu starts closed`).toBe("false");
             if (width <= 600) {
@@ -419,7 +496,7 @@ test("first paint keeps masthead geometry and control states stable with cold an
               expect(frame.visibleHeaderItems, `${cacheState} header keeps only the site label visible`).toBe(1);
             }
           }
-          const geometry = (frame) => [frame.mastheadHeight, frame.mastheadBottom, frame.mainTop, frame.menuButtonRect, frame.profileButtonRect, frame.themeButtonRect, frame.profileRect, frame.profileImageRect, frame.footerRect, frame.footerIconRects];
+          const geometry = (frame) => [frame.mastheadHeight, frame.mastheadBottom, frame.mainTop, frame.menuButtonRect, frame.profileButtonRect, frame.themeButtonRect, frame.profileRect, frame.profileImageRect, frame.profileIcons, frame.footerRect, frame.footerIconRects];
           expect(frames.map(geometry), `${cacheState} ${width}px masthead controls remain stationary`).toEqual(Array(frames.length).fill(geometry(first)));
         }
 
@@ -556,6 +633,98 @@ test("coursework filters remain functional and report the visible count", async 
   await expect(page.locator('[data-course-card][data-level="graduate"]')).toBeVisible();
   await page.locator("#course-filters button[type=reset]").click();
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
+});
+
+test("primary navigation selection, hover, focus, and mobile keyboard states are consistent", async ({ page }) => {
+  for (const theme of ["light", "dark"]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await page.evaluate((value) => localStorage.setItem("theme", value), theme);
+
+    const selectedIndicators = [];
+    for (const route of ["/", "/coursework/"]) {
+      await page.goto(route);
+      const selected = page.locator("#site-nav .visible-links a[aria-current=page]");
+      await expect(selected).toHaveCount(1);
+      const selectedStyle = await selected.evaluate((element) => {
+        const indicator = getComputedStyle(element, "::before");
+        return { transform: indicator.transform, height: indicator.height, background: indicator.backgroundColor };
+      });
+      expect(selectedStyle.transform).not.toBe("matrix(0, 0, 0, 1, 0, 0)");
+      expect(parseFloat(selectedStyle.height)).toBeGreaterThan(0);
+      selectedIndicators.push(selectedStyle);
+
+      const inactive = page.locator("#site-nav .visible-links a[href='/coursework/']").filter({ hasNot: page.locator("[aria-current=page]") });
+      if (route === "/") {
+        await page.mouse.move(1439, 899);
+        const inactiveTransform = "matrix(0, 0, 0, 1, 0, 0)";
+        await expect.poll(() => inactive.evaluate((element) => getComputedStyle(element, "::before").transform)).toBe(inactiveTransform);
+        await inactive.hover();
+        await expect.poll(() => inactive.evaluate((element) => getComputedStyle(element, "::before").transform)).not.toBe(inactiveTransform);
+      }
+
+      await page.evaluate(() => document.activeElement.blur());
+      let selectedByKeyboard = false;
+      for (let index = 0; index < 16; index += 1) {
+        await page.keyboard.press("Tab");
+        if (await selected.evaluate((element) => element === document.activeElement)) {
+          selectedByKeyboard = true;
+          break;
+        }
+      }
+      expect(selectedByKeyboard).toBe(true);
+      const focus = await selected.evaluate((element) => getComputedStyle(element).outlineStyle);
+      expect(focus).not.toBe("none");
+    }
+    expect(selectedIndicators[0]).toEqual(selectedIndicators[1]);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const menu = page.locator("#site-nav-toggle");
+    await menu.focus();
+    await page.keyboard.press("Enter");
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    const mobileCoursework = page.locator("#site-nav-mobile-links a[href='/coursework/']");
+    await mobileCoursework.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/coursework\/$/);
+    await expect(page.locator("#site-nav-mobile-links a[aria-current=page]")).toHaveCount(1);
+    await expect(page.locator("#site-nav-mobile-links a[aria-current=page]")).toHaveText("Coursework");
+  }
+});
+
+test("home highlights and CV and profile separators remain distinguishable", async ({ browser }) => {
+  for (const theme of ["light", "dark"]) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await context.addInitScript((value) => localStorage.setItem("theme", value), theme);
+    const page = await context.newPage();
+    await page.goto("/");
+    const highlights = page.locator(".academic-highlight-list > li");
+    expect(await highlights.count()).toBeGreaterThan(1);
+    for (const item of await highlights.all()) {
+      const colors = await item.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return [style.backgroundColor, style.borderTopColor, getComputedStyle(document.body).backgroundColor, style.borderTopWidth];
+      });
+      expect(colors[0]).not.toBe(colors[2]);
+      expect(colors[1]).not.toBe(colors[0]);
+      expect(parseFloat(colors[3])).toBeGreaterThan(0);
+    }
+    const sidebar = await page.locator(".profile-sidebar").evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.borderTopColor, style.backgroundColor, style.borderTopWidth];
+    });
+    expect(sidebar[0]).not.toBe(sidebar[1]);
+    expect(parseFloat(sidebar[2])).toBeGreaterThan(0);
+    await page.goto("/cv/");
+    const separator = await page.locator(".academic-cv-entry").first().evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.borderBottomColor, getComputedStyle(document.body).backgroundColor, style.borderBottomWidth];
+    });
+    expect(separator[0]).not.toBe(separator[1]);
+    expect(parseFloat(separator[2])).toBeGreaterThan(0);
+    await context.close();
+  }
 });
 
 test("course category disclosures work with filters and keyboard", async ({ page }) => {

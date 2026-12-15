@@ -1,34 +1,72 @@
-# Project Handoff
+# Phase 1–3 Implementation Handoff
 
-## Phase 1–3 implementation checkpoint
+Updated 2026-12-15. This handoff records completion of the feasible implementation work in [PHASES_1_3_IMPLEMENTATION.md](PHASES_1_3_IMPLEMENTATION.md). Changes were merged through required repository protections and deployment artifacts were verified. The user authorized in-scope sequential PR merges. Privacy, dependency-review and repository-protection safeguards were preserved.
 
-- Planning PR #22 contains the authorized plan at `e45f7cd`; its required browser check was pending when this checkpoint was written. Merge only after both required checks pass and GitHub permits it.
-- Branch `implementation/phases-1-3` starts at master `6ff20d4`. Initial scoped work changes the HIST 100ST public note, defaults instructor biographies to hidden in HTML, and changes schedule-link labels. Canonical biography and course metadata remain in source. Focused browser coverage was updated; acceptance remains unverified.
-- Local content validation, strict Jekyll build, internal-link validation, and the focused Chromium test passed. Browser binaries were installed under `/workspace/.playwright-browsers`; WebKit lacks system libraries and `sudo` is unavailable. The multi-engine focused run was interrupted while Firefox was launching. Required hosted checks and deployment verification remain outstanding.
-- Independent checkpoints: draft PR #24, branch `implementation/course-topics` (`a4a0a80`), validates optional topic lists; branch `implementation/dependency-maintenance` (`2bc783e`) proposes monthly Dependabot updates but has not been opened as a PR or hosted-tested. Neither is merged.
-- Next: check #22's required browser run and merge only after required checks succeed; update implementation branches from the resulting master without rewriting published history. Complete focused cross-browser and hosted validation before merging #23 or #24, and finish the Phase 1 acceptance matrix and remaining corrections. All other P1 items and all P2/P3 items remain unverified, and no candidate visual baseline has been approved.
+## Final implementation merges and deployment verification
 
-## Current State
+- The last implementation merge before this status update was PR #37, `e7e9d086b523132149dddbbf01db8d1fde1e228a`; Pages run `49528480120` passed site generation, publishing and post-publish artifact verification.
+- PR #31 recovery and handoff documentation merged as `7eb967bd1b0c81d4f0144b24e8e261ef02096903`; Pages run `49530680180` passed the build, publish and artifact verification jobs.
+- PR #42 tagged PDF (`eafac4a`) passed deployment verification in `49526546772`; the hosted build confirmed `Tagged: yes`. PR #44 monthly report fix (`3283b4e`) passed deployment verification in `49524604720`.
+- PR #32 monthly advisory (`c235587`) deployment `49522158955`, PR #28 navigation (`7ebb92f`) deployment `49520450154`, PR #34 (`0bbf6c1`) deployment `49517970225`, and PR #26 (`2a8926d`) deployment `49515905120` passed artifact verification.
+- Earlier verified Pages deployments: PR #30 run `49513856087`; PR #36 run `49511278750`; PR #35 run `49509099971`; PR #33 run `49502784292` (validation `49502784387`).
 
-- Latest `master`: `0c9cad0dcae9e80fffa5b80d0dcdb89c1c6c4124`; PR #20 is merged. GitHub Pages deployment run `49446868852` and validation run `49446868854` both succeeded, including Chromium, WebKit, and Firefox.
-- Current task: SITE-015, proposed palette refinement, responsive Coursework header, and homepage-title update. PR #21 is open from `site/theme-coursework-refinement`, based on latest master `0c9cad0`; the latest code fix is `ad80931`. Palette screenshots are review candidates; do not replace the approved visual baseline before user approval.
+## Merged scope
 
-## Recently Completed
+| PR | Result |
+| --- | --- |
+| #22 | Approved Phase 1–3 plan, `c06fb60` |
+| #23, #24 | Optional biography and course-topic corrections, `5ba4514`, `903f03f` |
+| #25 | Monthly grouped Dependabot proposal configuration, `0b0d375`; no automatic merges |
+| #27 | Coursework disclosures, columns and compact cards, `9d509de` |
+| #29 | Locked build inputs, `b7ab0ec` |
+| #33 | SHA-versioned assets and post-deployment verification, `d4a160e` |
+| #35 | Stable inline profile/social icons, `919fcfd` |
+| #36 | Surface separators and theme treatment, `058d7d8` |
+| #30 | Configured-origin and base-path handling, `983d373`; alternate-origin validation covered 933 internal references |
+| #26 | Redirect input validation, `2a8926d` |
+| #34 | Same-run browser-test-site artifact reuse, `0bbf6c1`; checks and deployment verification passed. Hosted total was 9m22s versus a 9m16s baseline, so no wall-time gain was demonstrated. |
+| #28 | Corrected homepage navigation state, `7ebb92f`; hosted checks and deployment verification passed |
+| #49 | Final Phase 1–3 reliability, security remediation, browser/performance/visual acceptance, `5e68899`; required checks passed. Initial Pages verifier exposed the external-asset classification bug being fixed in #51. |
+| #51 | Deployment verifier correction for third-party assets, `4772e71`; required checks and exact artifact/live Pages verification passed. Live browser smoke exposed an incorrect initial-result expectation. |
+| #52 | Deployed filter initial-count assertion correction, `ab1628c`; required checks passed. Pages artifact verification passed; live smoke then found CV can overflow into the expandable nav. |
+| #53 | Responsive CV overflow navigation assertion, `13615bf`; required checks passed, but live smoke found the menu toggle hidden at its desktop viewport. |
+| #54 | Deployed CV route smoke, merged as `2dad616`; required checks and final Pages deployment verification passed. |
+| #32 | Monthly maintenance advisory workflow, `c235587`; hosted checks, deployment and report passed |
+| #44 | Fixed monthly Ruby outdated-gem reporting, `3283b4e` |
+| #42 | Tagged CV PDF, `eafac4a`; hosted checks, PDF build and deployment passed |
+| #37 | Page-scoped MathJax loading, `e7e9d08`; hosted checks and deployment passed |
+| #31 | Site recovery and rollback documentation, `7eb967b`; hosted checks and deployment passed |
 
-- DESIGN-001 is complete in PR #17. It established semantic tokens and reusable components, a registry-backed section workflow, math-writing conventions, and a development-only showcase. Its hosted checks passed 68 browser tests across Chromium, WebKit, Firefox, and iPhone-sized WebKit.
-- STAB-002 is complete in PR #16; first-paint stability, deterministic navigation, and reduced-motion-aware user transitions passed hosted cross-browser checks.
-- ARCH-001 remains complete: `_data/academic.yml`, `_data/coursework.yml`, collection front matter, and the generated LaTeX/PDF CV workflow are the approved sources and outputs.
+## Monthly advisory results
 
-## Recently Completed Validation
+The initial master run `49522182304` checked 16 external URLs (all HTTP 200), passed content validation for 21 unique permalinks, four local PDFs, coursework statuses and synchronized CV course codes, and found two moderate npm audit issues with no high or critical issues. `bundle outdated` was initially blocked by deployment mode.
 
-- SUST-001 is complete in PR #18: `docs/SUSTAINABILITY.md` distinguishes existing support from gaps and proposes a staged maintenance plan. No services, privacy practices, security settings, or domain configuration changed.
-- SITE-013 is complete in PR #19: 15 supplied Berkeley schedule destinations were verified; Spring 2027 HISTORY 100B/HISTORY 100ST is the shared LEC 002 offering; the record retains `HIST 100ST` and all expanded details.
-- SITE-014 completed in PR #20 (`0c9cad0`); deployment and cross-browser validation passed.
-- The SITE-014 comparison found that CSS custom-property interpolation dropped quotes from the system font stack, causing the browser to fall back to Times New Roman. The approved pre-PR #17 sans-serif stack and 1.5 line-height are documented in `docs/VISUAL_BASELINE.md` with representative screenshot captures.
-- SITE-014 introduces a shared container-width panel pair for homepage and CV lead content, reserves avatar/footer icon dimensions, removes page-load entrance animations and broad transitions, and restores the exact `Special Topics in European History (CalTeach)` title.
-- Local `npm run validate:content`, `npm run check:cv`, strict production Jekyll build, `npm run validate:links` (933 references), `npm run check:js`, and 18 Chromium tests passed on the SITE-013 merged master.
-- SITE-014 strict test-config and production Jekyll builds passed. Local content validation passed (21 unique permalinks, 4 local PDFs, synchronized CV metadata); CV consistency passed; 933 internal references passed; the compiled JavaScript bundle matches source. The test now resets persistent sidebar state at each route/viewport so it is independent of prior browser storage. Hosted run `49442934954` passed build/content/link/JS/CV checks and all 76 browser checks across Chromium, WebKit, Firefox, and iPhone-sized WebKit. Local rerun was unavailable because this environment has no Playwright browser executable.
-- Before/after captures were compared at identical 390px and 1440px widths, in both themes and sidebar states, for the homepage and CV. Captures are review artifacts; no visual screenshot comparison dependency was added.
-- SITE-015 local checks passed: strict production and styleguide Jekyll builds; content/course synchronization (21 unique permalinks, 4 PDFs); CV generation/artifact consistency; 933 internal references; compiled JavaScript consistency; and all 20 Chromium browser tests. Axe WCAG 2.2 AA checks passed on primary pages in both themes. Responsive/theme screenshots are in `docs/visual-candidates/SITE-015/`, with the comparison documented in `docs/THEME_PALETTE_PROPOSAL.md`.
-- Hosted run `49455136106` passed its build job and 79/80 browser checks; iPhone-sized WebKit found the Talks 2025 year heading at 4.37:1 on the light canvas. The heading now uses the full-opacity shared muted-text token in commit `ad80931`. Strict production build and the focused local Chromium WCAG check pass; rerun hosted checks after this update.
-- Local Firefox/WebKit remain unavailable because browser system libraries cannot be installed in this environment. The palette remains unapproved, and no live deployment is expected before review and merge.
+After PR #44, run `49524637766` succeeded and uploaded `monthly-maintenance-report` (artifact ID `16871086104`, 2,968 bytes). Its `bundler-outdated.txt` contains a populated current/latest gem table. During final acceptance, branch workflow run `49579745486` also succeeded with the full 60-link limit configured; the source inventory yielded 17 external URLs. It uploaded `monthly-maintenance-report` (artifact ID `16899547927`, 4,513 bytes) with exact tool reports and status classifications. The advisory is informational; dependencies are not updated automatically. Repository security alerts still depend on settings/access.
+
+## Deployed MathJax request and payload check
+
+Before PR #37, on master `c235587`, homepage, portfolio and CV each requested MathJax. Their HTML sizes were 20,149, 19,256 and 23,268 bytes. The MathJax 4.0.0 script measured 961,702 bytes and the shared main JavaScript bundle 103,977 bytes (identity encoding).
+
+After PR #37 deployed, `https://l0gicia.github.io/`, `/portfolio/` and `/cv/` all returned HTTP 200. Their HTML measured 19,640, 18,747 and 23,310 bytes. Homepage and portfolio no longer request MathJax; CV still requests it for TeX. The shared main JavaScript bundle remains 103,977 bytes. The MathJax script remains 961,702 bytes and is loaded only on opted-in pages. GA4 and local-storage/cookie behavior were not changed.
+
+## Access-limited inspection at the original implementation checkpoint
+
+At the original implementation checkpoint, repository security-alert/settings API reads returned 403 `Resource not accessible by integration`. An owner with repository settings access must inspect whether security alerts and security updates are enabled; no setting was changed. This was an owner-only inspection, not a claim that security review was comprehensive.
+
+Dependabot PRs were proposals outside the original implementation sequence; #39 previously failed. The current open set and recommendations are recorded in the final-acceptance checkpoint below. Do not merge them automatically.
+
+Hosted CI supplies Firefox and WebKit verification because local system libraries are unavailable. Local Chromium is available. Real iPhone hardware and screen-reader operation have not been tested; tagged structure presence does not establish screen-reader reading order or universal math accessibility. MathJax remains a jsDelivr dependency on opted-in pages; the styleguide fixture uses pinned local MathJax/font packages. Visual screenshots remain review candidates, not pixel-diff gates.
+
+## Final-acceptance continuation checkpoint
+
+On 2026-12-15, planning PR #47 (`b8c4d0f`) passed both required checks in run `49564229051` and merged as `9aada41`. Documentation PR #48 (`33f9f3c`) passed both required checks in run `49566978066`, merged as `37a1258`, and deployment run `49569280223` completed build, publication and artifact verification successfully. The active specification is `docs/PHASES_1_3_FINAL_ACCEPTANCE.md`; original requirements remain in `docs/PHASES_1_3_IMPLEMENTATION.md`.
+
+PR #49 merged as `5e68899e357c3ccf501a974e16efe246005619ce` after required checks passed on exact head `066206dbeec7b52ffb1874a00d62f7a0d49982bf` in run #49587326902. Manual run #49588952327 passed, retaining 60 candidate screenshots (artifact #16904881484) and performance report (#16903487156). PR #51 (`4772e71`), PR #52 (`ab1628c`), and PR #53 (`13615bf`) each passed required checks and merged through normal protections. The first two Pages live-smoke runs exposed test expectation issues after exact artifact verification passed. PR #54 merged as `2dad616823e9fb1a69eed3d3d5dbad9c26d6b959` after all required checks passed on exact head `8fbe4712aded96678fee1d9cacc1c344d1f261f0` in run #49604912846. Final Pages run #49606375432 passed site generation, publication, exact artifact/live route, alias, asset, SHA, PDF, base-path and fixture checks; live Chromium navigation/filter/CV smoke passed (1 test, 2.4 seconds). The task matrix records all original P1/P2/P3 items and F1–F8. Owner-only repository alert/settings review remains inaccessible to the integration (previous 403); owner visual approval, physical iPhone/VoiceOver and other assistive-technology review, and an independent owner backup remain explicitly pending. Routine Dependabot proposals #38/#41/#43/#45 remain unmerged for separate review. No Phase 4 work was added. Local visual tests could not run because the workspace lacks the pinned Playwright Chromium executable; hosted Chromium visual and cross-browser checks passed. The performance report's cross-host transfer-byte difference is documented as non-comparable because the candidate used uncompressed local HTTP and deployed Pages compresses assets.
+
+Earlier failed and corrected diagnostic runs above remain useful history. Final protected checks passed in #49587326902: 7m13s total wall time (quality 1m56s, Chromium 2m15s, Firefox 2m33s, WebKit 5m00s, aggregate 7s). Manual acceptance run #49588952327 passed in 7m36s; it captured 60 candidate states and uploaded visual artifact #16904881484 (15,190,760 bytes) plus performance artifact #16903487156 (3,853 bytes). The focused smoke browser tests took 9.2s (3 passed); build steps for production, styleguide and browser site took 3.496s, 2.347s and 2.434s. The lab compared deployed Pages with a local uncompressed candidate: candidate LCP medians were lower, while transfer bytes are incomparable across compression/hosting contexts; report this limitation and avoid treating cross-host byte deltas as a regression. The 60 images are technical candidates only, not personal visual approval. Branch monthly-maintenance run #49579745486 passed and uploaded the 17-URL detailed report noted above.
+
+Master lockfile audit after PR #49: 0 npm findings following removal of `jslint@0.12.1`, an unreferenced development utility whose transitive `glob` dependency produced two moderate findings and no safe npm fix. Reproducing the pre-initiative lockfile identifies GHSA-c6wh-w8c3-cv3g (“Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces”, affected range `<=14.0.5`, CVSS 0); `jslint` was a development-only edge with no shipped production path. `npm view` reports the removed utility’s license as BSD-3-Clause. `npm run check:js` passes. This scoped npm result is not comprehensive security clearance.
+
+Open proposals at this checkpoint: #38 PyYAML `6.0.3→6.0.4` patch (both required checks passed on an older base; do not merge under this task); #41 connection_pool `2.5.0→3.0.3` major API change (older checks passed, compatibility/build review required); #43 eight major GitHub Actions updates (older checks passed but Pages artifact/deploy/post-deploy compatibility is unverified); #45 grouped npm update failed `Build, content, links, and bundle` and skipped browser regression. They are recommendations for separate human review, not initiative merges.
+
+Owner-only repository security-alert/security-update setting inspection remains blocked by the previously observed GitHub integration 403. Candidate visual approval, physical iPhone/VoiceOver and other assistive-technology review remain owner-pending. No independent owner backup has been created or claimed. These do not block independent implementation tasks.

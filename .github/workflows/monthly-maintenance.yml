@@ -1,0 +1,67 @@
+name: Monthly maintenance advisory
+on:
+  schedule:
+    - cron: '17 12 1 * *'
+  workflow_dispatch:
+    inputs:
+      external_link_limit:
+        description: Maximum advisory links to check in this run (1–60)
+        required: false
+        type: number
+        default: 60
+permissions:
+  contents: read
+jobs:
+  advisory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-cv.txt
+      - name: Academic metadata review
+        run: |
+          mkdir -p maintenance-artifacts
+          if npm run validate:content > maintenance-artifacts/content.txt 2>&1; then
+            echo 0 > maintenance-artifacts/content.exit-code
+          else
+            code=$?
+            echo "$code" > maintenance-artifacts/content.exit-code
+          fi
+      - name: External links and term review
+        run: |
+          if python scripts/monthly_advisory.py --limit "${{ inputs.external_link_limit || 60 }}"; then
+            echo 0 > maintenance-artifacts/external-advisory.exit-code
+          else
+            code=$?
+            echo "$code" > maintenance-artifacts/external-advisory.exit-code
+          fi
+      - name: Dependency advisory information
+        if: always()
+        run: |
+          if npm audit --json > maintenance-artifacts/npm-audit.json 2> maintenance-artifacts/npm-audit.stderr; then echo 0 > maintenance-artifacts/npm-audit.exit-code; else code=$?; echo "$code" > maintenance-artifacts/npm-audit.exit-code; fi
+          if npm outdated --json > maintenance-artifacts/npm-outdated.json 2> maintenance-artifacts/npm-outdated.stderr; then echo 0 > maintenance-artifacts/npm-outdated.exit-code; else code=$?; echo "$code" > maintenance-artifacts/npm-outdated.exit-code; fi
+          if python -m pip list --outdated --format=json > maintenance-artifacts/python-outdated.json 2> maintenance-artifacts/python-outdated.stderr; then echo 0 > maintenance-artifacts/python-outdated.exit-code; else code=$?; echo "$code" > maintenance-artifacts/python-outdated.exit-code; fi
+          if ! bundle config unset deployment --local > maintenance-artifacts/bundler-config.txt 2>&1; then echo 'Could not clear local deployment mode; Bundler outdated output may be incomplete.' >> maintenance-artifacts/bundler-config.txt; fi
+          if bundle outdated > maintenance-artifacts/bundler-outdated.txt 2>&1; then echo 0 > maintenance-artifacts/bundler-outdated.exit-code; else code=$?; echo "$code" > maintenance-artifacts/bundler-outdated.exit-code; fi
+      - name: Summarize
+        if: always()
+        run: |
+          python3 scripts/summarize_maintenance.py --directory maintenance-artifacts >> "$GITHUB_STEP_SUMMARY"
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+          echo 'GitHub security alerts depend on repository settings and access. Review the attached reports; no academic facts or dependencies are changed automatically.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monthly-maintenance-report
+          path: maintenance-artifacts/
+          retention-days: 14

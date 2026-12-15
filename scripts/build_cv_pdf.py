@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from html.parser import HTMLParser
 import re
 import shutil
 import subprocess
@@ -15,6 +16,39 @@ ROOT = Path(__file__).resolve().parents[1]
 def pdf_text(path: Path) -> str:
     result = subprocess.run(["pdftotext", "-layout", str(path), "-"], check=True, capture_output=True, text=True)
     return re.sub(r"\s+", " ", result.stdout).strip()
+
+
+def is_tagged_pdf(path: Path) -> bool:
+    result = subprocess.run(["pdfinfo", str(path)], check=True, capture_output=True, text=True)
+    return re.search(r"^Tagged:\s+yes\s*$", result.stdout, flags=re.MULTILINE) is not None
+
+
+class PdfAnchors(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.targets = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            target = dict(attrs).get("href")
+            if target:
+                self.targets.add(target)
+
+
+def check_pdf_structure(path: Path, tex: str) -> None:
+    text = pdf_text(path)
+    headings = re.findall(r"\\section\{([^}]+)\}", tex)
+    positions = [text.find(heading) for heading in headings]
+    if not headings or any(position < 0 for position in positions) or positions != sorted(positions):
+        raise SystemExit("PDF text extraction does not preserve all CV section headings in source order")
+
+    xml = subprocess.run(["pdftohtml", "-xml", "-i", "-stdout", str(path)], check=True, capture_output=True, text=True).stdout
+    anchors = PdfAnchors()
+    anchors.feed(xml)
+    source_targets = set(re.findall(r"\\href\{\\detokenize\{([^}]+)\}\}", tex))
+    missing = source_targets - anchors.targets
+    if missing:
+        raise SystemExit(f"Generated PDF is missing {len(missing)} hyperlink annotation(s) from files/cv.tex")
 
 
 def main() -> int:
@@ -35,6 +69,10 @@ def main() -> int:
         generated = temp / "cv.pdf"
         if not generated.exists():
             raise SystemExit("LaTeX did not produce a PDF")
+        if not is_tagged_pdf(generated):
+            raise SystemExit("Generated CV PDF is not tagged")
+        source_tex = (ROOT / "files/cv.tex").read_text(encoding="utf-8")
+        check_pdf_structure(generated, source_tex)
         if args.write:
             shutil.copy2(generated, target)
             print("Recompiled files/cv.pdf from generated LaTeX.")

@@ -193,6 +193,17 @@ body:hover .visually-hidden button {
   margin-right: 0.5em;
 }
 
+.profile-social-icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  padding: 0;
+  margin-right: 0.5em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  flex: none;
+}
+
 /* social icons*/
 
 .social-icons {

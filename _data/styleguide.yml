@@ -36,3 +36,32 @@ long_records:
     url: /__dev/style-guide/
     record_type: "Long Fixture"
     summary: "A deliberately long synthetic description used to inspect wrapping and visual density across breakpoints. This content has no academic meaning and does not describe a real person, paper, talk, course, or achievement."
+minimal_records:
+  - title: "Synthetic minimal metadata"
+    url: /__dev/style-guide/
+many_records:
+  - title: "Synthetic many-record entry 01"
+    url: /__dev/style-guide/
+  - title: "Synthetic many-record entry 02"
+    url: /__dev/style-guide/
+    summary: "One short description."
+  - title: "Synthetic many-record entry 03"
+    url: /__dev/style-guide/
+    record_type: "Fixture"
+  - title: "Synthetic many-record entry 04"
+    url: /__dev/style-guide/
+    tags: [synthetic]
+  - title: "Synthetic many-record entry 05"
+    url: /__dev/style-guide/
+    resources:
+      - label: "Primary example resource"
+        url: /__dev/style-guide/
+      - label: "Secondary example resource"
+        url: /__dev/style-guide/
+  - title: "Synthetic many-record entry 06"
+    url: /__dev/style-guide/
+    summary: "A second short description."
+  - title: "Synthetic many-record entry 07"
+    url: /__dev/style-guide/
+  - title: "Synthetic many-record entry 08"
+    url: /__dev/style-guide/
