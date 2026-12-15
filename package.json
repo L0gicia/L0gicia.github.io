@@ -51,6 +51,7 @@
     "test:all": "PLAYWRIGHT_SITE_DIR=_site-browser playwright test",
     "test:live": "playwright test --config playwright.deployment.config.js",
     "test:performance": "node scripts/measure_performance.js",
+    "test:visual": "playwright test --config playwright.visual.config.js",
     "capture:review": "node scripts/capture_review_matrix.js",
     "validate:full": "bash scripts/validate_full.sh",
     "verify:live": "bash scripts/verify_live.sh",

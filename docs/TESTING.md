@@ -36,3 +36,5 @@ The smoke, performance and capture tiers have not been assigned guaranteed durat
 ## Environment limitations and evidence rules
 
 A Cloud workspace may lack Ruby/Bundler, TeX or browser system libraries. In such a workspace, record the exact unavailable tool and use the protected hosted checks for WebKit and Firefox; do not imply a local build passed or omit an engine. Separate local, hosted and live results. Preserve failures and distinguish failed, skipped, unrun and advisory checks. Never update candidate or historical screenshots automatically to clear a diff.
+
+The pinned `npm run test:visual` suite verifies the Chromium pixel comparator with a deterministic labeled fixture and proves an intentionally changed fixture is detected. It does not compare live-site pages. Site screenshots are generated as a separate unapproved review matrix; do not describe them as owner-approved baselines.
