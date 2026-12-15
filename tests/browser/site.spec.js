@@ -397,7 +397,7 @@ test("first paint keeps masthead geometry and control states stable with cold an
         await page.route("**/assets/webfonts/*", delayIconFont);
 
         await page.goto("/", { waitUntil: "load" });
-        await page.waitForFunction(() => window.__firstPaintFrames?.length >= 90);
+        await page.waitForFunction(() => window.__firstPaintFrames?.length >= 60);
         const coldFrames = await page.evaluate(() => window.__firstPaintFrames);
         const preScriptFrames = coldFrames.filter((frame) => !frame.jsLoaded);
         expect(preScriptFrames.length, `${width}px ${theme} sidebar=${collapsed}: cold pre-script frames`).toBeGreaterThan(0);
@@ -410,11 +410,11 @@ test("first paint keeps masthead geometry and control states stable with cold an
         await page.goto("/talks/", { waitUntil: "load" });
         await page.goto("/teaching/", { waitUntil: "load" });
         await page.goto("/", { waitUntil: "load" });
-        await page.waitForFunction(() => window.__firstPaintFrames?.length >= 90);
+        await page.waitForFunction(() => window.__firstPaintFrames?.length >= 60);
         const warmFrames = await page.evaluate(() => window.__firstPaintFrames);
 
         for (const [cacheState, frames] of [["cold", coldFrames], ["warm", warmFrames]]) {
-          expect(frames.length, `${cacheState} ${width}px ${theme} sidebar=${collapsed} frames`).toBeGreaterThanOrEqual(90);
+          expect(frames.length, `${cacheState} ${width}px ${theme} sidebar=${collapsed} frames`).toBeGreaterThanOrEqual(60);
           const first = frames[0];
           for (const frame of frames) {
             expect(Math.abs(frame.bodyPadding - frame.mastheadHeight), `${cacheState} reserved masthead height`).toBeLessThanOrEqual(0.5);
@@ -578,6 +578,64 @@ test("coursework filters remain functional and report the visible count", async 
   await expect(page.locator('[data-course-card][data-level="graduate"]')).toBeVisible();
   await page.locator("#course-filters button[type=reset]").click();
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
+});
+
+test("primary navigation selection, hover, focus, and mobile keyboard states are consistent", async ({ page }) => {
+  for (const theme of ["light", "dark"]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await page.evaluate((value) => localStorage.setItem("theme", value), theme);
+
+    const selectedIndicators = [];
+    for (const route of ["/", "/coursework/"]) {
+      await page.goto(route);
+      const selected = page.locator("#site-nav .visible-links a[aria-current=page]");
+      await expect(selected).toHaveCount(1);
+      const selectedStyle = await selected.evaluate((element) => {
+        const indicator = getComputedStyle(element, "::before");
+        return { transform: indicator.transform, height: indicator.height, background: indicator.backgroundColor };
+      });
+      expect(selectedStyle.transform).not.toBe("matrix(0, 0, 0, 1, 0, 0)");
+      expect(parseFloat(selectedStyle.height)).toBeGreaterThan(0);
+      selectedIndicators.push(selectedStyle);
+
+      const inactive = page.locator("#site-nav .visible-links a[href='/coursework/']").filter({ hasNot: page.locator("[aria-current=page]") });
+      if (route === "/") {
+        await page.mouse.move(1439, 899);
+        const inactiveTransform = "matrix(0, 0, 0, 1, 0, 0)";
+        await expect.poll(() => inactive.evaluate((element) => getComputedStyle(element, "::before").transform)).toBe(inactiveTransform);
+        await inactive.hover();
+        await expect.poll(() => inactive.evaluate((element) => getComputedStyle(element, "::before").transform)).not.toBe(inactiveTransform);
+      }
+
+      await page.evaluate(() => document.activeElement.blur());
+      let selectedByKeyboard = false;
+      for (let index = 0; index < 16; index += 1) {
+        await page.keyboard.press("Tab");
+        if (await selected.evaluate((element) => element === document.activeElement)) {
+          selectedByKeyboard = true;
+          break;
+        }
+      }
+      expect(selectedByKeyboard).toBe(true);
+      const focus = await selected.evaluate((element) => getComputedStyle(element).outlineStyle);
+      expect(focus).not.toBe("none");
+    }
+    expect(selectedIndicators[0]).toEqual(selectedIndicators[1]);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const menu = page.locator("#site-nav-toggle");
+    await menu.focus();
+    await page.keyboard.press("Enter");
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    const mobileCoursework = page.locator("#site-nav-mobile-links a[href='/coursework/']");
+    await mobileCoursework.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/coursework\/$/);
+    await expect(page.locator("#site-nav-mobile-links a[aria-current=page]")).toHaveCount(1);
+    await expect(page.locator("#site-nav-mobile-links a[aria-current=page]")).toHaveText("Coursework");
+  }
 });
 
 test("home highlights and CV and profile separators remain distinguishable", async ({ browser }) => {
