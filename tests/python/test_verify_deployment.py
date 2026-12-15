@@ -100,6 +100,16 @@ class DeploymentVerificationTests(unittest.TestCase):
     def test_same_run_html_routes_assets_alias_and_pdf_pass_with_base_path(self):
         self.assertEqual([], self.verify_fixture())
 
+    def test_static_html_without_canonical_metadata_is_still_compared_exactly(self):
+        self.fixture.manifest["routes"].append("/talkmap/map.html")
+        static = self.fixture.root / "talkmap/map.html"
+        static.parent.mkdir(parents=True)
+        static.write_bytes(b"<html><head><title>static map</title></head><body>map</body></html>")
+        self.fixture.live[BASE + "/talkmap/map.html"] = static.read_bytes()
+        self.assertEqual([], self.verify_fixture())
+        self.fixture.live[BASE + "/talkmap/map.html"] += b"stale"
+        self.assertTrue(any("deployed HTML bytes differ" in value for value in self.verify_fixture()))
+
     def test_altered_academic_html_fails_exact_artifact_comparison(self):
         self.fixture.live[BASE + "/portfolio/record/"] = b"stale content"
         self.assertTrue(any("deployed HTML bytes differ" in value for value in self.verify_fixture()))

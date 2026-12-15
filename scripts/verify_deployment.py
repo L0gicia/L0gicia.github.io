@@ -92,7 +92,10 @@ def verify(root: Path, origin: str, sha: str, fetcher=fetch, source_root: Path |
             actual_bytes = fetcher(deployed_url(route))
             expected = parse(expected_bytes)
             actual = parse(actual_bytes)
-            if not expected.canonical or expected.canonical != actual.canonical:
+            # Tracked static HTML may predate the canonical metadata emitted
+            # by Jekyll. Keep equality strict whenever either copy has it;
+            # byte-for-byte comparison below still covers every route.
+            if (expected.canonical or actual.canonical) and expected.canonical != actual.canonical:
                 errors.append(f"{route}: canonical target differs from artifact")
             if expected.refresh != actual.refresh:
                 errors.append(f"{route}: redirect target differs from artifact")
