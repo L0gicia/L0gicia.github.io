@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
 const fixture = require("../tests/visual/stable-component-fixture");
+const harnessFixture = require("../tests/visual/snapshot-fixture");
 
 const baseURL = process.env.VISUAL_REFERENCE_URL || "https://l0gicia.github.io/";
 const expectedSHA = process.env.VISUAL_REFERENCE_SHA;
@@ -23,7 +24,7 @@ async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch();
   try {
-    const context = await browser.newContext({ ignoreHTTPSErrors: true });
+    const context = await browser.newContext({ ignoreHTTPSErrors: true, deviceScaleFactor: 1 });
     await context.route("**/*", (route) => {
       const url = new URL(route.request().url());
       if (url.protocol.startsWith("http") && url.origin !== new URL(baseURL).origin) return route.abort();
@@ -44,13 +45,19 @@ async function main() {
       const fileName = `stable-components-${state.width}-${state.theme}-sidebar-${state.sidebar}--${process.platform}.png`;
       await page.locator("#stable-academic-components").screenshot({ path: path.join(outputDir, fileName), animations: "disabled" });
     }
+    await page.setViewportSize({ width: 96, height: 80 });
+    await page.setContent(harnessFixture.markup, { waitUntil: "load" });
+    const parsedHarnessName = path.parse(harnessFixture.screenshotName);
+    const harnessFileName = `${parsedHarnessName.name}--${process.platform}${parsedHarnessName.ext}`;
+    await page.screenshot({ path: path.join(outputDir, harnessFileName), animations: "disabled" });
     const manifest = {
       source: baseURL,
       deployedCommit: referenceAssetVersion,
       capturedAt: new Date().toISOString(),
       browser: `Playwright Chromium ${browser.version()}`,
-      snapshotCount: states.length,
-      scope: "Stable synthetic academic components with deployed CSS; real-page text and record growth are validated separately.",
+      componentSnapshotCount: states.length,
+      harnessSnapshot: harnessFileName,
+      scope: "Stable synthetic academic components with deployed CSS plus the standalone visual-test harness control; real-page text and record growth are validated separately.",
       note: "Ephemeral same-run reference tied to the exact protected-branch base commit. It is not an owner-approved personal visual baseline."
     };
     fs.writeFileSync(path.join(outputDir, "reference-manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
