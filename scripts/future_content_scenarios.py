@@ -29,6 +29,11 @@ def front_matter(meta: dict, body: str = "") -> str:
 
 def exercise(root: Path, keep: bool = False) -> None:
     shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "node_modules", ".bundle", "_site*", "test-results", "__pycache__"), dirs_exist_ok=True)
+    if os.environ.get("RUN_SYNTHETIC_BROWSER") == "1":
+        dependencies = ROOT / "node_modules"
+        if not dependencies.is_dir():
+            raise RuntimeError("hosted browser scenario expects npm ci to install Playwright in the checkout")
+        (root / "node_modules").symlink_to(dependencies, target_is_directory=True)
     registry_path = root / "_data/academic_sections.yml"
     registry = yaml.safe_load(registry_path.read_text())
     section_definitions = [
@@ -41,7 +46,10 @@ def exercise(root: Path, keep: bool = False) -> None:
     for offset, (section_id, route, title, presentation) in enumerate(section_definitions, start=6):
         section = next(item for item in registry if item["id"] == section_id)
         section.update(active=True, nav_order=offset, home=False)
-        (root / "_pages" / f"{section_id}.md").write_text(front_matter({"layout": "single", "title": title, "permalink": route, "section_id": section_id}, "{% include academic/section.html section_id=page.section_id %}\n"))
+        page_data = {"layout": "single", "title": title, "permalink": route, "section_id": section_id}
+        if section_id == "mathematical-notes":
+            page_data["navigation_label"] = "Synthetic Mathematical Notes and Extended Research Resources"
+        (root / "_pages" / f"{section_id}.md").write_text(front_matter(page_data, "{% include academic/section.html section_id=page.section_id %}\n"))
     registry_path.write_text(yaml.safe_dump(registry, sort_keys=False, allow_unicode=True))
 
     # Retain the source-PDF inventory while adding only an isolated fixture.

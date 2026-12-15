@@ -78,6 +78,24 @@ class SourceManifestTests(unittest.TestCase):
         _, errors = build_manifest(self.root)
         self.assertTrue(any("conflicts" in error and "/old-work/" in error for error in errors), errors)
 
+    def test_extensionless_redirects_match_plugin_html_output(self):
+        (self.root / "_pages/home.md").write_text(
+            "---\ntitle: Home\npermalink: /\nredirect_from: [/resume, /resume-json, /legacy/]\n---\n",
+            encoding="utf-8",
+        )
+        manifest, errors = build_manifest(self.root)
+        self.assertEqual(errors, [])
+        self.assertIn("/resume.html", manifest["redirect_routes"])
+        self.assertIn("/resume-json.html", manifest["redirect_routes"])
+        self.assertIn("/legacy/", manifest["redirect_routes"])
+
+    def test_tracked_generated_static_html_is_in_exact_route_inventory(self):
+        (self.root / "talkmap").mkdir()
+        (self.root / "talkmap/map.html").write_text("<!doctype html>", encoding="utf-8")
+        manifest, errors = build_manifest(self.root)
+        self.assertEqual(errors, [])
+        self.assertIn("/talkmap/map.html", manifest["routes"])
+
 
 if __name__ == "__main__":
     unittest.main()

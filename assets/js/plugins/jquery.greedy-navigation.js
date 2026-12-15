@@ -10,8 +10,12 @@
   var $mobileLinks = $('#site-nav-mobile-links');
   var menuLayout = window.matchMedia('(max-width: 1200px)');
 
+  function compactLayout() {
+    return menuLayout.matches || $('#site-nav').hasClass('greedy-nav--compact');
+  }
+
   function setMenuOpen(open) {
-    var expanded = menuLayout.matches && open;
+    var expanded = compactLayout() && open;
     $mobileLinks.toggleClass('hidden', !expanded);
     $mobileLinks.attr('aria-hidden', String(!expanded));
     $button.toggleClass('close', expanded);

@@ -18,6 +18,7 @@ except ImportError:
 
 
 SOURCE_DIRECTORIES = ("_pages", "_portfolio", "_talks", "_teaching", "_academic_records", "_posts")
+STATIC_HTML_ROUTES = ("/talkmap/map.html",)
 
 
 def normalize_route(value: str) -> str:
@@ -26,6 +27,16 @@ def normalize_route(value: str) -> str:
         route = "/" + route
     if route != "/" and not route.endswith("/") and not route.lower().endswith(".html"):
         route += "/"
+    return route
+
+
+def normalize_alias(value: str) -> str:
+    """Match jekyll-redirect-from's output for extensionless aliases."""
+    route = value.strip()
+    if not route.startswith("/"):
+        route = "/" + route
+    if not route.endswith("/") and not route.lower().endswith(".html") and not Path(route).suffix:
+        route += ".html"
     return route
 
 
@@ -66,11 +77,19 @@ def build_manifest(root: Path) -> tuple[dict, list[str]]:
                 if not isinstance(alias, str) or not alias.strip():
                     errors.append(f"{relative}: redirect alias must be a non-empty path")
                     continue
-                normalized = normalize_route(alias)
+                normalized = normalize_alias(alias)
                 if normalized in routes:
                     errors.append(f"{relative}: redirect {normalized} conflicts with {routes[normalized]}")
                 else:
                     routes[normalized] = f"redirect from {relative}"
+
+    for static_route in STATIC_HTML_ROUTES:
+        if not (root / static_route.lstrip("/")).is_file():
+            continue
+        if static_route in routes:
+            errors.append(f"{static_route}: static generated route conflicts with {routes[static_route]}")
+        else:
+            routes[static_route] = "tracked generated static HTML"
 
     data_dir = root / "_data"
     try:

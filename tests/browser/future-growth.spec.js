@@ -5,9 +5,24 @@ const manifest = require("./site-manifest");
 
 test("isolated future sections, course lifecycle, and selected records render through browser UI", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("#site-nav")).toHaveClass(/greedy-nav--compact/);
+  for (const width of [320, 375, 768, 1200, 1201, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const menu = page.locator("#site-nav-toggle");
+    await expect(menu).toBeVisible();
+    await menu.click();
+    for (const route of manifest.navigation_routes) {
+      await expect(page.locator(`#site-nav-mobile-links a[href='${route}']`)).toBeVisible();
+    }
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+  }
   for (const route of ["/publications/", "/mathematical-notes/", "/teaching-resources/", "/software/", "/awards-honors/"]) {
     expect(manifest.navigation_routes).toContain(route);
-    await expect(page.locator(`#site-nav a[href='${route}']`)).toHaveCount(1);
+    await expect(page.locator(`#site-nav-mobile-links a[href='${route}']`)).toHaveCount(1);
     await page.goto(route);
     await expect(page.locator("main")).toContainText("Synthetic");
     if (["/publications/", "/mathematical-notes/"].includes(route)) await expect(page.locator("main")).toContainText("Synthetic Evolving Work");
@@ -42,5 +57,13 @@ test("no-JavaScript future coursework and generated routes retain all content", 
   await expect(page.locator('[data-course-card]').filter({ hasText: "FUTURE 501A" })).toHaveCount(3);
   await page.goto(new URL("/publications/", baseURL).toString());
   await expect(page.locator("main")).toContainText("Synthetic Evolving Work");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(new URL("/mathematical-notes/", baseURL).toString());
+  const fallback = page.locator("#site-nav-fallback");
+  await expect(fallback).toBeVisible();
+  await fallback.locator("summary").click();
+  for (const route of manifest.navigation_routes) {
+    await expect(fallback.locator(`a[href='${route}']`)).toBeVisible();
+  }
   await context.close();
 });
