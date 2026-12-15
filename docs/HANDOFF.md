@@ -4,7 +4,8 @@ Updated 2026-12-15. The complete authorized plan is [PHASES_1_3_IMPLEMENTATION.m
 
 ## Current master and deployments
 
-- `master` is `0bbf6c18ba196b69c2702d0895cf25cff7a27371` (PR #34). Pages run `49517970225` completed site generation, publishing and “Verify published site against artifact”. PR #26 redirect validation is also merged (`2a8926d`), deployed and verified in run `49515905120`.
+- `master` is `c23558715bfea36e082a51481b7ab11541ad42b1` (PR #32). Pages deployment `49522158955` and monthly advisory run `49522182304` are both in progress.
+- PR #28 navigation (`7ebb92f`) passed hosted checks and deployment run `49520450154`, including post-publish artifact verification. PR #34 (`0bbf6c1`) passed checks and deployment verification in `49517970225`. PR #26 (`2a8926d`) deployment verification passed in `49515905120`.
 - Earlier verified Pages deployments: PR #30 run `49513856087`; PR #36 run `49511278750`; PR #35 run `49509099971`; PR #33 run `49502784292` (validation `49502784387`).
 
 ## Merged scope
@@ -22,16 +23,16 @@ Updated 2026-12-15. The complete authorized plan is [PHASES_1_3_IMPLEMENTATION.m
 | #30 | Configured-origin and base-path handling, `983d373`; alternate-origin validation covered 933 internal references |
 | #26 | Redirect input validation, `2a8926d`; deployment verification passed |
 | #34 | Same-run browser-test-site artifact reuse, `0bbf6c1`; checks and deployment verification passed. Hosted total was 9m22s versus a 9m16s baseline, so no wall-time gain was demonstrated. |
+| #28 | Corrected homepage navigation state, `7ebb92f`; hosted checks and deployment verification passed. |
+| #32 | Monthly maintenance advisory workflow, `c235587`; hosted checks passed. Workflow report artifact and deployment are pending verification. |
 
 ## Open implementation PRs and current checks
 
 | PR | Latest checkpoint | Next action |
 | --- | --- | --- |
-| #28 navigation | Head `e74d4ce`, current after #34. Run `49518761945` build passed and browser regression is in progress. The assertion and sample window now agree at 60 frames; earlier head `d0f78c3` passed browser checks. | Wait for refreshed browser result, then merge under protection and verify deployment. |
-| #37 page-scoped MathJax | Head `833697b`, current after #34. Run `49518702181` build passed and browser regression is in progress. Previous hosted run `49514652312` failed because jsDelivr was blocked in every hosted browser. Test now uses pinned MathJax 4.0.0 and matching NewCM font package as local-only fixtures for the opt-in render pass; the blocked-CDN fallback still runs first. Local targeted Chromium test passed in 4.3s. | Verify refreshed hosted Chromium, WebKit and Firefox results; update to latest master after merges, then merge/deploy and measure deployed route requests. |
-| #32 monthly advisory | Head `4c9d3e1`, current after #34. Run `49518779564` is in progress. Draft was marked ready. | Complete checks, merge under protection, manually run the advisory from master, and inspect its report artifact. |
-| #42 tagged CV PDF | Head `f816d25`, current after #34 and includes the accepted first-paint threshold correction from #28. Run `49518995014` is in progress. Its earlier build verified `Tagged: yes`; its earlier browser run had one cold first-paint assertion failure. | Complete refreshed hosted checks, update to latest master after merges, then merge/deploy and verify the PDF artifact. Normalized text/layout were preserved in earlier comparisons; screen-reader structure/order remains untested. |
-| #31 recovery and handoff docs | Branch includes #34 and this checkpoint update; previous hosted checks passed on older base. | Refresh after remaining implementation merges, finish acceptance/deployment evidence and owner-only limits, rerun checks, then merge. |
+| #37 page-scoped MathJax | Head `6d36a5e`, includes #28 but is behind #32. Run `49520779669` build passed; browser regression is in progress. Prior run `49518702181` passed with the test update on its earlier base. Test uses pinned MathJax 4.0.0 and matching NewCM font package as local-only fixtures for the opted-in render pass; the blocked-CDN fallback still runs first. Local targeted Chromium test passed in 4.3s. | Wait for result, refresh through current master, rerun required checks, then merge/deploy and measure actual route requests. |
+| #42 tagged CV PDF | Head `5636814`, includes #28 but is behind #32. Run `49520797673` build passed; browser regression is in progress. Prior run `49518995014` passed on the previous base; an earlier build verified `Tagged: yes`. | Wait for result, refresh through current master, rerun required checks, then merge/deploy and verify the PDF artifact. Earlier normalized text/layout comparisons passed; screen-reader structure/order remains untested. |
+| #31 recovery and handoff docs | Branch includes #32 and this checkpoint update; its checks passed on head `e9c2810` before the latest handoff refresh. | Update this handoff with final evidence and current owner/device limits, refresh/check against latest master, then merge. |
 
 ## Preserved safeguards and remaining limits
 
@@ -43,8 +44,7 @@ Updated 2026-12-15. The complete authorized plan is [PHASES_1_3_IMPLEMENTATION.m
 
 ## Next steps
 
-1. Finish refreshed checks on #28, #32, #37 and #42. Because protections require a current base, update and rerun eligible branches after each sequential merge; never bypass required checks.
-2. Verify each resulting Pages deployment against its artifact.
-3. Run the monthly advisory from master after #32 merges and record the report artifact.
-4. Measure deployed route payloads, update sustainability/recovery documentation and complete the plan acceptance matrix.
-5. Keep the security-settings inspection as an explicit owner-only blocker if access remains unavailable; do not mark the initiative complete while other feasible work remains.
+1. Verify the #32 Pages deployment and monthly advisory artifact.
+2. Finish #37 and #42 checks, refresh each against latest master after sequential merges, and deploy-verify each merge.
+3. Update recovery/sustainability docs with final payload measurements and workflow evidence; complete the plan acceptance matrix.
+4. Keep security-settings inspection as an explicit owner-only blocker if access remains unavailable. Do not mark the initiative complete while other feasible work remains.
