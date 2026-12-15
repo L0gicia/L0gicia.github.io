@@ -74,6 +74,7 @@ def verify(root: Path, origin: str, sha: str, fetcher=fetch, source_root: Path |
         return site_origin + base_path + (route if route.startswith("/") else "/" + route)
 
     routes = list(manifest.get("routes", []))
+    static_routes = set(manifest.get("static_routes", []))
     for route in REQUIRED_CORE_ROUTES:
         if route not in routes:
             errors.append(f"Required public route is absent from canonical sources: {route}")
@@ -92,10 +93,13 @@ def verify(root: Path, origin: str, sha: str, fetcher=fetch, source_root: Path |
             actual_bytes = fetcher(deployed_url(route))
             expected = parse(expected_bytes)
             actual = parse(actual_bytes)
-            # Tracked static HTML may predate the canonical metadata emitted
-            # by Jekyll. Keep equality strict whenever either copy has it;
-            # byte-for-byte comparison below still covers every route.
-            if (expected.canonical or actual.canonical) and expected.canonical != actual.canonical:
+            # Only explicitly inventoried tracked static HTML may omit its
+            # canonical link. Academic pages and redirect aliases must have
+            # one, and metadata must match for every route.
+            if route in static_routes:
+                if expected.canonical != actual.canonical:
+                    errors.append(f"{route}: canonical target differs from artifact")
+            elif not expected.canonical or expected.canonical != actual.canonical:
                 errors.append(f"{route}: canonical target differs from artifact")
             if expected.refresh != actual.refresh:
                 errors.append(f"{route}: redirect target differs from artifact")
@@ -238,7 +242,9 @@ def main():
             manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as error:
             parser.error(f"could not read source route manifest: {error}")
-        if not isinstance(manifest, dict) or not isinstance(manifest.get("routes"), list) or not isinstance(manifest.get("navigation_routes"), list):
+        if (not isinstance(manifest, dict) or not isinstance(manifest.get("routes"), list)
+                or not isinstance(manifest.get("navigation_routes"), list)
+                or not isinstance(manifest.get("static_routes"), list)):
             parser.error("source route manifest has an invalid shape")
     for attempt in range(args.attempts):
         errors = verify(args.artifact, args.origin, args.sha, source_manifest=manifest)

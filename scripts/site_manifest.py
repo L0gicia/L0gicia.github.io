@@ -157,6 +157,7 @@ def build_manifest(root: Path) -> tuple[dict, list[str]]:
         "routes": sorted(routes),
         "canonical_routes": sorted(route for route, source in routes.items() if not source.startswith("redirect from ")),
         "redirect_routes": sorted(route for route, source in routes.items() if source.startswith("redirect from ")),
+        "static_routes": sorted(route for route, source in routes.items() if source == "tracked generated static HTML"),
         "active_sections": sorted(active_ids),
         "coursework": {"total": counts["total"], "by_level": dict(by_level), "by_status": dict(by_status)},
     }

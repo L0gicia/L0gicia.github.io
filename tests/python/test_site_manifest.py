@@ -95,6 +95,7 @@ class SourceManifestTests(unittest.TestCase):
         manifest, errors = build_manifest(self.root)
         self.assertEqual(errors, [])
         self.assertIn("/talkmap/map.html", manifest["routes"])
+        self.assertIn("/talkmap/map.html", manifest["static_routes"])
 
 
 if __name__ == "__main__":

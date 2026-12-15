@@ -27,6 +27,7 @@ class Fixture:
         self.manifest = {
             "routes": [*FIXTURE_ROUTES, "/portfolio/record/", "/old/"],
             "navigation_routes": list(FIXTURE_ROUTES[1:6]),
+            "static_routes": [],
         }
         for route in FIXTURE_ROUTES:
             output = self.root / (route.lstrip("/") + ("index.html" if route.endswith("/") else ""))
@@ -102,6 +103,7 @@ class DeploymentVerificationTests(unittest.TestCase):
 
     def test_static_html_without_canonical_metadata_is_still_compared_exactly(self):
         self.fixture.manifest["routes"].append("/talkmap/map.html")
+        self.fixture.manifest["static_routes"].append("/talkmap/map.html")
         static = self.fixture.root / "talkmap/map.html"
         static.parent.mkdir(parents=True)
         static.write_bytes(b"<html><head><title>static map</title></head><body>map</body></html>")
@@ -109,6 +111,25 @@ class DeploymentVerificationTests(unittest.TestCase):
         self.assertEqual([], self.verify_fixture())
         self.fixture.live[BASE + "/talkmap/map.html"] += b"stale"
         self.assertTrue(any("deployed HTML bytes differ" in value for value in self.verify_fixture()))
+
+    def test_canonical_metadata_mismatch_on_static_html_fails(self):
+        self.fixture.manifest["routes"].append("/talkmap/map.html")
+        self.fixture.manifest["static_routes"].append("/talkmap/map.html")
+        static = self.fixture.root / "talkmap/map.html"
+        static.parent.mkdir(parents=True)
+        static.write_bytes(b"<html><head><title>static map</title></head><body>map</body></html>")
+        self.fixture.live[BASE + "/talkmap/map.html"] = b'<html><head><link rel="canonical" href="https://example.test/repo/talkmap/map.html"></head><body>map</body></html>'
+        errors = self.verify_fixture()
+        self.assertTrue(any("canonical target differs" in value for value in errors), errors)
+
+    def test_ordinary_page_without_canonical_metadata_fails(self):
+        home = self.fixture.root / "index.html"
+        data = home.read_text().replace(
+            f'<link rel="canonical" href="https://example.test/repo/">', "")
+        home.write_text(data)
+        self.fixture.live[BASE + "/"] = data.encode()
+        errors = self.verify_fixture()
+        self.assertTrue(any("/: canonical target differs" in value for value in errors), errors)
 
     def test_altered_academic_html_fails_exact_artifact_comparison(self):
         self.fixture.live[BASE + "/portfolio/record/"] = b"stale content"
