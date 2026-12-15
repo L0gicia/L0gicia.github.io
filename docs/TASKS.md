@@ -22,3 +22,37 @@
 | SITE-013 | Done | Add verified semester-specific coursework schedule metadata and fuller HIST 100ST details. | Supplied semester schedules and metadata verified; schedule links, details, filters, and CV selection validated. | PR #19; merge `d48a94c` | None recorded. |
 | SITE-014 | Done | Restore approved sans-serif typography, compact responsive homepage/CV lead panels, stable first paint, and the approved HIST 100ST title. | Typography and responsive panels pass the approved baseline checks; approved content is retained. | PR #20; merge `0c9cad0`; validation run `49446868854` passed | None. |
 | SITE-015 | Review | Propose clearer light/dark surface palettes; compose a compact responsive coursework header with filters; update the homepage title and curation guidance. | Theme and header changes remain token-based, accessible, responsive, and first-paint stable; filters and no-JS list remain functional; screenshots are presented for approval without replacing the approved baseline. | PR #21; initial `e685209`, contrast fix `ad80931`; branch `site/theme-coursework-refinement`; based on `0c9cad0` | Run `49455136106` failed only the iPhone-sized WebKit axe check on the Talks 2025 heading (4.37:1). Fixed with the shared muted-text token; new hosted checks pending. Palette baseline awaits user approval. |
+
+## Phase 1–3 Final Acceptance Matrix
+
+Status describes present evidence on current master; candidate visuals and owner-only review remain separate. The pre-PR #17 visual baseline is preserved. The complete acceptance specification is `docs/PHASES_1_3_FINAL_ACCEPTANCE.md`; the original requirements remain in `docs/PHASES_1_3_IMPLEMENTATION.md`.
+
+| Requirement | Current status | Evidence and remaining acceptance |
+|---|---|---|
+| P1-01 coursework header | Partial | `tests/browser/site.spec.js` width/geometry checks and hosted run #49564229051 pass; final candidate screenshot matrix pending. |
+| P1-02 stable/shared icons | Partial | Shared SVG and cold/warm first-paint coverage in `tests/browser/site.spec.js`; synthetic future-link and visual matrix evidence pending. |
+| P1-03 primary navigation states | Partial | Interaction and `aria-current` regression in `tests/browser/site.spec.js`; candidate screenshots pending. |
+| P1-04 theme-aware surfaces/separators | Partial | Computed surface and separator checks in `tests/browser/site.spec.js`; candidate screenshots/personal approval pending. |
+| P1-05 homepage title | Verified | Exact rendered title asserted in `tests/browser/site.spec.js`; canonical content validation passes. |
+| P1-06 HIST 100ST wording and hidden biography | Verified | Exact note, schedule label, retained course details, and biography omission asserted in `tests/browser/site.spec.js`; content validation passes. |
+| P1-07 official course listing label | Verified | Rendered label asserted in `tests/browser/site.spec.js`; link validation passes. |
+| P1-08 category disclosures | Partial | Keyboard, filter/count/reset and no-JS checks in `tests/browser/site.spec.js`; candidate visual matrix pending. |
+| P1-09 optional topic grouping | Partial | Configuration/documentation and content validation exist; no course topics are assigned; confirm future setup guidance in final docs. |
+| P1-10 compact record layout/order | Partial | Responsive geometry and reading-order assertions in `tests/browser/site.spec.js`; candidate intermediate-width captures pending. |
+| P1-11 curated content | Verified | Production fixture exclusion and canonical source review; the declined EDUC 130/EDSTEM 131AC materials remain unpublished. |
+| P2-01 reproducible builds | Partial | Ruby/npm/Python inputs are tracked/pinned; clean restore/build evidence and documented environment are being reconciled. |
+| P2-02 dependency/security maintenance | Partial | Monthly Dependabot proposals, no auto-merge; current npm audit and per-PR recommendations pending in this initiative. Owner-only security settings remain uninspected. |
+| P2-03 permanent URLs/aliases | Partial | Existing redirect validator and deployment verifier; test all emitted historical aliases and live destinations. |
+| P2-04 monthly advisory | Partial | Existing scheduled/manual workflow; date-aware terms, configurable origin, link coverage and result classification need completion. |
+| P2-05 recovery/portability | Partial | Recovery guide exists; independent owner backup is not established; alternative-origin/base-path and fresh restore evidence pending. |
+| P2-06 security/privacy | Partial | Workflow permissions and production fixture checks exist; npm audit shows two moderate `jslint -> glob` development-tool advisories with no npm fix; owner-only settings pending. |
+| P2-07 AI/cost independence | Verified | Build, maintenance and deployment workflows use deterministic free tooling; no AI runtime dependency was found. |
+| P3-01 faster CI | Partial | Same-run artifact reuse is verified; historical 9m22s vs 9m16s did not demonstrate improvement. Parallel-engine gate and comparable measurements remain under review. |
+| P3-02 tiered testing commands | Partial | Existing commands documented; smoke/accessibility/visual/performance/live tiers and measured smoke duration need reconciliation. |
+| P3-03 repeatable performance assessment | Partial | Historical MathJax resource result is recorded; reproducible current request/byte/layout/interaction benchmark and stable budgets pending. |
+| P3-04 accessibility/usability | Partial | Cross-browser axe and interaction checks pass; PDF/manual assistive-technology and physical-device review remain separate. |
+| P3-05 reusable component stress tests | Partial | Development showcase covers existing variants; audit missing/long/many/resource/math states and add only material gaps. |
+| P3-06 visual regression protection | Partial | Historical approved baseline retained; Phase 1 candidate capture/comparison suite and failure-detection evidence pending. |
+| P3-07 review artifacts/reporting | Partial | Short-lived browser reports and workflow summaries exist; exact-commit summary, candidate captures, preview and performance evidence need reconciliation. |
+| P3-08 deployment verification | Partial | Existing post-deploy verifier checks canonical/redirect metadata, SHA assets and PDFs; exact HTML/route/alias and deterministic negative tests pending. |
+| P3-09 consolidation/feature restraint | Partial | Durable-doc consolidation and current feature-freeze handoff pending. |

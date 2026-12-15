@@ -51,3 +51,15 @@ The implementation PRs and feasible acceptance checks in the authorized sequence
 Dependabot PRs #38, #40 and #41 are proposals outside the authorized merge sequence; #39 previously failed. They remain unmerged for human review. Do not merge them automatically.
 
 Hosted CI supplies Firefox and WebKit verification because local system libraries are unavailable. Local Chromium is available. Real iPhone hardware and screen-reader operation have not been tested; tagged structure presence does not establish screen-reader reading order or universal math accessibility. MathJax remains a jsDelivr dependency on opted-in pages; the styleguide fixture uses pinned local MathJax/font packages. Visual screenshots remain review candidates, not pixel-diff gates.
+
+## Final-acceptance continuation checkpoint
+
+On 2026-12-15, planning PR #47 (`b8c4d0f`) was checked and merged through required protection after both required checks passed in run `49564229051`; master is now `9aada41`. Its specification is `docs/PHASES_1_3_FINAL_ACCEPTANCE.md`; the original requirements remain at `docs/PHASES_1_3_IMPLEMENTATION.md`. This authorization is task-scoped and expires when the owner concludes the initiative.
+
+The active continuation branch is `codex/final-acceptance-consolidation`. It currently contains documentation consolidation and the initial acceptance matrix; it has not yet been committed or pushed. Continue the verified sequence from latest master. Do not merge routine Dependabot proposals.
+
+Current lockfile audit (run locally on master `9aada41`): 2 moderate, 0 high/critical. Both trace to `jslint@0.12.1 -> glob@7.1.7`, a development utility not referenced by repository scripts; `npm audit` reports no safe automatic fix. A targeted removal is under consideration after verifying the dependency is unused and retaining the normal full checks.
+
+Open proposals at this checkpoint: #38 PyYAML `6.0.3→6.0.4` patch (both required checks passed on an older base; do not merge under this task); #41 connection_pool `2.5.0→3.0.3` major API change (older checks passed, compatibility/build review required); #43 eight major GitHub Actions updates (older checks passed but Pages artifact/deploy/post-deploy compatibility is unverified); #45 grouped npm update failed `Build, content, links, and bundle` and skipped browser regression. They are recommendations for separate human review, not initiative merges.
+
+Owner-only repository security-alert/security-update setting inspection remains blocked by the previously observed GitHub integration 403. Candidate visual approval, physical iPhone/VoiceOver and other assistive-technology review remain owner-pending. No independent owner backup has been created or claimed. These do not block independent implementation tasks.
