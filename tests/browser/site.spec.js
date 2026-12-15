@@ -23,16 +23,17 @@ async function clickControl(page, locator, testInfo) {
 
 test.beforeEach(async ({ context }, testInfo) => {
   // Third-party services are outside the UI regression suite; keep this suite deterministic.
+  context.allowMathJaxTestAssets = false;
   await context.route("**/*", (route) => {
     const url = new URL(route.request().url());
     const isMathJaxTestAsset = testInfo.title.startsWith("MathJax renders opted-in TeX") &&
-      url.origin === "https://cdn.jsdelivr.net" && url.pathname.startsWith("/npm/mathjax@4.0.0/");
+      context.allowMathJaxTestAssets && url.origin === "https://cdn.jsdelivr.net" && url.pathname.startsWith("/npm/mathjax@4.0.0/");
     if (url.protocol.startsWith("http") && !["127.0.0.1", "localhost"].includes(url.hostname) && !isMathJaxTestAsset) return route.abort();
     return route.continue();
   });
 });
 
-test("MathJax renders opted-in TeX pages, preserves blocked-CDN fallback, and stays off other routes", async ({ page }) => {
+test("MathJax renders opted-in TeX pages, preserves blocked-CDN fallback, and stays off other routes", async ({ page, context }) => {
   test.setTimeout(90000);
   const mathjaxRequests = [];
   const failedMathJaxRequests = [];
@@ -49,6 +50,7 @@ test("MathJax renders opted-in TeX pages, preserves blocked-CDN fallback, and st
   expect(await page.evaluate(() => window.MathJax.tex.inlineMath)).toContainEqual(["$", "$"]);
   await expect(page.locator("mjx-container")).toHaveCount(0);
 
+  context.allowMathJaxTestAssets = true;
   await page.goto("/cv/");
   try {
     await page.waitForFunction(() => document.querySelectorAll("mjx-container").length > 0, null, { timeout: 60000 });
