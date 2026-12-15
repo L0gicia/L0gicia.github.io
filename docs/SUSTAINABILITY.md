@@ -1,5 +1,10 @@
 # Long-Term Sustainability and Portability
 
+## Alternate-origin validation
+
+The CV generator and local-link validator derive the site origin and base path from `_config.yml`; the validator accepts `SITE_CONFIG` for an alternate test configuration. A build using `https://example.org/academic` passed validation of 933 local references, and generated CV links used the alternate origin and subpath. Absolute links to the original domain remain external and should be reviewed when migrating. This validation does not claim that every third-party integration or absolute authored URL is portable.
+
+
 ## Deployment verification
 
 The Pages workflow verifies the published primary routes, canonical links, generated redirect pages, exact SHA-versioned CSS and JavaScript bytes, PDF bytes including the generated CV, and absence of the development styleguide against the artifact from the same run. It retries boundedly for propagation and reports failures or inconclusive network results; a successful build alone is not publication evidence. It checks navigation links but does not replace interactive browser or physical-device review. If another deployment supersedes a run during verification, its SHA or bytes can differ and require checking the newest deployment. Artifacts are short-lived and are not backups.
