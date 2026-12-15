@@ -10,7 +10,7 @@ test("deployed navigation reaches coursework, filters work, and CV download is p
   await expect(courseworkLink).toBeVisible();
   await courseworkLink.click();
   await expect(page).toHaveURL(new URL("coursework/", baseURL).toString());
-  await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
+  await expect(page.locator("#course-filter-result")).toHaveText("Showing all 17 courses and studies.");
   await page.locator("#course-level-filter").selectOption("graduate");
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 1 of 17 courses and studies.");
   await page.locator("#course-filters button[type=reset]").click();
