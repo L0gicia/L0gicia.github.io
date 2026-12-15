@@ -18,8 +18,8 @@ This talk was the culmination of my high school senior research project; I condu
 
 <nav class="academic-resources" aria-label="Presentation resources">
   <a class="academic-button academic-button--primary" href="{{ page.slidesurl }}">View Slides</a>
-  <a class="academic-button" href="{{ page.paperurl }}">Read Paper</a>
-  <a class="academic-button" href="/portfolio/collatz-non-trivial-cycles/">Related Project</a>
+  <a class="academic-button" href="{{ page.paperurl | relative_url }}">Read Paper</a>
+  <a class="academic-button" href="{{ '/portfolio/collatz-non-trivial-cycles/' | relative_url }}">Related Project</a>
 </nav>
 
 <div style="position: relative; padding-bottom: 59.27%; height: 0; overflow: hidden; max-width: 100%;">
