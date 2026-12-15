@@ -72,8 +72,14 @@ title_in_content: true
     {% for section in site.data.coursework %}
       {% assign category_marker = section.category | append: "||" %}
       {% unless rendered_categories contains category_marker %}
+        {% assign group_count = 0 %}
+        {% for related_section in site.data.coursework %}
+          {% if related_section.category == section.category %}{% assign group_count = group_count | plus: related_section.courses.size %}{% endif %}
+        {% endfor %}
         <section class="course-group academic-card" data-course-group aria-labelledby="course-group-{{ section.category | slugify }}">
-          <h2 class="course-group__title" id="course-group-{{ section.category | slugify }}">{{ section.category | escape }}</h2>
+          {% if section.disclosure %}<details class="course-group__disclosure" {% if section.disclosure_open %}open{% endif %}><summary>{% endif %}
+          <h2 class="course-group__title" id="course-group-{{ section.category | slugify }}">{{ section.category | escape }} <span data-course-group-count>({{ group_count }})</span></h2>
+          {% if section.disclosure %}</summary>{% endif %}
           <div class="course-rows">
             {% for related_section in site.data.coursework %}
               {% if related_section.category == section.category %}
@@ -84,6 +90,7 @@ title_in_content: true
               {% endif %}
             {% endfor %}
           </div>
+          {% if section.disclosure %}</details>{% endif %}
         </section>
         {% assign rendered_categories = rendered_categories | append: category_marker %}
       {% endunless %}
@@ -112,7 +119,9 @@ title_in_content: true
         if (visible) visibleCount += 1;
       });
       groups.forEach(function (group) {
-        group.hidden = !group.querySelector("[data-course-card]:not([hidden])");
+        var visible = group.querySelectorAll("[data-course-card]:not([hidden])").length;
+        group.hidden = !visible;
+        group.querySelector("[data-course-group-count]").textContent = "(" + visible + ")";
       });
       result.textContent = "Showing " + visibleCount + " of " + cards.length + " courses and studies.";
     }

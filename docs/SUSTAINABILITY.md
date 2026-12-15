@@ -4,6 +4,14 @@
 
 The `Monthly maintenance advisory` workflow runs on the first of each month at 12:17 UTC and can be started with Actions → workflow → Run workflow. It checks public academic URLs with bounded timeouts and retries, flags potentially stale planned or ongoing terms and missing basic course fields, runs existing content validation, and collects npm audit/outdated, pip outdated and Bundler outdated output. Reports are advisory and retained for 14 days; no academic data is changed or issues opened automatically. A 404 or 410 still needs manual confirmation; access restrictions, rate limits, network errors and server failures are inconclusive. The URL check is capped at 60 links, and scheduled GitHub workflows can be delayed or disabled for inactive repositories. npm audit and version checks are not complete security audits; GitHub security alerts and updates depend on repository settings and permissions. An owner should review available alerts and dependency proposals. The generated report directory is excluded from the site.
 
+## Deployment verification
+
+The Pages workflow verifies the published primary routes, canonical links, generated redirect pages, exact SHA-versioned CSS and JavaScript bytes, PDF bytes including the generated CV, and absence of the development styleguide against the artifact from the same run. It retries boundedly for propagation and reports failures or inconclusive network results; a successful build alone is not publication evidence. It checks navigation links but does not replace interactive browser or physical-device review. If another deployment supersedes a run during verification, its SHA or bytes can differ and require checking the newest deployment. Artifacts are short-lived and are not backups.
+
+## Locked build inputs
+
+`Gemfile.lock` records the resolved Bundler graph, including the portable Ruby and x86_64 Linux platforms. The initial lock retains the previously resolved gem versions; adding the Ruby platform adds source variants of native gems. Use `bundle install` with the lock rather than `bundle update` for routine builds. CI currently uses Ruby 3.2, Node 22, Python 3.12, Ubuntu 24.04, pinned npm and Python inputs, and the TeX and Playwright setup in the workflows. TeX packages, operating system packages and hosted runner images may change, so locked dependencies do not establish byte-identical builds. Review dependency and license changes before updating the lock.
+
 This is a maintenance review and proposal, not an implementation of the proposed workflow changes. Review basis: `master` at `abee873e154b2aea4eb3d5c4ed4998d398e28764`, after PR #17. GitHub Pages deployment run `49423225537` succeeded. Quality validation run `49423225574` passed its build job; its cross-browser job was still running when this review was prepared. No security settings or privacy practices were changed.
 
 ## Current Support and Remaining Gaps

@@ -29,6 +29,7 @@ jobs:
       - name: External links and term review
         run: python scripts/monthly_advisory.py
       - name: Dependency advisory information
+        if: always()
         run: |
           (npm audit --json > maintenance-artifacts/npm-audit.json 2>&1) || true
           (npm outdated --json > maintenance-artifacts/npm-outdated.json 2>&1) || true
