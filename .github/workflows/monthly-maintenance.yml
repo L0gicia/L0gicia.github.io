@@ -1,0 +1,48 @@
+name: Monthly maintenance advisory
+on:
+  schedule:
+    - cron: '17 12 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  advisory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-cv.txt
+      - name: Academic metadata review
+        run: |
+          mkdir -p maintenance-artifacts
+          (npm run validate:content > maintenance-artifacts/content.txt 2>&1) || true
+      - name: External links and term review
+        run: python scripts/monthly_advisory.py
+      - name: Dependency advisory information
+        if: always()
+        run: |
+          (npm audit --json > maintenance-artifacts/npm-audit.json 2>&1) || true
+          (npm outdated --json > maintenance-artifacts/npm-outdated.json 2>&1) || true
+          (python -m pip list --outdated --format=json > maintenance-artifacts/python-outdated.json 2>&1) || true
+          (bundle outdated > maintenance-artifacts/bundler-outdated.txt 2>&1) || true
+      - name: Summarize
+        if: always()
+        run: |
+          if test -f maintenance-artifacts/maintenance-report.md; then cat maintenance-artifacts/maintenance-report.md >> "$GITHUB_STEP_SUMMARY"; else echo 'External link review did not complete.' >> "$GITHUB_STEP_SUMMARY"; fi
+          echo 'Review the attached metadata and dependency reports; unavailable advisory data or failed checks are inconclusive. GitHub security alerts depend on repository settings and access.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monthly-maintenance-report
+          path: maintenance-artifacts/
+          retention-days: 14
