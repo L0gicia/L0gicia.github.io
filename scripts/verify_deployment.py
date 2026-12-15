@@ -101,6 +101,13 @@ def verify(root: Path, origin: str, sha: str, fetcher=fetch):
     for route, actual in live_pages.items():
         for reference in actual.links:
             parsed = urllib.parse.urlsplit(reference)
+            # Only compare same-origin assets with the Pages artifact. Opt-in
+            # MathJax and other approved third-party assets are intentionally
+            # hosted outside this site and must not be looked up at Pages.
+            if parsed.netloc and parsed.netloc.lower() != origin_parts.netloc.lower():
+                continue
+            if parsed.scheme and parsed.scheme.lower() != origin_parts.scheme.lower():
+                continue
             if base_path and not (parsed.path == base_path or parsed.path.startswith(base_path + "/")):
                 continue
             if parsed.path.endswith(".css"):
