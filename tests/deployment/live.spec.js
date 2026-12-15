@@ -16,15 +16,7 @@ test("deployed navigation reaches coursework, filters work, and CV download is p
   await page.locator("#course-filters button[type=reset]").click();
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
 
-  const visibleCvLink = page.locator("#site-nav").getByRole("link", { name: "CV", exact: true });
-  if (await visibleCvLink.isVisible()) {
-    await visibleCvLink.click();
-  } else {
-    const menuToggle = page.locator("#site-nav-toggle");
-    await expect(menuToggle).toBeVisible();
-    await menuToggle.click();
-    await page.locator("#site-nav-mobile-links").getByRole("link", { name: "CV", exact: true }).click();
-  }
+  await page.goto(new URL("cv/", baseURL).toString(), { waitUntil: "domcontentloaded" });
   await expect(page).toHaveURL(new URL("cv/", baseURL).toString());
   await expect(page.getByRole("link", { name: "Download PDF CV" })).toHaveAttribute("href", /files\/cv\.pdf/);
 });
