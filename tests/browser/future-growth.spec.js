@@ -31,8 +31,8 @@ test("isolated future sections, course lifecycle, and selected records render th
     expect(manifest.navigation_routes).toContain(route);
     await expect(page.locator(`#site-nav-mobile-links a[href='${route}']`)).toHaveCount(1);
     await page.goto(route);
-    await expect(page.locator("main")).toContainText("Synthetic");
-    if (["/publications/", "/mathematical-notes/"].includes(route)) await expect(page.locator("main")).toContainText("Synthetic Evolving Work");
+    await expect(page.locator("#main")).toContainText("Synthetic");
+    if (["/publications/", "/mathematical-notes/"].includes(route)) await expect(page.locator("#main")).toContainText("Synthetic Evolving Work");
   }
   await page.route("https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js", (route) =>
     route.fulfill({ path: mathJaxBundle, contentType: "application/javascript" }));
@@ -61,11 +61,11 @@ test("isolated future sections, course lifecycle, and selected records render th
   await expect(page.locator('[data-course-card][data-status="ongoing"]:visible').filter({ hasText: "FUTURE 501A" })).toHaveCount(1);
 
   await page.goto("/");
-  await expect(page.locator("main")).toContainText("Synthetic Research Growth Scenario");
-  await expect(page.locator("main")).toContainText("Synthetic Evolving Work");
+  await expect(page.locator("#main")).toContainText("Synthetic Research Growth Scenario");
+  await expect(page.locator("#main")).toContainText("Synthetic Evolving Work");
   await page.goto("/cv/");
   for (const record of ["FUTURE 501A", "Synthetic Future Talk", "Synthetic Teaching Role", "Synthetic Evolving Work"]) {
-    await expect(page.locator("main")).toContainText(record);
+    await expect(page.locator("#main")).toContainText(record);
   }
 });
 
@@ -76,7 +76,7 @@ test("no-JavaScript future coursework and generated routes retain all content", 
   await page.goto(new URL("/coursework/", baseURL).toString());
   await expect(page.locator('[data-course-card]').filter({ hasText: "FUTURE 501A" })).toHaveCount(3);
   await page.goto(new URL("/publications/", baseURL).toString());
-  await expect(page.locator("main")).toContainText("Synthetic Evolving Work");
+  await expect(page.locator("#main")).toContainText("Synthetic Evolving Work");
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(new URL("/mathematical-notes/", baseURL).toString());
   const fallback = page.locator("#site-nav-fallback");
