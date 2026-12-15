@@ -2,6 +2,9 @@
 
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
+const path = require("node:path");
+const mathJaxBundle = require.resolve("mathjax/tex-mml-chtml.js");
+const mathJaxFontRoot = path.dirname(require.resolve("@mathjax/mathjax-newcm-font/package.json"));
 
 const primaryRoutes = ["/portfolio/", "/talks/", "/teaching/", "/coursework/", "/cv/"];
 const contentRoutes = [
@@ -21,13 +24,60 @@ async function clickControl(page, locator, testInfo) {
   }
 }
 
-test.beforeEach(async ({ context }) => {
+test.beforeEach(async ({ context }, testInfo) => {
   // Third-party services are outside the UI regression suite; keep this suite deterministic.
+  context.allowMathJaxTestAssets = false;
   await context.route("**/*", (route) => {
     const url = new URL(route.request().url());
+    const isMathJaxTestAsset = testInfo.title.startsWith("MathJax renders opted-in TeX") && context.allowMathJaxTestAssets && url.origin === "https://cdn.jsdelivr.net";
+    if (isMathJaxTestAsset && url.pathname === "/npm/mathjax@4.0.0/tex-mml-chtml.js") {
+      return route.fulfill({ path: mathJaxBundle, contentType: "application/javascript" });
+    }
+    const fontPrefix = "/npm/@mathjax/mathjax-newcm-font/";
+    if (isMathJaxTestAsset && url.pathname.startsWith(fontPrefix)) {
+      const assetPath = path.resolve(mathJaxFontRoot, url.pathname.slice(fontPrefix.length));
+      if (assetPath.startsWith(`${mathJaxFontRoot}${path.sep}`)) return route.fulfill({ path: assetPath });
+    }
     if (url.protocol.startsWith("http") && !["127.0.0.1", "localhost"].includes(url.hostname)) return route.abort();
     return route.continue();
   });
+});
+
+test("MathJax renders opted-in TeX pages, preserves blocked-CDN fallback, and stays off other routes", async ({ page, context }) => {
+  test.setTimeout(90000);
+  const mathjaxRequests = [];
+  const failedMathJaxRequests = [];
+  page.on("request", (request) => {
+    if (request.url().includes("mathjax@4.0.0")) mathjaxRequests.push(request.url());
+  });
+  page.on("requestfailed", (request) => {
+    if (request.url().includes("mathjax@4.0.0")) failedMathJaxRequests.push({ url: request.url(), error: request.failure()?.errorText });
+  });
+
+  await page.goto("/cv/");
+  await expect(page.locator("#MathJax-script")).toHaveAttribute("src", /mathjax@4\.0\.0/);
+  await expect(page.locator("body")).toContainText("\\mathfrak{sl}(2,\\mathbb{C})");
+  expect(await page.evaluate(() => window.MathJax.tex.inlineMath)).toContainEqual(["$", "$"]);
+  await expect(page.locator("mjx-container")).toHaveCount(0);
+
+  context.allowMathJaxTestAssets = true;
+  await page.goto("/cv/");
+  try {
+    await page.waitForFunction(() => document.querySelectorAll("mjx-container").length > 0, null, { timeout: 60000 });
+  } catch (error) {
+    throw new Error(`${error.message}\nMathJax requests: ${JSON.stringify(mathjaxRequests)}\nFailed requests: ${JSON.stringify(failedMathJaxRequests)}`);
+  }
+  expect(await page.locator("mjx-container").count()).toBeGreaterThan(0);
+
+  await page.goto("/__dev/style-guide/");
+  await expect(page.locator("#MathJax-script")).toHaveAttribute("src", /mathjax@4\.0\.0/);
+  await expect(page.getByText("Synthetic MathJax equation")).toBeVisible();
+  await page.waitForFunction(() => document.querySelectorAll("mjx-container").length > 0, null, { timeout: 60000 });
+
+  const beforePlainPage = mathjaxRequests.length;
+  await page.goto("/portfolio/");
+  await expect(page.locator("#MathJax-script")).toHaveCount(0);
+  expect(mathjaxRequests).toHaveLength(beforePlainPage);
 });
 
 test("profile links use local SVG icons without the unused Academicons stylesheet", async ({ page }) => {
