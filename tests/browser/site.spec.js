@@ -2,6 +2,9 @@
 
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
+const path = require("node:path");
+const mathJaxBundle = require.resolve("mathjax/tex-mml-chtml.js");
+const mathJaxFontRoot = path.dirname(require.resolve("@mathjax/mathjax-newcm-font/package.json"));
 
 const primaryRoutes = ["/portfolio/", "/talks/", "/teaching/", "/coursework/", "/cv/"];
 const contentRoutes = [
@@ -26,9 +29,16 @@ test.beforeEach(async ({ context }, testInfo) => {
   context.allowMathJaxTestAssets = false;
   await context.route("**/*", (route) => {
     const url = new URL(route.request().url());
-    const isMathJaxTestAsset = testInfo.title.startsWith("MathJax renders opted-in TeX") &&
-      context.allowMathJaxTestAssets && url.origin === "https://cdn.jsdelivr.net" && url.pathname.startsWith("/npm/mathjax@4.0.0/");
-    if (url.protocol.startsWith("http") && !["127.0.0.1", "localhost"].includes(url.hostname) && !isMathJaxTestAsset) return route.abort();
+    const isMathJaxTestAsset = testInfo.title.startsWith("MathJax renders opted-in TeX") && context.allowMathJaxTestAssets && url.origin === "https://cdn.jsdelivr.net";
+    if (isMathJaxTestAsset && url.pathname === "/npm/mathjax@4.0.0/tex-mml-chtml.js") {
+      return route.fulfill({ path: mathJaxBundle, contentType: "application/javascript" });
+    }
+    const fontPrefix = "/npm/@mathjax/mathjax-newcm-font/";
+    if (isMathJaxTestAsset && url.pathname.startsWith(fontPrefix)) {
+      const assetPath = path.resolve(mathJaxFontRoot, url.pathname.slice(fontPrefix.length));
+      if (assetPath.startsWith(`${mathJaxFontRoot}${path.sep}`)) return route.fulfill({ path: assetPath });
+    }
+    if (url.protocol.startsWith("http") && !["127.0.0.1", "localhost"].includes(url.hostname)) return route.abort();
     return route.continue();
   });
 });
