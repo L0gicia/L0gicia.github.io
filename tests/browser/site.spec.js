@@ -143,6 +143,14 @@ test("shared sans-serif typography and compact lead panels follow available cont
     for (const width of [390, 1024, 1180, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(route);
+      // This test exercises both layouts at every viewport. Reset any saved
+      // collapsed preference from the previous iteration so its baseline is
+      // deterministic across browser engines.
+      const profileToggle = page.locator("#profile-sidebar-toggle button");
+      if (width >= 925 && await profileToggle.getAttribute("aria-expanded") !== "true") {
+        await profileToggle.click();
+        await expect(page.locator("#profile-sidebar")).toBeVisible();
+      }
       const check = async (collapsed) => {
         const measurements = await page.evaluate(({ leadSelector }) => {
           const bodyStyle = getComputedStyle(document.body);
@@ -176,7 +184,7 @@ test("shared sans-serif typography and compact lead panels follow available cont
 
       await check(false);
       if (width >= 925) {
-        await page.locator("#profile-sidebar-toggle button").click();
+        await profileToggle.click();
         await expect(page.locator("#profile-sidebar")).toBeHidden();
         await check(true);
       }
