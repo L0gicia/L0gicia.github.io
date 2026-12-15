@@ -4,7 +4,7 @@ This site uses the AcademicPages/Jekyll foundation with a shared token layer and
 
 ## Sources of truth
 
-- `_sass/design-system/_tokens.scss` is the semantic CSS-token source for colors, fonts, type sizes, reading measures, spacing, borders, radii, shadows, controls, and animation timing. It maps the current light/dark palette values to semantic names without changing their appearance.
+- `_sass/design-system/_tokens.scss` is the semantic CSS-token source for colors, fonts, type sizes, reading measures, spacing, borders, radii, shadows, controls, and animation timing. Palette files distinguish page canvas, card surface, grouped-record surface, form-control surface, muted surface, and border colors in both themes.
 - `_sass/_themes.scss` owns Sass breakpoint values used by media and container queries, including the 600px mobile breakpoint, the 48rem shared panel composition threshold, the 40rem/70rem academic-grid thresholds, and the 58rem CV detail-column threshold. These thresholds are not duplicated in page styles.
 - `_sass/theme/` holds the existing theme palette values. Do not put component-specific colors there.
 - `_sass/design-system/_components.scss` and `_sass/design-system/_math.scss` style the reusable design-system components. Existing AcademicPages layout partials consume the same semantic tokens.
@@ -13,7 +13,9 @@ This site uses the AcademicPages/Jekyll foundation with a shared token layer and
 
 CSS tokens are declared in `:root`, so existing light/dark palette switching remains immediate. Use `--color-*`, `--font-*`, `--type-*`, `--space-*`, `--radius-*`, `--control-target`, and `--motion-*` in new components; do not add new hard-coded theme colors or parallel token scales. `prefers-reduced-motion` sets motion durations to zero and is also covered by the permanent browser checks.
 
-The theme palette partials supply the current AcademicPages primitive color values. The semantic aliases in `_tokens.scss` are the only names new components should consume. Typography and responsive breakpoint primitives remain centralized in `_sass/_themes.scss` because the existing Sass and Susy mixins consume them; its collection breakpoints are also the values interpolated into container queries. Do not restate a breakpoint or type scale in page-specific SCSS.
+The theme palette partials are the canonical source of light and dark surface values. Semantic aliases in `_tokens.scss` are the only color names new components should consume: `--color-canvas`, `--color-surface`, `--color-surface-muted`, `--color-surface-group`, `--color-control-surface`, `--color-border`, and `--color-border-strong`. The style guide shows these side by side in both themes. Keep cards, grouped records, controls, and neighboring entries distinguishable without relying only on shadows or saturation. Typography and responsive breakpoint primitives remain centralized in `_sass/_themes.scss` because the existing Sass and Susy mixins consume them; its collection breakpoints are also the values interpolated into container queries. Do not restate a breakpoint or type scale in page-specific SCSS.
+
+The SITE-015 palette is a candidate visual refinement, not an approved baseline. See [`THEME_PALETTE_PROPOSAL.md`](THEME_PALETTE_PROPOSAL.md) for token values and matched before/after captures. Keep the approved reference in [`VISUAL_BASELINE.md`](VISUAL_BASELINE.md) intact until the user approves a new baseline.
 
 ## Component interfaces
 
@@ -36,6 +38,7 @@ The theme palette partials supply the current AcademicPages primitive color valu
 | Navigation links | `academic/navigation-links.html`; `current_url`, optional `item_class` | Reads active registry entries and resolves the matching page title/URL from `site.pages`. Desktop, mobile, and no-JavaScript menus share it. |
 | Homepage cards | `academic/navigation-cards.html` | Uses active entries marked `home: true`; eyebrow labels live on the page as `home_eyebrow`. |
 | Responsive panel pair | `.academic-panel-pair` wrapper | One column by default; at 48rem of available container width, places two panels side by side. Use for a primary/supporting pair such as homepage introduction + site navigation or CV download + section navigation. Children keep their own semantic card classes and remain top-aligned. |
+| Page header with controls | `.academic-page-header.academic-page-header--controls`; children `.academic-page-header__copy` and `.academic-page-header__actions` | Single column by default. Inside an `.academic-collection` container, uses two columns at the shared 48rem content-width threshold. Put title, concise description, and optional count summary in the copy; place related filters/actions in the actions region. A page using its own heading in this composition sets `title_in_content: true` to avoid a duplicate layout heading. |
 | Existing portfolio/talk/coursework/teaching cards | `portfolio-card.html` (`project`, optional `compact`, `heading_level`); `talk-card.html` (`talk`); `coursework-card.html` (`course`, `level`, `status`); `teaching-timeline-entry.html` (`experience`) | Keep these collection-specific interfaces where their metadata differs. They share the academic card, metadata, tag, resource, and focus tokens. |
 
 ### Example: add a configured section page
@@ -81,6 +84,23 @@ Compose compact landing-page panels without custom layout CSS:
 
 The pair responds to the `.academic-collection` content container, so hiding the profile panel can enable the two-column composition without tying it to a viewport-only breakpoint. Do not force wide prose into the narrower supporting panel; use the primary panel for the main text.
 
+Compose a page header with related controls using the shared header variant:
+
+```html
+<header class="academic-page-header academic-page-header--controls" aria-labelledby="section-heading">
+  <div class="academic-page-header__copy">
+    <h1 class="academic-page-header__title" id="section-heading">Section title</h1>
+    <p class="academic-page-header__description">A concise description.</p>
+    <p class="academic-collection__summary">A short data summary</p>
+  </div>
+  <div class="academic-page-header__actions">
+    <!-- A compact filter form or related page controls. -->
+  </div>
+</header>
+```
+
+Keep the composition inside the `.academic-collection` query container. It stacks automatically when available width is narrow and pairs context with controls when the sidebar is hidden or the screen is wider.
+
 ## Typography and First-Paint Stability
 
 The approved website font stack is the semi-casual AcademicPages system sans-serif stack declared in `_sass/_themes.scss`. Semantic `--font-body` and `--font-heading` tokens use Sass `inspect()` so quotes around platform and multiword font names survive CSS custom-property compilation. Keep the body line-height at the pre-PR #17 value of 1.5; use Georgia/Times only for captions and appropriate mathematical or document contexts. The separately generated PDF CV retains its LaTeX typography.
@@ -93,7 +113,7 @@ Use Markdown for prose and standard TeX math delimiters (`\(...\)` inline, `\[..
 
 ## Development showcase and validation
 
-The synthetic component showcase lives in `_styleguide/` and `_data/styleguide.yml`. It is built only by combining `_config.yml` with `_config.styleguide.yml`; the ordinary production build does not declare the collection. The showcase includes a representative Publications section rendered by the same dispatcher and presentation used by an activated section, with synthetic configuration and records. CI verifies both that the test build contains empty/single/multiple/long fixtures and variants and that production output contains none of the fixture strings or route.
+The synthetic component showcase lives in `_styleguide/` and `_data/styleguide.yml`. It is built only by combining `_config.yml` with `_config.styleguide.yml`; the ordinary production build does not declare the collection. The showcase includes a representative Publications section rendered by the same dispatcher and presentation used by an activated section, with synthetic configuration and records, plus page-header control layouts and semantic surface samples in both themes. CI verifies both that the test build contains empty/single/multiple/long fixtures and variants and that production output contains none of the fixture strings or route.
 
 Browser regression coverage runs against the test-config showcase. Test light and dark themes, responsive widths, keyboard focus, reduced motion, and existing production routes with Chromium, WebKit, and Firefox. Local or emulated testing must not be reported as physical iPhone testing.
 

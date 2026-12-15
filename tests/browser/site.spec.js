@@ -267,7 +267,7 @@ test("theme is applied before styled paint and persists across navigation withou
   });
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#474747");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#202a30");
   const navMenu = page.locator("#site-nav-toggle");
   if (await navMenu.isVisible()) {
     await navMenu.click();
@@ -278,11 +278,11 @@ test("theme is applied before styled paint and persists across navigation withou
   }
   await expect(page).toHaveURL(/\/talks\/$/);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#474747");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#202a30");
   await page.waitForTimeout(400);
   const frames = await page.evaluate(() => window.__backgroundFrames || []);
   expect(frames.length).toBeGreaterThan(0);
-  expect(frames.every((frame) => frame.theme === "dark" && frame.root === "rgb(71, 71, 71)" && frame.body === "rgb(71, 71, 71)"), JSON.stringify(frames)).toBe(true);
+  expect(frames.every((frame) => frame.theme === "dark" && frame.root === "rgb(32, 42, 48)" && frame.body === "rgb(32, 42, 48)"), JSON.stringify(frames)).toBe(true);
 });
 
 test("first paint keeps masthead geometry and control states stable with cold and warm assets", async ({ browser }, testInfo) => {
@@ -555,6 +555,50 @@ test("coursework filters remain functional and report the visible count", async 
   await expect(page.locator('[data-course-card][data-level="graduate"]')).toBeVisible();
   await page.locator("#course-filters button[type=reset]").click();
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
+});
+
+test("theme surfaces and coursework header remain distinguishable and use available width", async ({ browser }) => {
+  for (const theme of ["light", "dark"]) {
+    for (const width of [390, 768, 1024, 1180, 1440]) {
+      const sidebarStates = width >= 925 ? [false, true] : [false];
+      for (const collapsed of sidebarStates) {
+        const context = await browser.newContext({ viewport: { width, height: 950 } });
+        await context.addInitScript(({ selectedTheme, sidebarCollapsed }) => {
+          localStorage.setItem("theme", selectedTheme);
+          localStorage.setItem("profile-sidebar-collapsed", String(sidebarCollapsed));
+        }, { selectedTheme: theme, sidebarCollapsed: collapsed });
+        const page = await context.newPage();
+        await page.goto("/coursework/");
+        await expect(page.locator("#coursework-page-title")).toHaveText("Coursework");
+        const result = await page.evaluate(() => {
+          const header = document.querySelector(".academic-page-header--controls");
+          const copy = header.querySelector(".academic-page-header__copy").getBoundingClientRect();
+          const actions = header.querySelector(".academic-page-header__actions").getBoundingClientRect();
+          const containerWidth = header.closest(".academic-collection").getBoundingClientRect().width;
+          const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+          const colors = [
+            getComputedStyle(document.body).backgroundColor,
+            getComputedStyle(document.querySelector(".course-group")).backgroundColor,
+            getComputedStyle(document.querySelector(".course-row")).backgroundColor,
+            getComputedStyle(document.querySelector("#course-level-filter")).backgroundColor
+          ];
+          return { copy: { x: copy.x, y: copy.y, right: copy.right, bottom: copy.bottom }, actions: { x: actions.x, y: actions.y }, containerWidth, rootSize, colors };
+        });
+        const expectedPair = result.containerWidth >= 48 * result.rootSize;
+        if (expectedPair) {
+          expect(result.copy.y, `${theme}, ${width}px, sidebar collapsed=${collapsed}`).toBe(result.actions.y);
+          expect(result.copy.right).toBeLessThanOrEqual(result.actions.x);
+        } else {
+          expect(result.copy.bottom).toBeLessThanOrEqual(result.actions.y);
+        }
+        expect(new Set(result.colors).size, `${theme} surfaces at ${width}px`).toBe(4);
+        await context.close();
+      }
+    }
+  }
+  const page = await browser.newPage();
+  await page.goto("/");
+  await expect(page.locator(".academic-home__title")).toHaveText("Mathematics and STEM Education");
 });
 
 test("coursework schedule metadata and expandable course details render accessibly", async ({ page }) => {

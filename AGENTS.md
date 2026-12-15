@@ -17,6 +17,10 @@
 - Prevent sidebar, footer, and content overlap.
 - Preserve the approved semi-casual academic sans-serif typography, type sizes, weights, heading hierarchy, and information density. Do not make site-wide serif changes or substantial visual-density changes without explicit approval; keep mathematical and LaTeX/PDF typography appropriate to their formats.
 - Use available content width efficiently. Prefer documented responsive panel compositions for related content; stack panels at narrow widths, keep prose readable, and avoid excessive internal whitespace or artificial minimum heights.
+- Visual simplicity must not reduce distinguishability: adjacent entries, grouped records, card surfaces, controls, and information levels need clear visual separation in both themes.
+- Give dark mode an intentional, refined palette; do not treat it as a flat gray inversion of light mode. Use canonical palette files and semantic tokens for surfaces, borders, text, and controls.
+- Page headers that include filters or related controls should use available horizontal space efficiently. Prefer reusable container-responsive compositions over stacked full-width panels when the content width allows.
+- Preserve approved palettes and visual baseline captures after user review. Palette candidates may be documented and shown in PR screenshots, but do not replace the approved baseline until the user approves the candidate.
 
 ## Academic Accuracy
 
@@ -30,6 +34,10 @@
 - Use Pacific Time (`America/Los_Angeles`) for website dates.
 - Do not change approved academic facts without authorization.
 - Preserve approved course wording and metadata verbatim, including parenthetical qualifiers, subtitles, instructor names, codes, descriptions, biographies, and schedule associations. Do not silently replace approved wording with catalog wording.
+- Treat this website as a curated academic portfolio, not an exhaustive coursework archive. Prioritize relevance, quality, originality, and meaningful contributions over the number of published items; completion alone does not justify a public entry.
+- Distinguish instructional materials, coursework, research, publications, and teaching experience. Avoid redundant presentations, supplements, or assignments that add little value to an existing record.
+- Review academic documents for privacy, participant consent, confidential information, and redistribution restrictions before publication. Never commit confidential or unapproved academic documents to this public repository.
+- Academic content additions require the user's approval. Keep future instructional-materials and teaching-resource sections inactive unless separately approved; do not publish lesson plans or coursework posters without approval.
 
 ## CV
 
