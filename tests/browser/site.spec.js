@@ -584,9 +584,9 @@ test("course disclosures remain usable without JavaScript", async ({ browser }) 
   const page = await context.newPage();
   await page.goto("/coursework/");
   const details = page.locator("details.course-group__disclosure").first();
-  await expect(details).toHaveJSProperty("open", true);
+  await expect(details).toHaveAttribute("open", "");
   await details.locator("summary").click();
-  await expect(details).toHaveJSProperty("open", false);
+  await expect(details).not.toHaveAttribute("open", "");
   await details.locator("summary").click();
   await expect(details.locator("[data-course-card]").first()).toBeVisible();
   await context.close();
