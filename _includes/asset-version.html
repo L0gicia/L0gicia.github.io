@@ -1,4 +1,6 @@
-{%- if site.github.build_revision -%}
+{%- if site.asset_version -%}
+{{- site.asset_version | escape -}}
+{%- elsif site.github.build_revision -%}
 {{- site.github.build_revision | escape -}}
 {%- else -%}
 {{- site.time | date: "%s" -}}

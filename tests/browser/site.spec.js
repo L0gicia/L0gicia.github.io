@@ -30,6 +30,16 @@ test.beforeEach(async ({ context }) => {
   });
 });
 
+test("profile links use local SVG icons without the unused Academicons stylesheet", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('link[href*="academicons"]')).toHaveCount(0);
+  const icons = page.locator("#profile-sidebar .author__urls svg.profile-social-icon");
+  await expect(icons).not.toHaveCount(0);
+  await expect(icons.first()).toHaveAttribute("aria-hidden", "true");
+  await expect(icons.first()).toHaveAttribute("width", "1.25em");
+  await expect(icons.first()).toHaveAttribute("height", "1em");
+});
+
 test("responsive routes have no overflow, duplicate IDs, or overlapping masthead controls", async ({ page }) => {
   for (const width of viewportWidths) {
     await page.setViewportSize({ width, height: 900 });
@@ -71,6 +81,7 @@ test("development styleguide exposes the documented component variants and synth
     await expect(page.getByText(fixture, { exact: false }).first()).toBeVisible();
   }
   await expect(page.locator(".academic-empty-state")).toBeVisible();
+  await expect(page.locator("#styleguide-profile-icons svg")).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "Configured future section example" }).locator("..").locator(".academic-publication-list")).toBeVisible();
   await expect(page.locator(".academic-timeline")).toBeVisible();
   await expect(page.locator(".academic-record-list")).toBeVisible();
@@ -124,7 +135,8 @@ test("other academic collections keep the shared width-aware card grids", async 
     await expect(page.locator("#profile-sidebar")).toBeHidden();
     const grids = await page.locator(".academic-card-list, .course-groups, .academic-navigation-cards").evaluateAll((elements) => elements.map((element) => {
       const width = element.getBoundingClientRect().width;
-      const columns = getComputedStyle(element).gridTemplateColumns.split(" ").length;
+      const style = getComputedStyle(element);
+      const columns = style.display === "grid" ? style.gridTemplateColumns.split(" ").length : Number(style.columnCount);
       const children = [...element.children].filter((child) => child.getBoundingClientRect().width > 0);
       const widestChild = Math.max(0, ...children.map((child) => child.getBoundingClientRect().width));
       const compactPanel = Boolean(element.closest(".academic-home__navigation"));
@@ -347,6 +359,13 @@ test("first paint keeps masthead geometry and control states stable with cold an
                 themeButtonRect: controlRect("#theme-toggle button"),
                 profileRect: profileRect ? [profileRect.x, profileRect.y, profileRect.width, profileRect.height] : null,
                 profileImageRect: controlRect("#profile-sidebar .author__avatar img"),
+                profileIcons: [...document.querySelectorAll("#profile-sidebar .profile-social-icon")].map((icon) => {
+                  const rect = icon.getBoundingClientRect();
+                  const parent = icon.parentElement.getBoundingClientRect();
+                  const style = getComputedStyle(icon);
+                  const listStyle = getComputedStyle(icon.closest(".author__urls"));
+                  return { rect: [rect.x, rect.y, rect.width, rect.height].map((v) => Math.round(v * 100) / 100), parent: [parent.x, parent.y, parent.width, parent.height].map((v) => Math.round(v * 100) / 100), expectedVisible: !document.documentElement.classList.contains("profile-sidebar-collapsed") && listStyle.visibility === "visible" && listStyle.display !== "none", visible: rect.width > 0 && rect.height > 0 && style.visibility === "visible" && style.fill !== "none" && !!icon.querySelector("path") };
+                }),
                 footerRect: footerRect ? [footerRect.x, footerRect.y, footerRect.width, footerRect.height] : null,
                 footerIconRects: [...document.querySelectorAll(".page__footer-follow .footer-social-icon")].map((icon) => {
                   const rect = icon.getBoundingClientRect();
@@ -409,6 +428,10 @@ test("first paint keeps masthead geometry and control states stable with cold an
             expect(frame.bodyFont, `${cacheState} sans-serif body token`).toContain("sans-serif");
             expect(frame.bodyFont, `${cacheState} body font is not the serif fallback`).not.toContain("Times New Roman");
             expect(frame.bodyLineHeight, `${cacheState} restored line-height`).toBe(width < 768 ? "24px" : "27px");
+            expect(frame.profileIcons.length).toBeGreaterThan(0);
+            for (const icon of frame.profileIcons) {
+              if (icon.expectedVisible) expect(icon.visible, `${cacheState} icon remains visible`).toBe(true);
+            }
             expect(frame.initialAnimationNames, `${cacheState} has no page-load entrance animations`).toEqual(["none", "none", "none", "none"]);
             expect(frame.menuExpanded, `${cacheState} menu starts closed`).toBe("false");
             if (width <= 600) {
@@ -418,7 +441,7 @@ test("first paint keeps masthead geometry and control states stable with cold an
               expect(frame.visibleHeaderItems, `${cacheState} header keeps only the site label visible`).toBe(1);
             }
           }
-          const geometry = (frame) => [frame.mastheadHeight, frame.mastheadBottom, frame.mainTop, frame.menuButtonRect, frame.profileButtonRect, frame.themeButtonRect, frame.profileRect, frame.profileImageRect, frame.footerRect, frame.footerIconRects];
+          const geometry = (frame) => [frame.mastheadHeight, frame.mastheadBottom, frame.mainTop, frame.menuButtonRect, frame.profileButtonRect, frame.themeButtonRect, frame.profileRect, frame.profileImageRect, frame.profileIcons, frame.footerRect, frame.footerIconRects];
           expect(frames.map(geometry), `${cacheState} ${width}px masthead controls remain stationary`).toEqual(Array(frames.length).fill(geometry(first)));
         }
 
@@ -557,6 +580,97 @@ test("coursework filters remain functional and report the visible count", async 
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
 });
 
+test("home highlights and CV and profile separators remain distinguishable", async ({ browser }) => {
+  for (const theme of ["light", "dark"]) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await context.addInitScript((value) => localStorage.setItem("theme", value), theme);
+    const page = await context.newPage();
+    await page.goto("/");
+    const highlights = page.locator(".academic-highlight-list > li");
+    expect(await highlights.count()).toBeGreaterThan(1);
+    for (const item of await highlights.all()) {
+      const colors = await item.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return [style.backgroundColor, style.borderTopColor, getComputedStyle(document.body).backgroundColor, style.borderTopWidth];
+      });
+      expect(colors[0]).not.toBe(colors[2]);
+      expect(colors[1]).not.toBe(colors[0]);
+      expect(parseFloat(colors[3])).toBeGreaterThan(0);
+    }
+    const sidebar = await page.locator(".profile-sidebar").evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.borderTopColor, style.backgroundColor, style.borderTopWidth];
+    });
+    expect(sidebar[0]).not.toBe(sidebar[1]);
+    expect(parseFloat(sidebar[2])).toBeGreaterThan(0);
+    await page.goto("/cv/");
+    const separator = await page.locator(".academic-cv-entry").first().evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.borderBottomColor, getComputedStyle(document.body).backgroundColor, style.borderBottomWidth];
+    });
+    expect(separator[0]).not.toBe(separator[1]);
+    expect(parseFloat(separator[2])).toBeGreaterThan(0);
+    await context.close();
+  }
+});
+
+test("course category disclosures work with filters and keyboard", async ({ page }) => {
+  await page.goto("/coursework/");
+  const group = page.locator("[data-course-group]").filter({ has: page.getByRole("heading", { name: /Lower-Division Mathematics/ }) });
+  const details = group.locator("details.course-group__disclosure");
+  await expect(details).toHaveJSProperty("open", true);
+  await details.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(details).toHaveJSProperty("open", false);
+  await expect(group.locator("[data-course-group-count]")).toBeVisible();
+  await page.locator("#course-level-filter").selectOption("graduate");
+  await expect(group).toBeHidden();
+  await page.locator("#course-filters button[type=reset]").click();
+  await expect(group).toBeVisible();
+  await expect(details).toHaveJSProperty("open", false);
+  await details.locator("summary").click();
+  await expect(details).toHaveJSProperty("open", true);
+  const stem = page.locator("[data-course-group]").filter({ has: page.getByRole("heading", { name: /STEM Education/ }) }).locator("details.course-group__disclosure");
+  await expect(stem).toHaveJSProperty("open", true);
+  await stem.locator(":scope > summary").click();
+  await expect(stem).toHaveJSProperty("open", false);
+});
+
+test("course disclosures remain usable without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/coursework/");
+  const details = page.locator("details.course-group__disclosure").first();
+  await expect(details).toHaveAttribute("open", "");
+  await details.locator("summary").click();
+  await expect(details).not.toHaveAttribute("open", "");
+  await details.locator("summary").click();
+  await expect(details.locator("[data-course-card]").first()).toBeVisible();
+  await context.close();
+});
+
+test("course groups remain compact and follow reading order", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/coursework/");
+  const disclosure = page.locator("details.course-group__disclosure").first();
+  await disclosure.locator(":scope > summary").click();
+  const rects = await page.locator("[data-course-group]").evaluateAll((groups) => groups.map((group) => {
+    const rect = group.getBoundingClientRect();
+    return { x: rect.x, y: rect.y, bottom: rect.bottom, height: rect.height };
+  }));
+  expect(rects[2].height).toBeLessThan(100);
+  expect(rects[4].height).toBeLessThan(rects[3].height);
+  expect(rects[5].height).toBeLessThan(rects[3].height);
+  for (let i = 1; i < rects.length; i += 1) {
+    if (Math.abs(rects[i].x - rects[i - 1].x) < 2) {
+      expect(rects[i].y - rects[i - 1].bottom).toBeGreaterThanOrEqual(0);
+      expect(rects[i].y - rects[i - 1].bottom).toBeLessThan(40);
+    } else {
+      expect(rects[i].x).toBeGreaterThan(rects[i - 1].x);
+    }
+  }
+});
+
 test("theme surfaces and coursework header remain distinguishable and use available width", async ({ browser }) => {
   for (const theme of ["light", "dark"]) {
     for (const width of [390, 768, 1024, 1180, 1440]) {
@@ -613,7 +727,10 @@ test("coursework schedule metadata and expandable course details render accessib
     await expect(course.locator(".course-row__subtitle")).toHaveText("The Emergence of Modern Medicine in Europe");
     await expect(course.locator(".course-row__details")).toContainText("Monica Libell");
     await expect(course.locator(".course-row__details")).toContainText("LEC 002");
-    await expect(course.locator(".course-row__note")).toContainText("HISTORY 100B/HISTORY 100ST");
+    await expect(course.locator(".course-row__note")).toHaveText("Shared lectures with HISTORY 100B, with a separate CalTeach discussion section.");
+    await expect(course.locator(".course-row__link").first()).toHaveText("Official Course Listing");
+    await expect(course.locator(".course-row__title")).toContainText("Special Topics in European History (CalTeach)");
+    await expect(course.locator(".course-row__details")).toContainText("Spring 2027");
 
     const description = course.locator("details").filter({ has: page.locator("summary", { hasText: "Course details" }) });
     await expect(description).toHaveCount(1);
@@ -623,10 +740,8 @@ test("coursework schedule metadata and expandable course details render accessib
     await expect(description).toContainText("medicine has been defined, practiced, and developed");
 
     const biography = course.locator("details").filter({ has: page.locator("summary", { hasText: "Instructor biography" }) });
-    await expect(biography).toHaveCount(1);
-    await biography.locator("summary").click();
-    await expect(biography).toHaveJSProperty("open", true);
-    await expect(biography).toContainText("Lund University, Sweden");
+    await expect(biography).toHaveCount(0);
+    await expect(page.getByText("Monica Libell earned her PhD", { exact: false })).toHaveCount(0);
     const widths = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
     expect(widths.document, `course detail layout at ${width}px`).toBeLessThanOrEqual(widths.viewport);
   }
