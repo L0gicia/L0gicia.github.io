@@ -166,6 +166,8 @@ include:
   - _pages
   - files
 exclude:
+  - _site-browser
+  - _site-styleguide
   - README.md
   - requirements-cv.txt
   - AGENTS.md
