@@ -1,5 +1,7 @@
 # Content Update Guide
 
+For a fresh checkout, deployment recovery, rollback, and static-hosting considerations, see [docs/RECOVERY.md](docs/RECOVERY.md).
+
 Use the templates in [docs/content-templates](docs/content-templates/) and edit the matching Markdown or YAML file. Ordinary additions should not require changes to Liquid, HTML, SCSS, JavaScript, or layout files. Read [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for shared components, [FUTURE_SECTIONS.md](docs/FUTURE_SECTIONS.md) before creating a section, and [SUSTAINABILITY.md](docs/SUSTAINABILITY.md) before changing dependency, citation, external-service, hosting, or URL policies. Collection records are the source of truth for their own academic facts; `coursework.yml` owns course facts; `academic.yml` owns shared profile, education, interests, honors, service, skills, and homepage copy.
 
 ## Academic Curation, Approval, and Privacy
