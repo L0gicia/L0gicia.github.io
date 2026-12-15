@@ -40,9 +40,9 @@
     "uglify": "uglifyjs node_modules/jquery/dist/jquery.min.js assets/js/plugins/jquery.greedy-navigation.js assets/js/_main.js assets/js/theme.js -c -m -o assets/js/main.min.js",
     "watch:js": "onchange \"assets/js/**/*.js\" -e \"assets/js/main.min.js\" -- npm run build:js",
     "build:js": "npm run uglify",
-    "validate:content": "ruby scripts/validate_content.rb && python3 scripts/validate_academic_sync.py",
+    "validate:content": "ruby scripts/validate_content.rb && python3 scripts/validate_academic_sync.py && python3 scripts/validate_content_schema.py && python3 scripts/validate_pdf_integrity.py && python3 scripts/validate_workflow_pins.py",
     "check:js": "node scripts/check_js_bundle.js",
-    "validate:links": "node scripts/validate_internal_links.js && ruby scripts/validate_redirects.rb",
+    "validate:links": "node scripts/validate_internal_links.js && ruby scripts/validate_redirects.rb && python3 scripts/site_manifest.py --site _site",
     "setup:browsers": "bash scripts/setup_browser_tests.sh",
     "test:quick": "npm run validate:content && npm run check:js",
     "test:smoke": "bash scripts/test_smoke.sh",
@@ -58,6 +58,7 @@
     "audit:monthly": "python3 scripts/monthly_advisory.py",
     "generate:cv": "python3 scripts/generate_cv.py",
     "build:cv": "python3 scripts/generate_cv.py && python3 scripts/build_cv_pdf.py --write",
-    "check:cv": "python3 scripts/generate_cv.py --check && python3 scripts/build_cv_pdf.py"
+    "check:cv": "python3 scripts/generate_cv.py --check && python3 scripts/build_cv_pdf.py",
+    "test:future-content": "python3 scripts/future_content_scenarios.py"
   }
 }

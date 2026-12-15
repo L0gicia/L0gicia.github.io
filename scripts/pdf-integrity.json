@@ -1,0 +1,10 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "David_Ni_Lie_Algebras_Decompositions_of_V_n_otimes_V_m_as_Irreducible_sl_2_C__Modules.pdf": "056e4823d21c8dd11a37b80135a8fba5f6d5b7cf1e322ddf89fd4420bf028c2f",
+    "Education_130_Research_Paper.pdf": "12ac8e8e862374dbd4fe42c3674c218c0ad75b3a7cdf5b5c351a9ee47f582502",
+    "The_Collatz_Conjecture_and_Non_Trivial_Cycles.pdf": "6608ce4a73c3341171907870cf59d4611793b35d0cff47650dc019c367572d7f"
+  },
+  "generated": ["cv.pdf"],
+  "policy": "Source PDFs are immutable without explicit owner approval. The generated CV is verified from files/cv.tex by the CV build checks."
+}

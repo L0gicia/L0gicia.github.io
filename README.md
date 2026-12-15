@@ -13,11 +13,12 @@ Built with Jekyll and the [AcademicPages](https://github.com/academicpages/acade
 - `_data/coursework.yml`: coursework and independent study.
 - `_portfolio/`: research and expository writing. Add `project_order` to each entry; smaller values appear first.
 - `_talks/` and `_teaching/`: talks and teaching experiences.
-- `_data/navigation.yml`: top navigation.
+- `_data/academic_sections.yml`: active section registry; page front matter supplies canonical routes and titles.
+- `_data/academic.yml`: shared profile, education, homepage, honors, service, skills, and CV configuration.
 - `files/`: PDF documents linked from pages.
 
 ## Local development
 
-With Ruby and Bundler installed, run `bundle install`, then `bundle exec jekyll serve` from the repository root. GitHub Pages handles site deployment; the Jekyll build-check workflow is a separate validation step.
+With Ruby and Bundler installed, run `bundle install`, then `bundle exec jekyll serve` from the repository root. For the authoritative field-by-field workflow, approval rules, lifecycle examples, CV/PDF rules, and recovery steps, read [CONTENT_GUIDE.md](CONTENT_GUIDE.md). GitHub Pages handles deployment; protected workflows validate and compare generated output to production.
 
 Template attribution and license are retained in `LICENSE`.

@@ -1,7 +1,7 @@
 ---
 permalink: /terms/
 title: "Terms and Privacy Policy"
-modified: 2026-12-14
+modified: 2026-12-15
 ---
 
 {% include base_path %}
@@ -12,6 +12,8 @@ modified: 2026-12-14
 The privacy of my visitors is extremely important. This Privacy Policy outlines the types of personal information that is received and collected and how it is used.
 
 This site uses Google Analytics 4 to measure site usage. Information handled by Google Analytics is subject to Google's privacy terms and the settings available in the browser. This page does not describe all data handling by GitHub Pages or your browser.
+
+Pages marked `mathjax: true` load MathJax 4 from jsDelivr to render TeX; browsers visiting those pages request the renderer from that CDN. Other pages do not load MathJax.
 
 ### Cookies and Browser Storage
 

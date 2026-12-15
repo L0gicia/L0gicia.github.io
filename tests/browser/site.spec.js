@@ -3,16 +3,21 @@
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 const path = require("node:path");
+const sourceManifest = require("./site-manifest");
 const mathJaxBundle = require.resolve("mathjax/tex-mml-chtml.js");
 const mathJaxFontRoot = path.dirname(require.resolve("@mathjax/mathjax-newcm-font/package.json"));
 
-const primaryRoutes = ["/portfolio/", "/talks/", "/teaching/", "/coursework/", "/cv/"];
-const contentRoutes = [
-  "/", "/portfolio/", "/talks/", "/teaching/", "/coursework/", "/cv/", "/terms/",
-  "/portfolio/lie-algebras-decompositions/", "/portfolio/Education-130-Paper/",
-  "/portfolio/collatz-non-trivial-cycles/"
-];
+const primaryRoutes = sourceManifest.navigation_routes;
+const contentRoutes = sourceManifest.routes;
+const mobileNavigationCount = sourceManifest.navigation.length;
+const graduateCourseCount = sourceManifest.coursework.by_level.graduate || 0;
+const totalCourseCount = sourceManifest.coursework.total;
 const viewportWidths = [320, 375, 390, 430, 768, 925, 1024, 1180, 1280, 1440, 1920];
+
+test("footer identifies the timestamp as the site build date", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".page__footer-copyright")).toContainText(/Site built on \d{4}-\d{2}-\d{2}/);
+});
 
 async function clickControl(page, locator, testInfo) {
   if (testInfo.project.name === "webkit-iphone17") {
@@ -91,6 +96,7 @@ test("profile links use local SVG icons without the unused Academicons styleshee
 });
 
 test("responsive routes have no overflow, duplicate IDs, or overlapping masthead controls", async ({ page }) => {
+  test.setTimeout(90000);
   for (const width of viewportWidths) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of contentRoutes) {
@@ -492,7 +498,7 @@ test("first paint keeps masthead geometry and control states stable with cold an
             if (width <= 600) {
               expect(frame.menuDisplay, `${cacheState} mobile hamburger`).not.toBe("none");
               expect(frame.mobileMenuHidden, `${cacheState} mobile menu starts closed`).toBe(true);
-              expect(frame.mobileMenuLinkCount, `${cacheState} mobile destinations exist before JS`).toBe(primaryRoutes.length + 1);
+              expect(frame.mobileMenuLinkCount, `${cacheState} mobile destinations exist before JS`).toBe(mobileNavigationCount);
               expect(frame.visibleHeaderItems, `${cacheState} header keeps only the site label visible`).toBe(1);
             }
           }
@@ -564,7 +570,7 @@ test("navigation destinations stay reachable through page changes, resize, zoom,
       await expect(menu, `${width}px navigation toggle`).toBeVisible();
       await menu.click();
       const links = page.locator("#site-nav-mobile-links a");
-      await expect(links).toHaveCount(primaryRoutes.length + 1);
+      await expect(links).toHaveCount(mobileNavigationCount);
       for (const route of primaryRoutes) {
         const link = page.locator(`#site-nav-mobile-links a[href$="${route}"]`);
         await expect(link, `${width}px ${route} link`).toBeVisible();
@@ -628,11 +634,17 @@ test("mobile CV section links retain 44px touch targets", async ({ page }) => {
 
 test("coursework filters remain functional and report the visible count", async ({ page }) => {
   await page.goto("/coursework/");
+  await expect(page.locator("[data-course-card]")).toHaveCount(totalCourseCount);
+  for (const [status, count] of Object.entries(sourceManifest.coursework.by_status)) {
+    await expect(page.locator(`[data-course-card][data-status="${status}"]`)).toHaveCount(count);
+  }
   await page.locator("#course-level-filter").selectOption("graduate");
-  await expect(page.locator("#course-filter-result")).toHaveText("Showing 1 of 17 courses and studies.");
-  await expect(page.locator('[data-course-card][data-level="graduate"]')).toBeVisible();
+  await expect(page.locator("#course-filter-result")).toHaveText(`Showing ${graduateCourseCount} of ${totalCourseCount} courses and studies.`);
+  await expect(page.locator('[data-course-card][data-level="graduate"]')).toHaveCount(graduateCourseCount);
+  await expect(page.locator('[data-course-card][data-level="graduate"]:visible')).toHaveCount(graduateCourseCount);
   await page.locator("#course-filters button[type=reset]").click();
-  await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
+  await expect(page.locator("#course-filter-result")).toHaveText(`Showing ${totalCourseCount} of ${totalCourseCount} courses and studies.`);
+  await expect(page.locator("[data-course-card]:visible")).toHaveCount(totalCourseCount);
 });
 
 test("primary navigation selection, hover, focus, and mobile keyboard states are consistent", async ({ page }) => {

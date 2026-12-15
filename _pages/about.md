@@ -45,6 +45,8 @@ redirect_from:
     <div class="academic-card-list">
       {% assign featured_projects = site.portfolio | where: "homepage", true | sort: "project_order" %}
       {% for project in featured_projects %}{% include portfolio-card.html project=project compact=true %}{% endfor %}
+      {% assign featured_records = site.academic_records | where: "homepage", true | sort: "date" | reverse %}
+      {% for record in featured_records %}{% include academic/record-card.html record=record %}{% endfor %}
     </div>
     <p><a class="academic-card__detail-link" href="{{ '/portfolio/' | relative_url }}">View all research and writing</a></p>
   </section>

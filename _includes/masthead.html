@@ -1,8 +1,18 @@
 {% include base_path %}
+{% assign active_nav_sections = site.data.academic_sections | where: "active", true %}
+{% assign compact_primary_nav = false %}
+{% if active_nav_sections.size > 5 %}{% assign compact_primary_nav = true %}{% endif %}
+{% for nav_section in active_nav_sections %}
+  {% assign nav_page = site.pages | where: "section_id", nav_section.id | first %}
+  {% if nav_page %}
+    {% assign nav_label = nav_page.navigation_label | default: nav_page.title %}
+    {% if nav_label.size > 22 %}{% assign compact_primary_nav = true %}{% endif %}
+  {% endif %}
+{% endfor %}
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav" aria-label="Main navigation">
+      <nav id="site-nav" class="greedy-nav{% if compact_primary_nav %} greedy-nav--compact{% endif %}" aria-label="Main navigation">
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}">
             <a href="{{ base_path }}/"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}><span class="masthead__site-name--full">{{ site.title }}</span><span class="masthead__site-name--short">{{ site.title | split: ' / ' | first }}</span></a>

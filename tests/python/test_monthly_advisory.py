@@ -3,13 +3,23 @@ import unittest
 import urllib.error
 from unittest.mock import Mock
 
-from scripts.monthly_advisory import build_report, check_url, course_review, is_internal, profile_reviews, site_origin, term_end_date
+from scripts.monthly_advisory import build_report, check_url, course_review, is_internal, profile_reviews, rotate_urls, site_origin, term_end_date
 from scripts.summarize_maintenance import summarize
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
 class AdvisoryTests(unittest.TestCase):
+    def test_url_rotation_covers_capped_urls_across_months(self):
+        urls = [f"https://example.test/{index}" for index in range(7)]
+        april = rotate_urls(urls, dt.date(2026, 4, 1), limit=3)
+        may = rotate_urls(urls, dt.date(2026, 5, 1), limit=3)
+        june = rotate_urls(urls, dt.date(2026, 6, 1), limit=3)
+        july = rotate_urls(urls, dt.date(2026, 7, 1), limit=3)
+        self.assertEqual(len(april), 3)
+        self.assertEqual(set(april + may + june + july), set(urls))
+        self.assertEqual(april, rotate_urls(urls, dt.date(2026, 4, 30), limit=3))
+
     def test_term_season_end_proxies_and_unknown_terms(self):
         self.assertEqual(term_end_date("Spring 2026"), dt.date(2026, 5, 31))
         self.assertEqual(term_end_date("Summer 2026"), dt.date(2026, 8, 31))

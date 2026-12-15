@@ -63,6 +63,14 @@ redirect_from:
         <p>{{ project.academic_context | escape }}{% if project.mentor %}; mentor: {{ project.mentor | escape }}{% endif %}. {{ project.cv_summary | default: project.excerpt | escape }} <a href="{{ project.paperurl | relative_url }}">Read the project PDF</a>.</p>
       </article>
     {% endfor %}
+    {% assign cv_records = site.academic_records | where: "cv", true | sort: "date" | reverse %}
+    {% for record in cv_records %}
+      <article class="academic-cv-entry">
+        <div class="academic-cv-entry__header"><h3><a href="{{ record.url | relative_url }}">{{ record.cv_title | default: record.title | escape }}</a></h3><span>{% if record.date %}{{ record.date | date: "%B %-d, %Y" }}{% else %}{{ record.completion_term | default: record.status | escape }}{% endif %}</span></div>
+        <p>{{ record.record_type | escape }}{% if record.venue %} · {{ record.venue | escape }}{% elsif record.context %} · {{ record.context | escape }}{% endif %}. {{ record.cv_summary | default: record.summary | escape }}</p>
+        {% include academic/resources.html resources=record.resources title=record.title %}
+      </article>
+    {% endfor %}
   </section>
 
   <section class="academic-cv-section" id="talks" aria-labelledby="cv-talks-heading">
