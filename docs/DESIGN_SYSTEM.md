@@ -1,5 +1,7 @@
 # Academic Design System
 
+Profile links use the shared `academic/profile-icon.html` inline SVG registry. Location, institution, email, GitHub, LinkedIn and YouTube have dedicated shapes; other configured academic and social links use a neutral link glyph until an approved local shape is added. The component reserves dimensions in markup and does not depend on icon fonts. The GitHub path is reused from the existing footer icon; the other simple shapes are maintained in this repository. The development showcase includes synthetic future-link examples and is excluded from production.
+
 This site uses the AcademicPages/Jekyll foundation with a shared token layer and small composable academic components. Preserve the existing understated teal, neutral, light/dark appearance. Prefer existing components and page variants before adding CSS, JavaScript, or a custom layout.
 
 ## Sources of truth
