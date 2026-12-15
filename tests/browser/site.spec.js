@@ -124,7 +124,8 @@ test("other academic collections keep the shared width-aware card grids", async 
     await expect(page.locator("#profile-sidebar")).toBeHidden();
     const grids = await page.locator(".academic-card-list, .course-groups, .academic-navigation-cards").evaluateAll((elements) => elements.map((element) => {
       const width = element.getBoundingClientRect().width;
-      const columns = getComputedStyle(element).gridTemplateColumns.split(" ").length;
+      const style = getComputedStyle(element);
+      const columns = style.display === "grid" ? style.gridTemplateColumns.split(" ").length : Number(style.columnCount);
       const children = [...element.children].filter((child) => child.getBoundingClientRect().width > 0);
       const widestChild = Math.max(0, ...children.map((child) => child.getBoundingClientRect().width));
       const compactPanel = Boolean(element.closest(".academic-home__navigation"));
