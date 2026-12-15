@@ -70,4 +70,4 @@ If a domain is chosen, first make the CV generator and link checks derive their 
 
 ## External Services and Privacy Note
 
-The current Terms and Privacy page describes GA4, local storage, GitHub Pages, and currently disabled comments/advertising. The site also requests MathJax and Academicons assets from jsDelivr. That is a potential disclosure gap because those requests contact a CDN; changing the text can be reviewed as a wording-only update without changing the current services or privacy practices. This proposal does not change analytics, cookies, storage, or external requests.
+The current Terms and Privacy page describes GA4, local storage, GitHub Pages, and currently disabled comments/advertising. The site requests MathJax assets from jsDelivr, while social profile icons are rendered with local inline SVG and do not depend on the Academicons CDN. These third-party asset requests contact external hosts. No analytics, cookies, or local-storage behavior is changed by this implementation.
