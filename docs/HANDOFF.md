@@ -3,7 +3,7 @@
 ## Current State
 
 - Latest `master`: `d48a94c8004d158c6b4c65e0b0361a55b50f5803`; PR #19 merged. Pages deployment run `49433851662` succeeded. Validation run `49433851710` passed quality and Chromium/WebKit/Firefox browser jobs.
-- Current task: SITE-014, targeted typography/layout/first-paint polish on branch `site/visual-polish-pass`, based on latest master. PR not yet opened.
+- Current task: SITE-014, targeted typography/layout/first-paint polish. PR #20 (`d272810`) is open against latest master `d48a94c`; hosted checks are pending.
 
 ## Recently Completed
 
@@ -20,4 +20,4 @@
 - Local `npm run validate:content`, `npm run check:cv`, strict production Jekyll build, `npm run validate:links` (933 references), `npm run check:js`, and 18 Chromium tests passed on the SITE-013 merged master.
 - SITE-014 strict test-config and production Jekyll builds passed. The final local Chromium run passed 19/19 tests, including typography, compact panels, sidebar reflow, mobile navigation, WCAG checks, and cold/warm first-paint geometry. Local content validation passed (21 permalinks, 4 local PDFs, synchronized CV metadata); CV consistency passed; 933 internal references passed; the compiled JavaScript bundle matches source. The initial 17/19 run exposed two stale assertions; the final assertions were corrected to recognize the designed two-column Explore panel and actual coursework row markup.
 - Before/after captures were compared at identical 390px and 1440px widths, in both themes and sidebar states, for the homepage and CV. Captures are review artifacts; no visual screenshot comparison dependency was added.
-- Local Chromium validation is complete. Local Firefox/WebKit remain unavailable because browser system libraries cannot be installed in this environment. The PR's required GitHub Actions cross-browser workflow will provide current-branch Firefox/WebKit verification.
+- Local Chromium validation is complete. Local Firefox/WebKit remain unavailable because browser system libraries cannot be installed in this environment. PR #20's required GitHub Actions cross-browser workflow will provide current-branch Firefox/WebKit verification. Do not merge before user review.
