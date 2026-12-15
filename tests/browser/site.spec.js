@@ -30,6 +30,16 @@ test.beforeEach(async ({ context }) => {
   });
 });
 
+test("profile links use local SVG icons without the unused Academicons stylesheet", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('link[href*="academicons"]')).toHaveCount(0);
+  const icons = page.locator("#profile-sidebar .author__urls svg.profile-social-icon");
+  await expect(icons).not.toHaveCount(0);
+  await expect(icons.first()).toHaveAttribute("aria-hidden", "true");
+  await expect(icons.first()).toHaveAttribute("width", "1.25em");
+  await expect(icons.first()).toHaveAttribute("height", "1em");
+});
+
 test("responsive routes have no overflow, duplicate IDs, or overlapping masthead controls", async ({ page }) => {
   for (const width of viewportWidths) {
     await page.setViewportSize({ width, height: 900 });
