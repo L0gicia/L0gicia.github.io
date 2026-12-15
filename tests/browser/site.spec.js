@@ -124,7 +124,8 @@ test("other academic collections keep the shared width-aware card grids", async 
     await expect(page.locator("#profile-sidebar")).toBeHidden();
     const grids = await page.locator(".academic-card-list, .course-groups, .academic-navigation-cards").evaluateAll((elements) => elements.map((element) => {
       const width = element.getBoundingClientRect().width;
-      const columns = getComputedStyle(element).gridTemplateColumns.split(" ").length;
+      const style = getComputedStyle(element);
+      const columns = style.display === "grid" ? style.gridTemplateColumns.split(" ").length : Number(style.columnCount);
       const children = [...element.children].filter((child) => child.getBoundingClientRect().width > 0);
       const widestChild = Math.max(0, ...children.map((child) => child.getBoundingClientRect().width));
       const compactPanel = Boolean(element.closest(".academic-home__navigation"));
@@ -555,6 +556,63 @@ test("coursework filters remain functional and report the visible count", async 
   await expect(page.locator('[data-course-card][data-level="graduate"]')).toBeVisible();
   await page.locator("#course-filters button[type=reset]").click();
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
+});
+
+test("course category disclosures work with filters and keyboard", async ({ page }) => {
+  await page.goto("/coursework/");
+  const group = page.locator("[data-course-group]").filter({ has: page.getByRole("heading", { name: /Lower-Division Mathematics/ }) });
+  const details = group.locator("details.course-group__disclosure");
+  await expect(details).toHaveJSProperty("open", true);
+  await details.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(details).toHaveJSProperty("open", false);
+  await expect(group.locator("[data-course-group-count]")).toBeVisible();
+  await page.locator("#course-level-filter").selectOption("graduate");
+  await expect(group).toBeHidden();
+  await page.locator("#course-filters button[type=reset]").click();
+  await expect(group).toBeVisible();
+  await expect(details).toHaveJSProperty("open", false);
+  await details.locator("summary").click();
+  await expect(details).toHaveJSProperty("open", true);
+  const stem = page.locator("[data-course-group]").filter({ has: page.getByRole("heading", { name: /STEM Education/ }) }).locator("details.course-group__disclosure");
+  await expect(stem).toHaveJSProperty("open", true);
+  await stem.locator(":scope > summary").click();
+  await expect(stem).toHaveJSProperty("open", false);
+});
+
+test("course disclosures remain usable without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/coursework/");
+  const details = page.locator("details.course-group__disclosure").first();
+  await expect(details).toHaveAttribute("open", "");
+  await details.locator("summary").click();
+  await expect(details).not.toHaveAttribute("open", "");
+  await details.locator("summary").click();
+  await expect(details.locator("[data-course-card]").first()).toBeVisible();
+  await context.close();
+});
+
+test("course groups remain compact and follow reading order", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/coursework/");
+  const disclosure = page.locator("details.course-group__disclosure").first();
+  await disclosure.locator(":scope > summary").click();
+  const rects = await page.locator("[data-course-group]").evaluateAll((groups) => groups.map((group) => {
+    const rect = group.getBoundingClientRect();
+    return { x: rect.x, y: rect.y, bottom: rect.bottom, height: rect.height };
+  }));
+  expect(rects[2].height).toBeLessThan(100);
+  expect(rects[4].height).toBeLessThan(rects[3].height);
+  expect(rects[5].height).toBeLessThan(rects[3].height);
+  for (let i = 1; i < rects.length; i += 1) {
+    if (Math.abs(rects[i].x - rects[i - 1].x) < 2) {
+      expect(rects[i].y - rects[i - 1].bottom).toBeGreaterThanOrEqual(0);
+      expect(rects[i].y - rects[i - 1].bottom).toBeLessThan(40);
+    } else {
+      expect(rects[i].x).toBeGreaterThan(rects[i - 1].x);
+    }
+  }
 });
 
 test("theme surfaces and coursework header remain distinguishable and use available width", async ({ browser }) => {
