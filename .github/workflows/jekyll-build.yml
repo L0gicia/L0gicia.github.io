@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [master]
   workflow_dispatch:
+    inputs:
+      capture_review_matrix:
+        description: Run measured smoke/performance checks and capture owner-review candidates
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -37,6 +43,9 @@ jobs:
           python-version: "3.12"
       - name: Install pinned CV generation dependency
         run: python -m pip install --requirement requirements-cv.txt
+      - name: Test deterministic maintenance advisory rules
+        id: python_tests
+        run: python3 -m unittest discover -s tests/python -v
       - name: Install LaTeX and PDF verification tools
         run: |
           sudo apt-get update
@@ -44,12 +53,16 @@ jobs:
       - name: Install pinned JavaScript dependencies
         run: npm ci
       - name: Validate academic content
+        id: content
         run: npm run validate:content
       - name: Check compiled JavaScript bundle
+        id: javascript
         run: npm run check:js
       - name: Check generated LaTeX and PDF consistency
+        id: cv
         run: npm run check:cv
       - name: Build site
+        id: production_build
         run: |
           printf 'asset_version: "%s"\n' "$GITHUB_SHA" > "$RUNNER_TEMP/asset-version.yml"
           bundle exec jekyll build --strict_front_matter --config "_config.yml,$RUNNER_TEMP/asset-version.yml"
@@ -57,14 +70,25 @@ jobs:
         env:
           JEKYLL_ENV: production
       - name: Validate generated internal links and assets
+        id: links
         run: npm run validate:links
       - name: Ensure development showcase is absent from production output
+        id: production_fixtures
         run: python3 scripts/validate_styleguide.py production
+      - name: Publish short-lived production-equivalent preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-equivalent-static-preview
+          path: _site/
+          if-no-files-found: error
+          retention-days: 1
       - name: Build and validate development component showcase
+        id: showcase
         run: |
           bundle exec jekyll build --strict_front_matter --config _config.yml,_config.styleguide.yml --destination _site-styleguide
           python3 scripts/validate_styleguide.py showcase
       - name: Build browser-test site
+        id: browser_site
         run: bundle exec jekyll build --strict_front_matter --config _config.yml,_config.browser-tests.yml,_config.styleguide.yml --destination _site-browser
         env:
           JEKYLL_ENV: production
@@ -75,11 +99,52 @@ jobs:
           path: _site-browser/
           if-no-files-found: error
           retention-days: 1
+      - name: Summarize exact-commit quality checks
+        if: always()
+        env:
+          PYTHON_TEST_RESULT: ${{ steps.python_tests.outcome }}
+          CONTENT_RESULT: ${{ steps.content.outcome }}
+          JAVASCRIPT_RESULT: ${{ steps.javascript.outcome }}
+          CV_RESULT: ${{ steps.cv.outcome }}
+          BUILD_RESULT: ${{ steps.production_build.outcome }}
+          LINKS_RESULT: ${{ steps.links.outcome }}
+          FIXTURES_RESULT: ${{ steps.production_fixtures.outcome }}
+          SHOWCASE_RESULT: ${{ steps.showcase.outcome }}
+          BROWSER_SITE_RESULT: ${{ steps.browser_site.outcome }}
+        run: |
+          {
+            echo "# Quality report for $GITHUB_SHA"
+            echo "- Deterministic Python acceptance/gate tests: ${PYTHON_TEST_RESULT:-unrun}"
+            echo "- Content: ${CONTENT_RESULT:-unrun}"
+            echo "- Compiled JavaScript: ${JAVASCRIPT_RESULT:-unrun}"
+            echo "- CV generation, tagged-PDF, text order and links: ${CV_RESULT:-unrun}"
+            echo "- Strict production build and asset version: ${BUILD_RESULT:-unrun}"
+            echo "- Internal links and redirects: ${LINKS_RESULT:-unrun}"
+            echo "- Production fixture exclusion: ${FIXTURES_RESULT:-unrun}"
+            echo "- Development showcase: ${SHOWCASE_RESULT:-unrun}"
+            echo "- Same-run browser-test site artifact: ${BROWSER_SITE_RESULT:-unrun}"
+            echo "- Browser execution: see the protected aggregate browser check and per-engine reports."
+            echo "- Local performance/screenshots are optional manual-dispatch artifacts, not assumed from this CI run."
+          } >> "$GITHUB_STEP_SUMMARY"
 
-  browser-regression:
-    name: Browser regression (Chromium, WebKit, Firefox)
+  browser-project:
+    name: Browser project (${{ matrix.group }})
     needs: quality
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: chromium
+            engine: chromium
+            projects: "--project=chromium"
+          - group: firefox
+            engine: firefox
+            projects: "--project=firefox"
+          - group: webkit
+            engine: webkit
+            projects: "--project=webkit --project=webkit-iphone17"
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -99,19 +164,114 @@ jobs:
         with:
           name: browser-test-site
           path: _site
+      - name: Cache pinned Playwright browser binaries
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ubuntu-24.04-playwright-1.56.1-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ubuntu-24.04-playwright-1.56.1-${{ matrix.engine }}-
       - name: Install Playwright browsers and Linux system dependencies
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Capture candidate review matrix
+        if: github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
+        run: node scripts/capture_review_matrix.js
+      - name: Measure local performance baseline
+        if: github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
+        run: node scripts/measure_performance.js
       - name: Run browser, responsive, keyboard, storage, theme, filter, and contrast checks
-        run: npm run test:browser -- --reporter=list,html
+        run: |
+          start=$SECONDS
+          if npx playwright test $PLAYWRIGHT_PROJECTS --reporter=list,html; then status=0; else status=$?; fi
+          duration=$((SECONDS - start))
+          echo "$duration" > browser-test-duration.txt
+          echo "${PROJECT_GROUP} Playwright duration: ${duration}s (test execution only; setup and queue excluded)." >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
         env:
+          PROJECT_GROUP: ${{ matrix.group }}
+          PLAYWRIGHT_PROJECTS: ${{ matrix.projects }}
           PLAYWRIGHT_HTML_OPEN: never
+          PLAYWRIGHT_JSON_OUTPUT_NAME: browser-test-results.json
+      - name: Set up Ruby for measured smoke tier
+        if: github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+      - name: Run and time focused smoke tier
+        if: github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
+        run: |
+          start=$(date +%s)
+          if npm run test:smoke; then result=passed; status=0; else status=$?; result=failed; fi
+          end=$(date +%s)
+          duration=$((end - start))
+          echo "Focused smoke tier: $result in ${duration}s (Ruby/Jekyll build plus Chromium checks)." >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Record browser project result
+        if: always()
+        env:
+          PROJECT_GROUP: ${{ matrix.group }}
+          PROJECT_NAMES: ${{ matrix.projects }}
+          PROJECT_STATUS: ${{ job.status }}
+        run: |
+          duration=0
+          if test -f browser-test-duration.txt; then duration=$(cat browser-test-duration.txt); fi
+          python3 scripts/record_playwright_result.py \
+            --json browser-test-results.json \
+            --output browser-result \
+            --group "$PROJECT_GROUP" \
+            --projects "$(echo "$PROJECT_NAMES" | sed 's/--project=//g')" \
+            --status "$PROJECT_STATUS" \
+            --duration "$duration"
       - name: Save browser report and failure evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: browser-report
+          name: browser-report-${{ matrix.group }}
           path: |
             playwright-report/
             test-results/
           if-no-files-found: warn
           retention-days: 7
+      - name: Save owner-review candidate screenshots
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-review-matrix
+          path: .artifacts/review-candidate/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Save performance lab report
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-lab-report
+          path: .artifacts/performance/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Save matrix result marker
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-result-${{ matrix.group }}
+          path: browser-result/
+          if-no-files-found: error
+          retention-days: 1
+
+  browser-regression:
+    name: Browser regression (Chromium, WebKit, Firefox)
+    needs: browser-project
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Retrieve all browser project result markers
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          pattern: browser-result-*
+          path: browser-results
+          merge-multiple: false
+      - name: Require every expected browser project to pass
+        env:
+          MATRIX_RESULT: ${{ needs.browser-project.result }}
+        run: python3 scripts/check_browser_matrix.py --results browser-results --matrix-result "$MATRIX_RESULT" | tee -a "$GITHUB_STEP_SUMMARY"

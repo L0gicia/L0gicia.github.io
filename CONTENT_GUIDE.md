@@ -8,6 +8,8 @@ Course `instructor_bio` is retained in canonical data but omitted from rendered 
 
 Use the templates in [docs/content-templates](docs/content-templates/) and edit the matching Markdown or YAML file. Ordinary additions should not require changes to Liquid, HTML, SCSS, JavaScript, or layout files. Read [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for shared components, [FUTURE_SECTIONS.md](docs/FUTURE_SECTIONS.md) before creating a section, and [SUSTAINABILITY.md](docs/SUSTAINABILITY.md) before changing dependency, citation, external-service, hosting, or URL policies. Collection records are the source of truth for their own academic facts; `coursework.yml` owns course facts; `academic.yml` owns shared profile, education, interests, honors, service, skills, and homepage copy.
 
+Optional coursework `mathematical_topics` accepts only `Logic`, `Algebra and Number Theory`, and `Analysis`; it may contain multiple verified, approved topics. Do not assign topics to existing courses without approval. The current level/status interface remains the default. Future grouping by `term` or topic must reuse the canonical course records and preserve existing filters, counts, reset and no-JavaScript access; public activation requires separate review. See [FUTURE_SECTIONS.md](docs/FUTURE_SECTIONS.md).
+
 ## Academic Curation, Approval, and Privacy
 
 - Treat the website as a curated academic portfolio, not an exhaustive coursework archive. Favor relevance, quality, originality, and meaningful contributions over the number of entries.
