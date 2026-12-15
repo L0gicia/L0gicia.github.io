@@ -18,14 +18,14 @@ jobs:
       pages: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.2"
           bundler-cache: true
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
       - name: Install pinned CV generation dependency
@@ -35,7 +35,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended poppler-utils
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
           cache: npm
@@ -57,10 +57,18 @@ jobs:
           JEKYLL_ENV: production
       - name: Validate generated internal links and assets
         run: npm run validate:links
+      - name: Generate source-derived verification manifest
+        run: python3 scripts/site_manifest.py --output "$RUNNER_TEMP/site-manifest.json"
+      - name: Save source-derived verification manifest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: source-site-manifest
+          path: ${{ runner.temp }}/site-manifest.json
+          retention-days: 1
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Upload production site artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: _site
 
@@ -80,7 +88,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
 
   verify:
     name: Verify published site against artifact
@@ -90,19 +98,24 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: github-pages
           path: pages-artifact
       - name: Extract deployment artifact
         run: mkdir expected-site && tar -xf pages-artifact/artifact.tar -C expected-site
+      - name: Retrieve source-derived verification manifest
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: source-site-manifest
+          path: source-manifest
       - name: Verify published routes, assets, and PDFs
         env:
           DEPLOYED_URL: ${{ needs.deploy.outputs.page_url }}
-        run: python3 scripts/verify_deployment.py --artifact expected-site --origin "$DEPLOYED_URL" --sha "$GITHUB_SHA"
+        run: python3 scripts/verify_deployment.py --artifact expected-site --origin "$DEPLOYED_URL" --sha "$GITHUB_SHA" --manifest source-manifest/site-manifest.json
       - name: Set up Node.js for live behavior smoke test
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
           cache: npm
@@ -113,10 +126,11 @@ jobs:
       - name: Verify deployed navigation, filters, and CV download
         env:
           LIVE_SITE_URL: ${{ needs.deploy.outputs.page_url }}
+          SITE_MANIFEST_PATH: source-manifest/site-manifest.json
         run: npx playwright test --config playwright.deployment.config.js --reporter=list,html
       - name: Upload deployed-site browser evidence
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: deployed-site-browser-evidence
           path: |

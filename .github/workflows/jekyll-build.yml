@@ -26,19 +26,19 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.2"
           bundler-cache: true
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
           cache: npm
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
       - name: Install pinned CV generation dependency
@@ -84,7 +84,7 @@ jobs:
         id: production_fixtures
         run: python3 scripts/validate_styleguide.py production
       - name: Publish short-lived production-equivalent preview
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: production-equivalent-static-preview
           path: _site/
@@ -100,8 +100,10 @@ jobs:
         run: bundle exec jekyll build --strict_front_matter --config _config.yml,_config.browser-tests.yml,_config.styleguide.yml --destination _site-browser
         env:
           JEKYLL_ENV: production
+      - name: Save canonical source manifest with browser-test site
+        run: python3 scripts/site_manifest.py --output _site-browser/site-manifest.json
       - name: Save browser-test site for this run
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: browser-test-site
           path: _site-browser/
@@ -160,25 +162,25 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
           cache: npm
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
       - name: Install pinned JavaScript dependencies
         run: npm ci
       - name: Retrieve browser-test site from this run
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: browser-test-site
           path: _site
       - name: Cache pinned Playwright browser binaries
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.cache/ms-playwright
           key: ubuntu-24.04-playwright-1.56.1-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
@@ -186,6 +188,22 @@ jobs:
             ubuntu-24.04-playwright-1.56.1-${{ matrix.engine }}-
       - name: Install Playwright browsers and Linux system dependencies
         run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Set up Ruby for isolated future-content pipeline
+        if: matrix.group == 'chromium'
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+      - name: Install isolated CV PDF build tools
+        if: matrix.group == 'chromium'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended poppler-utils
+      - name: Exercise future academic growth in the full isolated pipeline
+        if: matrix.group == 'chromium'
+        env:
+          RUN_SYNTHETIC_BROWSER: "1"
+        run: npm run test:future-content
       - name: Capture candidate review matrix
         if: github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
         env:
@@ -208,9 +226,10 @@ jobs:
         if: matrix.group == 'chromium'
         env:
           VISUAL_REFERENCE_URL: https://l0gicia.github.io/
+          VISUAL_REFERENCE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}
           VISUAL_SNAPSHOT_DIR: ${{ runner.temp }}/phase1-visual-reference
         run: node scripts/capture_visual_reference.js
-      - name: Verify pinned visual snapshot comparison and failure detection
+      - name: Verify stable component snapshots and failure detection
         if: matrix.group == 'chromium'
         env:
           VISUAL_SNAPSHOT_DIR: ${{ runner.temp }}/phase1-visual-reference
@@ -218,7 +237,7 @@ jobs:
           start=$SECONDS
           if npm run test:visual; then status=0; result=passed; else status=$?; result=failed; fi
           duration=$((SECONDS - start))
-          echo "Pinned Chromium route snapshot comparison and changed-fixture detection: $result in ${duration}s; technical candidate, not owner-approved." >> "$GITHUB_STEP_SUMMARY"
+          echo "Stable synthetic component snapshots and changed-fixture detection: $result in ${duration}s; exact protected-base CSS reference, not owner-approved." >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
       - name: Run browser, responsive, keyboard, storage, theme, filter, and contrast checks
         run: |
@@ -235,7 +254,7 @@ jobs:
           PLAYWRIGHT_JSON_OUTPUT_NAME: browser-test-results.json
       - name: Set up Ruby for measured smoke tier
         if: github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.2"
           bundler-cache: true
@@ -268,7 +287,7 @@ jobs:
             --duration "$duration"
       - name: Save browser report and failure evidence
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: browser-report-${{ matrix.group }}
           path: |
@@ -278,7 +297,7 @@ jobs:
           retention-days: 7
       - name: Save owner-review candidate screenshots
         if: always() && github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: candidate-review-matrix
           path: .artifacts/review-candidate/
@@ -286,7 +305,7 @@ jobs:
           retention-days: 7
       - name: Save performance lab report
         if: always() && github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: performance-lab-report
           path: .artifacts/performance/
@@ -294,7 +313,7 @@ jobs:
           retention-days: 7
       - name: Save matrix result marker
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: browser-result-${{ matrix.group }}
           path: browser-result/
@@ -308,10 +327,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository gate scripts
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Retrieve all browser project result markers
         if: always()
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: browser-result-*
           path: browser-results

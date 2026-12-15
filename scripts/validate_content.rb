@@ -12,7 +12,7 @@ COLLECTION_REQUIREMENTS = {
 }.freeze
 COURSE_STATUSES = %w[planned ongoing completed].freeze
 WORK_STAGES = %w[project preprint publication].freeze
-CV_CODE_PATTERN = /\b(?:MATH|EDSTEM|EDUC|HIST)\s+[A-Z]?\d+[A-Z]*\b/
+CV_CODE_PATTERN = /\A[A-Z][A-Z0-9-]*\s+[A-Z0-9]+\z/
 errors = []
 permalinks = {}
 pdf_references = {}
@@ -249,7 +249,9 @@ if !File.file?(latex_path)
 else
   latex_source = File.read(latex_path)
   coursework_section = latex_source[/\\section\{Selected Mathematics Coursework\}(.*?)\\section\{Talks\}/m, 1].to_s
-  pdf_codes = coursework_section.scan(CV_CODE_PATTERN).map { |code| code.gsub(/\s+/, " ").strip }.uniq.sort
+  pdf_codes = coursework_section.scan(/\\textbf\{([^{}]+)\}/).flatten
+    .select { |value| value.match?(CV_CODE_PATTERN) }
+    .map { |code| code.gsub(/\s+/, " ").strip }.uniq.sort
   selected_codes = selected_course_codes.uniq.sort
   errors << "CV selected course-code mismatch: source data #{selected_codes.join(', ')}; LaTeX #{pdf_codes.join(', ')}" unless selected_codes == pdf_codes
   unknown = selected_codes - coursework_codes

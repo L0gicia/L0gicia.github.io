@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 import yaml
+from validate_content_schema import load_yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 ERRORS: list[str] = []
@@ -13,7 +14,7 @@ ERRORS: list[str] = []
 
 def load(path: Path):
     try:
-        return yaml.safe_load(path.read_text(encoding="utf-8"))
+        return load_yaml(path.read_text(encoding="utf-8"))
     except (OSError, yaml.YAMLError) as error:
         ERRORS.append(f"{path.relative_to(ROOT)}: {error}")
         return None
@@ -28,7 +29,7 @@ def records(directory: str) -> list[tuple[Path, dict]]:
             ERRORS.append(f"{path.relative_to(ROOT)}: missing front matter")
             continue
         try:
-            metadata = yaml.safe_load(match.group(1))
+            metadata = load_yaml(match.group(1))
         except yaml.YAMLError as error:
             ERRORS.append(f"{path.relative_to(ROOT)}: invalid YAML ({error})")
             continue
@@ -83,7 +84,11 @@ if 'where: "cv", true' not in web_cv or "site.data.coursework" not in web_cv:
 
 latex_path = ROOT / "files/cv.tex"
 latex = latex_path.read_text(encoding="utf-8") if latex_path.exists() else ""
-latex_codes = set(re.findall(r"\\textbf\{((?:MATH|EDSTEM|EDUC|HIST)\s+[A-Z]?\d+[A-Z]*)\}", latex))
+latex_codes = {
+    code.strip()
+    for code in re.findall(r"\\textbf\{([^{}]+)\}", latex)
+    if re.fullmatch(r"[A-Z][A-Z0-9-]*\s+[A-Z0-9]+", code.strip())
+}
 if selected_codes != latex_codes:
     ERRORS.append(f"files/cv.tex: selected coursework codes differ from source data (data-only {sorted(selected_codes-latex_codes)}, CV-only {sorted(latex_codes-selected_codes)})")
 

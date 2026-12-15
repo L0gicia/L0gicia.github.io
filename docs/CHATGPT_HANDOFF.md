@@ -8,7 +8,7 @@
 
 ## Useful entry points
 
-- Canonical site and academic data: `_data/`, `_pages/`, `_portfolio/`, `_talks/`, `_teaching/`; active section registry: `_data/sections.yml`.
+- Canonical site and academic data: `_data/`, `_pages/`, `_portfolio/`, `_talks/`, `_teaching/`, `_academic_records/`; active section registry: `_data/academic_sections.yml`.
 - Shared layouts/includes/styles: `_layouts/`, `_includes/`, `_sass/design-system/`, `_sass/theme/`.
 - Content/build checks: `scripts/`, `package.json`, `Gemfile.lock`, `requirements-cv.txt`; Playwright suite: `tests/browser/site.spec.js` and `playwright.config.js`.
 - Build/deploy workflows: `.github/workflows/jekyll-build.yml`, `pages-deploy.yml`, and `monthly-maintenance.yml`.
@@ -19,7 +19,7 @@
 - Required checks are exactly `Build, content, links, and bundle` and `Browser regression (Chromium, WebKit, Firefox)`; the latter covers Chromium, Firefox, desktop WebKit and 402×874 iPhone-sized WebKit emulation.
 - Preserve approved facts, current URLs/PDFs, AcademicPages attribution, the exact footer AI disclosure, approved sans-serif typography/palettes and historical visual references. Do not infer that automated tests approve visual changes or establish physical-device/assistive-technology compatibility.
 - Preserve no-JS, storage-failure, reduced-motion, focus/touch, stable-first-paint and production-fixture protections. Do not automatically merge Dependabot proposals, change repository settings or bypass required checks.
-- The owner has not approved candidate visual captures unless a later handoff explicitly records that approval. Owner-only security settings, visual approval, physical iPhone/VoiceOver and other manual accessibility reviews must stay identified as pending until performed by the owner.
+- The owner reported current appearance acceptance on 2026-12-15; this is not approval of a particular automated screenshot. An owner-provided Advanced Security export reported dependency alerts/version updates, secret scanning/push protection, and auto-triage enabled; API-level settings verification remains unavailable to this integration. Physical iPhone, VoiceOver/other assistive-technology operation, and independent backup remain unverified unless a later handoff records new evidence.
 
 ## Workflow preferences
 

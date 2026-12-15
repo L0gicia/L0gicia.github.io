@@ -7,7 +7,7 @@ require "cgi"
 
 root = File.expand_path("..", __dir__)
 site = File.expand_path(ARGV.fetch(0, "_site"), root)
-config = YAML.safe_load_file(File.join(root, "_config.yml"), permitted_classes: [Date, Time], aliases: true)
+config = YAML.safe_load_file(ENV.fetch("SITE_CONFIG", File.join(root, "_config.yml")), permitted_classes: [Date, Time], aliases: true)
 origin = config.fetch("url").to_s.sub(%r{/+\z}, "")
 base = config.fetch("baseurl", "").to_s.sub(%r{/+\z}, "")
 errors = []

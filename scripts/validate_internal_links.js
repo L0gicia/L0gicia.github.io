@@ -4,7 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
-const root = path.resolve(__dirname, "..", "_site");
+const root = path.resolve(process.env.SITE_DIR || path.join(__dirname, "..", "_site"));
 const siteConfig = JSON.parse(execFileSync("python3", ["-c", "import json,sys,yaml; c=yaml.safe_load(open(sys.argv[1])); print(json.dumps({'url': c['url'], 'baseurl': c.get('baseurl', '')}))", process.env.SITE_CONFIG || path.resolve(__dirname, "..", "_config.yml")], { encoding: "utf8" }));
 const origin = new URL(siteConfig.url).origin;
 const basePath = (siteConfig.baseurl || "").replace(/\/$/, "");

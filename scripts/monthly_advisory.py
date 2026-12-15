@@ -53,6 +53,15 @@ def _month_index(year: int, month: int) -> int:
     return year * 12 + month - 1
 
 
+def rotate_urls(urls: list[str], today: dt.date, limit: int = REQUEST_LIMIT) -> list[str]:
+    """Choose a deterministic monthly window so capped lists do not starve."""
+    if limit <= 0 or not urls:
+        return []
+    count = min(limit, len(urls))
+    start = ((_month_index(today.year, today.month) - 1) * limit) % len(urls)
+    return [urls[(start + offset) % len(urls)] for offset in range(count)]
+
+
 def profile_reviews(data: dict, today: dt.date) -> list[str]:
     """Suggest reviews only for explicit dates; elapsed time is not a factual error."""
     lines = []
@@ -164,9 +173,10 @@ def build_report(root: Path, today: dt.date, opener=urllib.request.urlopen, slee
             if not is_internal(url, origin, base_path):
                 url_sources.setdefault(url, set()).add(source.relative_to(root).as_posix())
     urls = sorted(url_sources)
-    checked = urls[:limit]
+    checked = rotate_urls(urls, today, limit)
     skipped = len(urls) - len(checked)
-    lines = ["# Monthly academic maintenance advisory", "", f"Generated using {today.isoformat()} (`America/Los_Angeles`).", "", "## Summary", "", "- Course term and explicitly dated profile reviews: completed; no academic facts were changed.", f"- External URL checks: {len(checked)} of {len(urls)} selected, capped at {limit} (maximum {REQUEST_LIMIT}); internal links excluded using `_config.yml` origin/base path.", f"- URLs skipped due to the cap: {skipped}.", "- Results are advisory. A reported HTTP 404/410 is a candidate for manual confirmation, not an automatic content change.", "", "## Academic metadata review", ""]
+    rotation_offset = ((_month_index(today.year, today.month) - 1) * limit) % max(1, len(urls))
+    lines = ["# Monthly academic maintenance advisory", "", f"Generated using {today.isoformat()} (`America/Los_Angeles`).", "", "## Summary", "", "- Course term and explicitly dated profile reviews: completed; no academic facts were changed.", f"- External URL checks: {len(checked)} of {len(urls)} selected, capped at {limit} (maximum {REQUEST_LIMIT}); internal links excluded using `_config.yml` origin/base path.", f"- Monthly rotation starts at sorted URL offset {rotation_offset}; capped URLs are revisited in a fair deterministic window.", f"- URLs skipped due to the cap: {skipped}.", "- Results are advisory. A reported HTTP 404/410 is a candidate for manual confirmation, not an automatic content change.", "", "## Academic metadata review", ""]
     if findings:
         lines.extend(f"- {item}" for item in findings)
     else:

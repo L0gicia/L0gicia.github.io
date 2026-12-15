@@ -2,6 +2,7 @@
 
 | Task ID | Status | Requested change | Acceptance criteria | Related PR or commit | Remaining issues |
 |---|---|---|---|---|---|
+| FUTURE-HARDENING | In progress | Complete authorized future-maintenance hardening Phases 1–3 under planning PR #56. | H1–H9, isolated synthetic growth, hosted protections, deployment, and documentation verified. | Branch `codex/future-hardening-content-scenarios`, based on #56 merge `dfc273a`. | H4 implementation is added; hosted visual/build and remaining checks are pending. See dated checkpoint in `docs/HANDOFF.md`. |
 | SITE-004 | Done | Add explicit Research & Writing publication dates and Pacific Time configuration. | Listing and project pages display December 13, 2026; August 20, 2026; and August 29, 2026. | PR #4; merge `56b6271` | None recorded. |
 | SITE-005 | Done | Fix footer/content and sidebar/content overlap. | Flow footer and responsive sidebar/content grid; no overlap in viewport checks. | PR #5; merge `ce85f4d` | None recorded. |
 | SITE-006 | Done | Redesign Talks and Teaching pages. | Year-grouped talk cards and teaching timeline use collection data; detail metadata and resources remain available. | PR #6; merge `6e6433f` | None recorded. |

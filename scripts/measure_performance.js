@@ -38,10 +38,13 @@ async function stopServer(child) {
 async function metrics(page, baseURL, route, cache, site, repeat) {
   await page.goto(new URL(route, baseURL).toString(), { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(1200);
-  return page.evaluate(({ route, cache, site, repeat, origin }) => {
+  const sample = await page.evaluate(({ route, cache, site, repeat, origin }) => {
     const resources = performance.getEntriesByType("resource").filter((entry) => {
       try { return new URL(entry.name).origin === origin; } catch (_) { return false; }
     });
+    const thirdPartyRequestCount = performance.getEntriesByType("resource").filter((entry) => {
+      try { return new URL(entry.name).origin !== origin; } catch (_) { return false; }
+    }).length;
     const navigation = performance.getEntriesByType("navigation")[0];
     const lcp = window.__labLcp || 0;
     const cls = window.__labCls || 0;
@@ -56,10 +59,13 @@ async function metrics(page, baseURL, route, cache, site, repeat) {
       mainJsBytes: mainJs ? mainJs.encodedBodySize : 0,
       mainCssBytes: mainCss ? mainCss.encodedBodySize : 0,
       assetVersion: mainCss ? new URL(mainCss.name).searchParams.get("v") : null,
+      resourceCacheEvidence: resources.map((item) => ({ path: new URL(item.name).pathname, transferSize: item.transferSize, encodedBodySize: item.encodedBodySize, cacheLikely: item.transferSize === 0 && item.encodedBodySize > 0 })),
+      thirdPartyRequestCount,
       lcpMs: Number(lcp.toFixed(1)),
       cls: Number(cls.toFixed(4))
     };
   }, { route, cache, site, repeat, origin: new URL(baseURL).origin });
+  return sample;
 }
 
 async function timeInteraction(page, site, repeat, name, action, waitFor) {
@@ -84,22 +90,21 @@ async function measureSite(browser, site, baseURL, interactions, externalRequest
           for (const entry of list.getEntries()) window.__labLcp = entry.startTime;
         }).observe({ type: "largest-contentful-paint", buffered: true });
       });
-      await context.route("**/*", (requestRoute) => {
-        const url = new URL(requestRoute.request().url());
-        if (url.origin !== new URL(baseURL).origin) {
-          externalRequests[site] += 1;
-          return requestRoute.abort();
-        }
-        return requestRoute.continue();
-      });
+      // Do not install Playwright routing here: routing disables Chromium's
+      // HTTP cache and invalidates the warm-reload comparison. Collect actual
+      // third-party resource entries for report context instead.
       const page = await context.newPage();
-      results.push(await metrics(page, baseURL, route, "cold new browser context", site, repeat));
-      results.push(await metrics(page, baseURL, route, "warm reload in same context", site, repeat));
+      const coldSample = await metrics(page, baseURL, route, "cold new browser context", site, repeat);
+      results.push(coldSample);
+      externalRequests[site] += coldSample.thirdPartyRequestCount || 0;
+      const warmSample = await metrics(page, baseURL, route, "warm reload in same context", site, repeat);
+      results.push(warmSample);
+      externalRequests[site] += warmSample.thirdPartyRequestCount || 0;
       if (route === "/") {
         const before = await page.evaluate(() => document.documentElement.classList.contains("profile-sidebar-collapsed"));
         interactions.push(await timeInteraction(page, site, repeat, "sidebar toggle", () => page.locator("#profile-sidebar-toggle button").click(), () => page.waitForFunction((wasCollapsed) => document.documentElement.classList.contains("profile-sidebar-collapsed") !== wasCollapsed, before)));
         interactions.push(await timeInteraction(page, site, repeat, "primary navigation", () => page.locator("#site-nav").getByRole("link", { name: "Coursework", exact: true }).click(), () => page.waitForURL(/\/coursework\/$/)));
-        interactions.push(await timeInteraction(page, site, repeat, "coursework filter", () => page.locator("#course-level-filter").selectOption("graduate"), () => page.waitForFunction(() => document.querySelector("#course-filter-result")?.textContent?.includes("1 of 17"))));
+        interactions.push(await timeInteraction(page, site, repeat, "coursework filter", () => page.locator("#course-level-filter").selectOption("graduate"), () => page.waitForFunction(() => document.querySelector("#course-filter-result")?.textContent?.includes("of "))));
       }
       await context.close();
     }
@@ -196,8 +201,8 @@ async function main() {
       deviceScaleFactor: 1,
       throttling: "none; local HTTP server for candidate, public Pages response for reference",
       repeatsPerSiteRouteCache: repeatRuns,
-      externalResources: "third-party requests blocked; count of attempted requests recorded",
-      externalRequestsBlocked,
+      externalResources: "third-party resources observed but not blocked; cross-origin browser cache policy and availability may affect them",
+      externalRequestsObserved: externalRequestsBlocked,
       referenceURL,
       referenceAssetVersion: results.find((item) => item.site === "deployed master reference")?.assetVersion || null,
       routes,
@@ -212,7 +217,7 @@ async function main() {
     };
     fs.writeFileSync(path.join(outDir, "performance.json"), `${JSON.stringify(report, null, 2)}\n`);
 
-    const lines = ["# Local Performance Lab", "", `- Status: ${report.status}`, `- Commit: ${report.commit}`, `- Reference: deployed master at ${referenceURL}`, `- Reference CSS asset version: ${report.referenceAssetVersion || "not encoded"}`, `- Browser: ${report.browser}`, `- Conditions: 1440×900 CSS px, DPR 1, three fresh-context repetitions per route, no network throttling; third-party requests blocked.`, `- Budgets for current candidate: HTML ≤ ${budgets.htmlBytes} B; same-origin resource count ≤ ${budgets.firstPartyRequests}; per-route first-party transfer ≤ ${budgets.firstPartyTransferBytes} B; main JS ≤ ${budgets.mainJsBytes} B; main CSS ≤ ${budgets.mainCssBytes} B.`, `- Candidate artifact sizes: homepage HTML ${rootPage.length} B; main JS ${mainJsBytes} B; main CSS ${mainCssBytes} B.`, `- Blocked third-party requests by site: ${JSON.stringify(externalRequestsBlocked)}.`, "", "## Cold/warm route measurements", "", "| Site | Route | Cache | Runs | Requests median [min–max] | Transfer B median [min–max] | LCP ms median [min–max] | CLS median [min–max] |", "|---|---|---|---:|---:|---:|---:|---:|"];
+    const lines = ["# Local Performance Lab", "", `- Status: ${report.status}`, `- Commit: ${report.commit}`, `- Reference: deployed master at ${referenceURL}`, `- Reference CSS asset version: ${report.referenceAssetVersion || "not encoded"}`, `- Browser: ${report.browser}`, `- Conditions: 1440×900 CSS px, DPR 1, three fresh-context repetitions per route, no network throttling; third-party resources observed, not blocked. Warm reloads reuse the same context with browser caching enabled.`, `- Budgets for current candidate: HTML ≤ ${budgets.htmlBytes} B; same-origin resource count ≤ ${budgets.firstPartyRequests}; per-route first-party transfer ≤ ${budgets.firstPartyTransferBytes} B; main JS ≤ ${budgets.mainJsBytes} B; main CSS ≤ ${budgets.mainCssBytes} B.`, `- Candidate artifact sizes: homepage HTML ${rootPage.length} B; main JS ${mainJsBytes} B; main CSS ${mainCssBytes} B.`, `- Third-party requests observed by site: ${JSON.stringify(externalRequestsBlocked)}.`, "", "## Cold/warm route measurements", "", "| Site | Route | Cache | Runs | Requests median [min–max] | Transfer B median [min–max] | LCP ms median [min–max] | CLS median [min–max] |", "|---|---|---|---:|---:|---:|---:|---:|"];
     for (const row of grouped) lines.push(`| ${row.site} | ${row.route} | ${row.cache} | ${row.runs} | ${formatRange(row.firstPartyRequests)} | ${formatRange(row.firstPartyTransferBytes)} | ${formatRange(row.lcpMs)} | ${formatRange(row.cls)} |`);
     lines.push("", "## Candidate change from deployed master median", "", "| Route | Cache | Requests Δ% | Transfer bytes Δ% | LCP Δ% | CLS Δ% |", "|---|---|---:|---:|---:|---:|");
     for (const row of comparisons) {
