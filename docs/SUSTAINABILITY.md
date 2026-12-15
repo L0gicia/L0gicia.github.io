@@ -1,5 +1,9 @@
 # Long-Term Sustainability and Portability
 
+## Locked build inputs
+
+`Gemfile.lock` records the resolved Bundler graph, including the portable Ruby and x86_64 Linux platforms. The initial lock retains the previously resolved gem versions; adding the Ruby platform adds source variants of native gems. Use `bundle install` with the lock rather than `bundle update` for routine builds. CI currently uses Ruby 3.2, Node 22, Python 3.12, Ubuntu 24.04, pinned npm and Python inputs, and the TeX and Playwright setup in the workflows. TeX packages, operating system packages and hosted runner images may change, so locked dependencies do not establish byte-identical builds. Review dependency and license changes before updating the lock.
+
 This is a maintenance review and proposal, not an implementation of the proposed workflow changes. Review basis: `master` at `abee873e154b2aea4eb3d5c4ed4998d398e28764`, after PR #17. GitHub Pages deployment run `49423225537` succeeded. Quality validation run `49423225574` passed its build job; its cross-browser job was still running when this review was prepared. No security settings or privacy practices were changed.
 
 ## Current Support and Remaining Gaps
