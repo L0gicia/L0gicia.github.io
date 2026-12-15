@@ -2,8 +2,8 @@
 
 ## Current State
 
-- Latest `master`: `d48a94c8004d158c6b4c65e0b0361a55b50f5803`; PR #19 merged. Pages deployment run `49433851662` succeeded. Validation run `49433851710` passed quality and Chromium/WebKit/Firefox browser jobs.
-- Current task: SITE-014, targeted typography/layout/first-paint polish. PR #20 is open against latest master `d48a94c`; do not merge before review.
+- Latest `master`: `0c9cad0dcae9e80fffa5b80d0dcdb89c1c6c4124`; PR #20 is merged. GitHub Pages deployment run `49446868852` and validation run `49446868854` both succeeded, including Chromium, WebKit, and Firefox.
+- Current task: SITE-015, proposed palette refinement, responsive Coursework header, and homepage-title update. PR #21 is open from `site/theme-coursework-refinement`, based on latest master `0c9cad0`; the latest code fix is `ad80931`. Palette screenshots are review candidates; do not replace the approved visual baseline before user approval.
 
 ## Recently Completed
 
@@ -15,9 +15,12 @@
 
 - SUST-001 is complete in PR #18: `docs/SUSTAINABILITY.md` distinguishes existing support from gaps and proposes a staged maintenance plan. No services, privacy practices, security settings, or domain configuration changed.
 - SITE-013 is complete in PR #19: 15 supplied Berkeley schedule destinations were verified; Spring 2027 HISTORY 100B/HISTORY 100ST is the shared LEC 002 offering; the record retains `HIST 100ST` and all expanded details.
+- SITE-014 completed in PR #20 (`0c9cad0`); deployment and cross-browser validation passed.
 - The SITE-014 comparison found that CSS custom-property interpolation dropped quotes from the system font stack, causing the browser to fall back to Times New Roman. The approved pre-PR #17 sans-serif stack and 1.5 line-height are documented in `docs/VISUAL_BASELINE.md` with representative screenshot captures.
 - SITE-014 introduces a shared container-width panel pair for homepage and CV lead content, reserves avatar/footer icon dimensions, removes page-load entrance animations and broad transitions, and restores the exact `Special Topics in European History (CalTeach)` title.
 - Local `npm run validate:content`, `npm run check:cv`, strict production Jekyll build, `npm run validate:links` (933 references), `npm run check:js`, and 18 Chromium tests passed on the SITE-013 merged master.
 - SITE-014 strict test-config and production Jekyll builds passed. Local content validation passed (21 unique permalinks, 4 local PDFs, synchronized CV metadata); CV consistency passed; 933 internal references passed; the compiled JavaScript bundle matches source. The test now resets persistent sidebar state at each route/viewport so it is independent of prior browser storage. Hosted run `49442934954` passed build/content/link/JS/CV checks and all 76 browser checks across Chromium, WebKit, Firefox, and iPhone-sized WebKit. Local rerun was unavailable because this environment has no Playwright browser executable.
 - Before/after captures were compared at identical 390px and 1440px widths, in both themes and sidebar states, for the homepage and CV. Captures are review artifacts; no visual screenshot comparison dependency was added.
-- Local Chromium validation is complete. Local Firefox/WebKit remain unavailable because browser system libraries cannot be installed in this environment. PR #20's required GitHub Actions cross-browser workflow will provide current-branch Firefox/WebKit verification. Do not merge before user review.
+- SITE-015 local checks passed: strict production and styleguide Jekyll builds; content/course synchronization (21 unique permalinks, 4 PDFs); CV generation/artifact consistency; 933 internal references; compiled JavaScript consistency; and all 20 Chromium browser tests. Axe WCAG 2.2 AA checks passed on primary pages in both themes. Responsive/theme screenshots are in `docs/visual-candidates/SITE-015/`, with the comparison documented in `docs/THEME_PALETTE_PROPOSAL.md`.
+- Hosted run `49455136106` passed its build job and 79/80 browser checks; iPhone-sized WebKit found the Talks 2025 year heading at 4.37:1 on the light canvas. The heading now uses the full-opacity shared muted-text token in commit `ad80931`. Strict production build and the focused local Chromium WCAG check pass; rerun hosted checks after this update.
+- Local Firefox/WebKit remain unavailable because browser system libraries cannot be installed in this environment. The palette remains unapproved, and no live deployment is expected before review and merge.

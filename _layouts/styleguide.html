@@ -9,7 +9,14 @@ layout: default
 
     <section aria-labelledby="styleguide-colors">
       <h2 id="styleguide-colors">Theme Tokens</h2>
-      <div class="styleguide-swatches"><span>Canvas</span><span>Surface</span><span>Text</span><span>Accent</span><span>Border</span><span>Focus</span></div>
+      <div class="styleguide-swatches">
+        <span class="styleguide-swatch--canvas">Page canvas</span>
+        <span class="styleguide-swatch--surface">Card surface</span>
+        <span class="styleguide-swatch--group">Grouped records</span>
+        <span class="styleguide-swatch--control">Interactive control</span>
+        <span class="styleguide-swatch--border">Strong border</span>
+        <span class="styleguide-swatch--accent">Teal accent edge</span>
+      </div>
     </section>
 
     <section aria-labelledby="styleguide-states">
@@ -33,6 +40,27 @@ layout: default
         <p><strong>Remark.</strong> Shared macros include \(\ZZ\), \(\QQ\), \(\RR\), and \(\CC\).</p>
       </div>
       {% include academic/pdf-embed.html src="/files/cv.pdf" title="Synthetic styleguide PDF preview of the existing CV" download_label="Open the PDF component example" %}
+    </section>
+
+    <section aria-labelledby="styleguide-header-controls">
+      <h2 id="styleguide-header-controls">Page Header with Controls</h2>
+      <p>This shared composition places context and summary beside related controls when the content container permits, then stacks them on narrow screens.</p>
+      <div class="academic-collection">
+        <header class="academic-page-header academic-page-header--controls" aria-labelledby="styleguide-header-title">
+          <div class="academic-page-header__copy">
+            <h3 class="academic-page-header__title" id="styleguide-header-title">Synthetic Coursework</h3>
+            <p class="academic-page-header__description">A concise sample description explains the record set.</p>
+            <p class="academic-collection__summary academic-page-header__summary" aria-label="Synthetic record summary"><span><strong>8</strong> synthetic records</span><span><strong>5</strong> completed</span><span><strong>3</strong> planned</span></p>
+          </div>
+          <div class="academic-page-header__actions">
+            <form class="course-filters" aria-labelledby="styleguide-filter-heading">
+              <h4 id="styleguide-filter-heading">Filter Sample Records</h4>
+              <div class="course-filters__controls"><div><label for="styleguide-level-filter">Level</label><select id="styleguide-level-filter"><option>All Levels</option><option>Undergraduate</option></select></div><div><label for="styleguide-status-filter">Status</label><select id="styleguide-status-filter"><option>All Statuses</option><option>Planned</option></select></div><button class="academic-button" type="reset">Reset</button></div>
+              <p class="course-filters__result">Showing all sample records.</p>
+            </form>
+          </div>
+        </header>
+      </div>
     </section>
 
     <section aria-labelledby="styleguide-variants">

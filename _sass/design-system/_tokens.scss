@@ -5,8 +5,10 @@
 :root {
   color-scheme: light;
   --color-canvas: var(--global-bg-color);
-  --color-surface: var(--global-bg-color);
+  --color-surface: var(--global-surface-color, var(--global-bg-color));
   --color-surface-muted: var(--global-footer-bg-color);
+  --color-surface-group: var(--global-group-surface-color, var(--global-footer-bg-color));
+  --color-control-surface: var(--global-control-surface-color, var(--global-bg-color));
   --color-text: var(--global-text-color);
   --color-text-muted: var(--global-text-color-light);
   --color-accent: var(--global-link-color);

@@ -61,12 +61,12 @@ function setTheme(theme) {
   if (use_theme === "dark") {
     $("html").attr("data-theme", "dark");
     document.documentElement.style.colorScheme = "dark";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#474747");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#202a30");
     updateThemeControl(true);
   } else if (use_theme === "light") {
     $("html").removeAttr("data-theme");
     document.documentElement.style.colorScheme = "light";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#ffffff");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#f2f5f6");
     updateThemeControl(false);
   }
 }

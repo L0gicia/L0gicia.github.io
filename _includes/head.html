@@ -2,7 +2,7 @@
 
 <meta charset="utf-8">
 
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f2f5f6">
 
 <script>
   (function () {
@@ -17,18 +17,18 @@
     var theme = storedTheme === "dark" || storedTheme === "light" ? storedTheme : (prefersDark ? "dark" : "light");
     if (theme === "dark") {
       root.setAttribute("data-theme", "dark");
-      document.querySelector('meta[name="theme-color"]').setAttribute("content", "#474747");
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", "#202a30");
     } else {
       root.removeAttribute("data-theme");
-      document.querySelector('meta[name="theme-color"]').setAttribute("content", "#ffffff");
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f2f5f6");
     }
     root.style.colorScheme = theme;
   })();
 </script>
 
 <style>
-  :root { --global-bg-color: #fff; }
-  :root[data-theme="dark"] { --global-bg-color: #474747; }
+  :root { --global-bg-color: #f2f5f6; }
+  :root[data-theme="dark"] { --global-bg-color: #202a30; }
   html, body { background-color: var(--global-bg-color); }
 </style>
 

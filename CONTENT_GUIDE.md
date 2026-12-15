@@ -2,6 +2,14 @@
 
 Use the templates in [docs/content-templates](docs/content-templates/) and edit the matching Markdown or YAML file. Ordinary additions should not require changes to Liquid, HTML, SCSS, JavaScript, or layout files. Read [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for shared components, [FUTURE_SECTIONS.md](docs/FUTURE_SECTIONS.md) before creating a section, and [SUSTAINABILITY.md](docs/SUSTAINABILITY.md) before changing dependency, citation, external-service, hosting, or URL policies. Collection records are the source of truth for their own academic facts; `coursework.yml` owns course facts; `academic.yml` owns shared profile, education, interests, honors, service, skills, and homepage copy.
 
+## Academic Curation, Approval, and Privacy
+
+- Treat the website as a curated academic portfolio, not an exhaustive coursework archive. Favor relevance, quality, originality, and meaningful contributions over the number of entries.
+- A completed course does not automatically merit a public entry. Distinguish coursework from research, publications, teaching experience, and instructional materials.
+- Avoid redundant talks, supplements, or assignments that add little value to an existing academic record.
+- Obtain the user's approval before adding academic content. Do not activate future sections or publish lesson plans, coursework posters, or other instructional materials without separate approval.
+- Before preparing academic documents for publication, check privacy, participant consent, confidential information, and redistribution rights. Never commit confidential or unapproved academic documents to the public repository.
+
 ## Add a Research Paper or Project
 
 1. Copy `docs/content-templates/portfolio-entry.md` into `_portfolio/` with a descriptive filename.

@@ -5,11 +5,10 @@ permalink: /coursework/
 author_profile: true
 section_id: coursework
 home_eyebrow: Academic Record
+title_in_content: true
 ---
 
 <div class="academic-collection academic-coursework">
-  <p class="academic-collection__intro">A structured view of completed, ongoing, and planned mathematics and STEM education coursework, directed reading, and independent study.</p>
-
   {% assign course_count = 0 %}
   {% assign completed_count = 0 %}
   {% assign ongoing_count = 0 %}
@@ -23,42 +22,50 @@ home_eyebrow: Academic Record
       {% if course_status == "planned" %}{% assign planned_count = planned_count | plus: 1 %}{% endif %}
     {% endfor %}
   {% endfor %}
-  <p class="academic-collection__summary" aria-label="Coursework summary">
-    <span><strong>{{ course_count }}</strong> courses and studies</span>
-    <span><strong>{{ completed_count }}</strong> completed</span>
-    <span><strong>{{ ongoing_count }}</strong> ongoing</span>
-    <span><strong>{{ planned_count }}</strong> planned</span>
-  </p>
 
-  <form class="course-filters" id="course-filters" aria-labelledby="course-filter-heading">
-    <h2 id="course-filter-heading">Filter Coursework</h2>
-    <div class="course-filters__controls">
-      <div>
-        <label for="course-level-filter">Academic Level</label>
-        <select id="course-level-filter" name="level">
-          <option value="all">All Levels</option>
-          <option value="graduate">Graduate Mathematics</option>
-          <option value="upper-division">Upper-Division Mathematics</option>
-          <option value="lower-division">Lower-Division Mathematics</option>
-          <option value="stem-education">STEM Education</option>
-          <option value="directed-reading">Directed Reading</option>
-          <option value="independent-study">Independent Study</option>
-        </select>
-      </div>
-      <div>
-        <label for="course-status-filter">Status</label>
-        <select id="course-status-filter" name="status">
-          <option value="all">All Statuses</option>
-          <option value="completed">Completed</option>
-          <option value="ongoing">Ongoing</option>
-          <option value="planned">Planned</option>
-        </select>
-      </div>
-      <button class="academic-button" type="reset">Reset Filters</button>
+  <header class="academic-page-header academic-page-header--controls" aria-labelledby="coursework-page-title">
+    <div class="academic-page-header__copy">
+      <h1 class="page__title academic-page-header__title" id="coursework-page-title" itemprop="headline">{{ page.title | escape }}</h1>
+      <p class="academic-page-header__description">A curated view of selected completed, ongoing, and planned mathematics and STEM education coursework, directed reading, and independent study.</p>
+      <p class="academic-collection__summary academic-page-header__summary" aria-label="Coursework summary">
+        <span><strong>{{ course_count }}</strong> courses and studies</span>
+        <span><strong>{{ completed_count }}</strong> completed</span>
+        <span><strong>{{ ongoing_count }}</strong> ongoing</span>
+        <span><strong>{{ planned_count }}</strong> planned</span>
+      </p>
     </div>
-    <p class="course-filters__result" id="course-filter-result" aria-live="polite">Showing all {{ course_count }} courses and studies.</p>
-  </form>
-  <noscript><p class="course-filters__noscript">Interactive filters need JavaScript; all coursework remains listed below.</p></noscript>
+    <div class="academic-page-header__actions">
+      <form class="course-filters" id="course-filters" aria-labelledby="course-filter-heading">
+        <h2 id="course-filter-heading">Filter Coursework</h2>
+        <div class="course-filters__controls">
+          <div>
+            <label for="course-level-filter">Academic Level</label>
+            <select id="course-level-filter" name="level">
+              <option value="all">All Levels</option>
+              <option value="graduate">Graduate Mathematics</option>
+              <option value="upper-division">Upper-Division Mathematics</option>
+              <option value="lower-division">Lower-Division Mathematics</option>
+              <option value="stem-education">STEM Education</option>
+              <option value="directed-reading">Directed Reading</option>
+              <option value="independent-study">Independent Study</option>
+            </select>
+          </div>
+          <div>
+            <label for="course-status-filter">Status</label>
+            <select id="course-status-filter" name="status">
+              <option value="all">All Statuses</option>
+              <option value="completed">Completed</option>
+              <option value="ongoing">Ongoing</option>
+              <option value="planned">Planned</option>
+            </select>
+          </div>
+          <button class="academic-button" type="reset">Reset Filters</button>
+        </div>
+        <p class="course-filters__result" id="course-filter-result" aria-live="polite">Showing all {{ course_count }} courses and studies.</p>
+      </form>
+      <noscript><p class="course-filters__noscript">Interactive filters need JavaScript; all coursework remains listed below.</p></noscript>
+    </div>
+  </header>
 
   <div class="course-groups" id="course-groups">
     {% assign rendered_categories = "||" %}
