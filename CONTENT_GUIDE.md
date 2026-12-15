@@ -129,6 +129,8 @@ Run:
 ```sh
 npm run validate:content
 npm run check:cv
+python3 -m unittest discover -s tests/python -p 'test_*.py'
+python3 scripts/validate_documentation.py
 JEKYLL_ENV=production bundle exec jekyll build --strict_front_matter
 npm run validate:links
 ```

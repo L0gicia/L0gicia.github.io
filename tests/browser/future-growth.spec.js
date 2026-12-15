@@ -1,12 +1,16 @@
 "use strict";
 
 const { test, expect } = require("@playwright/test");
+const path = require("node:path");
 const manifest = require("./site-manifest");
+const mathJaxBundle = require.resolve("mathjax/tex-mml-chtml.js");
+const mathJaxFontRoot = path.dirname(require.resolve("@mathjax/mathjax-newcm-font/package.json"));
 const requiresIsolatedGrowthSite = manifest.navigation_routes.includes("/publications/") &&
   manifest.navigation_routes.includes("/mathematical-notes/");
 
 test("isolated future sections, course lifecycle, and selected records render through browser UI", async ({ page }) => {
   test.skip(!requiresIsolatedGrowthSite, "future growth assertions require the disposable synthetic site manifest");
+  test.setTimeout(90000);
   await page.goto("/");
   await expect(page.locator("#site-nav")).toHaveClass(/greedy-nav--compact/);
   for (const width of [320, 375, 768, 1200, 1201, 1280, 1440, 1920]) {
@@ -30,7 +34,19 @@ test("isolated future sections, course lifecycle, and selected records render th
     await expect(page.locator("main")).toContainText("Synthetic");
     if (["/publications/", "/mathematical-notes/"].includes(route)) await expect(page.locator("main")).toContainText("Synthetic Evolving Work");
   }
+  await page.route("https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js", (route) =>
+    route.fulfill({ path: mathJaxBundle, contentType: "application/javascript" }));
+  await page.route("https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font/**", (route) => {
+    const url = new URL(route.request().url());
+    const relative = url.pathname.slice("/npm/@mathjax/mathjax-newcm-font/".length);
+    const fontPath = path.resolve(mathJaxFontRoot, relative);
+    if (fontPath.startsWith(`${mathJaxFontRoot}${path.sep}`)) return route.fulfill({ path: fontPath });
+    return route.abort();
+  });
   await page.goto("/publications/synthetic-evolving-work/");
+  await expect(page.locator(".academic-math")).toBeVisible();
+  await expect(page.locator("#MathJax-script")).toHaveAttribute("src", /mathjax@4\.0\.0/);
+  await page.waitForFunction(() => document.querySelectorAll("mjx-container").length > 0, null, { timeout: 60000 });
   await expect(page.locator(".academic-resources a")).toHaveCount(2);
 
   await page.goto("/coursework/");

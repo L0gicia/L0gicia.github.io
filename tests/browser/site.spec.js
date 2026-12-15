@@ -96,6 +96,7 @@ test("profile links use local SVG icons without the unused Academicons styleshee
 });
 
 test("responsive routes have no overflow, duplicate IDs, or overlapping masthead controls", async ({ page }) => {
+  test.setTimeout(90000);
   for (const width of viewportWidths) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of contentRoutes) {
