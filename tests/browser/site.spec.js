@@ -21,11 +21,13 @@ async function clickControl(page, locator, testInfo) {
   }
 }
 
-test.beforeEach(async ({ context }) => {
+test.beforeEach(async ({ context }, testInfo) => {
   // Third-party services are outside the UI regression suite; keep this suite deterministic.
   await context.route("**/*", (route) => {
     const url = new URL(route.request().url());
-    if (url.protocol.startsWith("http") && !["127.0.0.1", "localhost"].includes(url.hostname)) return route.abort();
+    const isMathJaxTestAsset = testInfo.title.startsWith("MathJax renders opted-in TeX") &&
+      url.origin === "https://cdn.jsdelivr.net" && url.pathname.startsWith("/npm/mathjax@4.0.0/");
+    if (url.protocol.startsWith("http") && !["127.0.0.1", "localhost"].includes(url.hostname) && !isMathJaxTestAsset) return route.abort();
     return route.continue();
   });
 });
@@ -33,8 +35,12 @@ test.beforeEach(async ({ context }) => {
 test("MathJax renders opted-in TeX pages, preserves blocked-CDN fallback, and stays off other routes", async ({ page }) => {
   test.setTimeout(90000);
   const mathjaxRequests = [];
+  const failedMathJaxRequests = [];
   page.on("request", (request) => {
     if (request.url().includes("mathjax@4.0.0")) mathjaxRequests.push(request.url());
+  });
+  page.on("requestfailed", (request) => {
+    if (request.url().includes("mathjax@4.0.0")) failedMathJaxRequests.push({ url: request.url(), error: request.failure()?.errorText });
   });
 
   await page.goto("/cv/");
@@ -43,9 +49,12 @@ test("MathJax renders opted-in TeX pages, preserves blocked-CDN fallback, and st
   expect(await page.evaluate(() => window.MathJax.tex.inlineMath)).toContainEqual(["$", "$"]);
   await expect(page.locator("mjx-container")).toHaveCount(0);
 
-  await page.route("https://cdn.jsdelivr.net/npm/mathjax@4.0.0/**", (route) => route.continue());
   await page.goto("/cv/");
-  await page.waitForFunction(() => document.querySelectorAll("mjx-container").length > 0, null, { timeout: 60000 });
+  try {
+    await page.waitForFunction(() => document.querySelectorAll("mjx-container").length > 0, null, { timeout: 60000 });
+  } catch (error) {
+    throw new Error(`${error.message}\nMathJax requests: ${JSON.stringify(mathjaxRequests)}\nFailed requests: ${JSON.stringify(failedMathJaxRequests)}`);
+  }
   expect(await page.locator("mjx-container").count()).toBeGreaterThan(0);
 
   await page.goto("/__dev/style-guide/");
