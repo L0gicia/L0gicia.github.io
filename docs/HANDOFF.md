@@ -1,12 +1,13 @@
 # Phase 1–3 Implementation Handoff
 
-Updated 2026-12-15. The complete authorized plan is [PHASES_1_3_IMPLEMENTATION.md](PHASES_1_3_IMPLEMENTATION.md). Continue until its feasible acceptance criteria are implemented, tested, merged through required protections, deployed and documented. The user explicitly authorized in-scope sequential PR merges; do not wait for routine approvals. Preserve privacy, dependency-review and repository-protection safeguards.
+Updated 2026-12-15. This handoff records completion of the feasible implementation work in [PHASES_1_3_IMPLEMENTATION.md](PHASES_1_3_IMPLEMENTATION.md). Changes were merged through required repository protections and deployment artifacts were verified. The user authorized in-scope sequential PR merges. Privacy, dependency-review and repository-protection safeguards were preserved.
 
-## Current master and deployments
+## Final implementation merges and deployment verification
 
-- `master` is `e7e9d086b523132149dddbbf01db8d1fde1e228a` (PR #37). Pages run `49528480120` passed site generation, publishing and post-publish artifact verification.
-- PR #42 tagged PDF (`eafac4a`) passed deployment verification in `49526546772`; the hosted build confirmed `Tagged: yes`. PR #44 report fix (`3283b4e`) passed deployment verification in `49524604720`.
-- PR #32 monthly advisory (`c235587`) deployment `49522158955`, PR #28 navigation (`7ebb92f`) deployment `49520450154`, PR #34 (`0bbf6c1`) deployment `49517970225`, and PR #26 (`2a8926d`) deployment `49515905120` passed post-publish artifact verification.
+- The last implementation merge before this status update was PR #37, `e7e9d086b523132149dddbbf01db8d1fde1e228a`; Pages run `49528480120` passed site generation, publishing and post-publish artifact verification.
+- PR #31 recovery and handoff documentation merged as `7eb967bd1b0c81d4f0144b24e8e261ef02096903`; Pages run `49530680180` passed the build, publish and artifact verification jobs.
+- PR #42 tagged PDF (`eafac4a`) passed deployment verification in `49526546772`; the hosted build confirmed `Tagged: yes`. PR #44 monthly report fix (`3283b4e`) passed deployment verification in `49524604720`.
+- PR #32 monthly advisory (`c235587`) deployment `49522158955`, PR #28 navigation (`7ebb92f`) deployment `49520450154`, PR #34 (`0bbf6c1`) deployment `49517970225`, and PR #26 (`2a8926d`) deployment `49515905120` passed artifact verification.
 - Earlier verified Pages deployments: PR #30 run `49513856087`; PR #36 run `49511278750`; PR #35 run `49509099971`; PR #33 run `49502784292` (validation `49502784387`).
 
 ## Merged scope
@@ -22,38 +23,31 @@ Updated 2026-12-15. The complete authorized plan is [PHASES_1_3_IMPLEMENTATION.m
 | #35 | Stable inline profile/social icons, `919fcfd` |
 | #36 | Surface separators and theme treatment, `058d7d8` |
 | #30 | Configured-origin and base-path handling, `983d373`; alternate-origin validation covered 933 internal references |
-| #26 | Redirect input validation, `2a8926d`; deployment verification passed |
+| #26 | Redirect input validation, `2a8926d` |
 | #34 | Same-run browser-test-site artifact reuse, `0bbf6c1`; checks and deployment verification passed. Hosted total was 9m22s versus a 9m16s baseline, so no wall-time gain was demonstrated. |
-| #28 | Corrected homepage navigation state, `7ebb92f`; hosted checks and deployment verification passed. |
-| #32 | Monthly maintenance advisory workflow, `c235587`; checks, deployment and advisory report passed. |
-| #44 | Fixed monthly Ruby outdated-gem reporting, `3283b4e`; checks and deployment verification passed. |
-| #42 | Tagged CV PDF, `eafac4a`; checks, PDF build (`Tagged: yes`) and deployment verification passed. |
-| #37 | Page-scoped MathJax loading, `e7e9d08`; checks and deployment verification passed. |
+| #28 | Corrected homepage navigation state, `7ebb92f`; hosted checks and deployment verification passed |
+| #32 | Monthly maintenance advisory workflow, `c235587`; hosted checks, deployment and report passed |
+| #44 | Fixed monthly Ruby outdated-gem reporting, `3283b4e` |
+| #42 | Tagged CV PDF, `eafac4a`; hosted checks, PDF build and deployment passed |
+| #37 | Page-scoped MathJax loading, `e7e9d08`; hosted checks and deployment passed |
+| #31 | Site recovery and rollback documentation, `7eb967b`; hosted checks and deployment passed |
 
 ## Monthly advisory results
 
-The initial master run `49522182304` checked 16 external URLs (all HTTP 200), passed content validation for 21 unique permalinks, four local PDFs, coursework statuses and synchronized CV course codes, and found two moderate npm audit issues with no high or critical issues. `bundle outdated` was blocked by deployment mode.
+The initial master run `49522182304` checked 16 external URLs (all HTTP 200), passed content validation for 21 unique permalinks, four local PDFs, coursework statuses and synchronized CV course codes, and found two moderate npm audit issues with no high or critical issues. `bundle outdated` was initially blocked by deployment mode.
 
-After PR #44, run `49524637766` succeeded and uploaded `monthly-maintenance-report` (artifact ID `16871086104`, 2,968 bytes). Its `bundler-outdated.txt` contains a populated current/latest gem table. The advisory remains informational; do not update dependencies automatically. Repository security alerts still depend on settings/access.
+After PR #44, run `49524637766` succeeded and uploaded `monthly-maintenance-report` (artifact ID `16871086104`, 2,968 bytes). Its `bundler-outdated.txt` contains a populated current/latest gem table. The advisory is informational; dependencies are not updated automatically. Repository security alerts still depend on settings/access.
 
 ## Deployed MathJax request and payload check
 
-Before PR #37, on master `c235587`, homepage, portfolio and CV each requested the MathJax script. Their HTML sizes were 20,149, 19,256 and 23,268 bytes. The MathJax 4.0.0 script measured 961,702 bytes and the shared main JavaScript bundle 103,977 bytes (identity encoding).
+Before PR #37, on master `c235587`, homepage, portfolio and CV each requested MathJax. Their HTML sizes were 20,149, 19,256 and 23,268 bytes. The MathJax 4.0.0 script measured 961,702 bytes and the shared main JavaScript bundle 103,977 bytes (identity encoding).
 
-After PR #37 deployed, `https://l0gicia.github.io/`, `/portfolio/` and `/cv/` all returned HTTP 200. Their HTML measured 19,640, 18,747 and 23,310 bytes. Homepage and portfolio no longer request MathJax; CV still requests it for its TeX content. The shared main JavaScript bundle remains 103,977 bytes. The MathJax script remains 961,702 bytes and is limited to opted-in pages. GA4 and local-storage/cookie behavior were not changed.
+After PR #37 deployed, `https://l0gicia.github.io/`, `/portfolio/` and `/cv/` all returned HTTP 200. Their HTML measured 19,640, 18,747 and 23,310 bytes. Homepage and portfolio no longer request MathJax; CV still requests it for TeX. The shared main JavaScript bundle remains 103,977 bytes. The MathJax script remains 961,702 bytes and is loaded only on opted-in pages. GA4 and local-storage/cookie behavior were not changed.
 
-## Open implementation PRs and remaining limits
+## Remaining access-limited check
 
-- PR #31 recovery and handoff documentation is the remaining implementation PR. The current branch has been refreshed through master `e7e9d08`; its previous run `49526293550` passed before this final documentation update. Run current hosted checks, mark ready, merge under protections, then verify the resulting Pages deployment.
-- Dependabot PRs #38, #40 and #41 are proposals outside this implementation sequence; #39 previously failed. Do not merge these proposals automatically.
-- Repository security-alert/settings API reads returned 403 `Resource not accessible by integration`. An owner must inspect those repository settings; no setting was changed.
-- Hosted CI supplies Firefox and WebKit verification because local system libraries are unavailable. Local Chromium is available. Real iPhone hardware and screen-reader operation have not been tested; tagged structure presence does not establish screen-reader reading order or universal math accessibility.
-- MathJax remains a CDN dependency on opted-in pages. The styleguide test fixture uses pinned local MathJax/font packages, while production continues to use jsDelivr.
-- Do not alter GA4, local-storage/cookie behavior, academic facts or third-party services outside the plan. Keep visual screenshots as review candidates rather than pixel-diff gates.
+The implementation PRs and feasible acceptance checks in the authorized sequence are complete. Repository security-alert/settings API reads returned 403 `Resource not accessible by integration`. An owner with repository settings access must inspect whether security alerts and security updates are enabled; no setting was changed. This owner-only inspection is the remaining external blocker.
 
-## Next steps
+Dependabot PRs #38, #40 and #41 are proposals outside the authorized merge sequence; #39 previously failed. They remain unmerged for human review. Do not merge them automatically.
 
-1. Finish PR #31’s current hosted checks, mark it ready and merge under required protections.
-2. Verify the resulting Pages deployment against its artifact.
-3. Complete the plan acceptance matrix and update final documentation with deployment evidence.
-4. Keep repository security-settings inspection as an explicit owner-only blocker if access remains unavailable. Do not mark the initiative complete while other feasible work remains.
+Hosted CI supplies Firefox and WebKit verification because local system libraries are unavailable. Local Chromium is available. Real iPhone hardware and screen-reader operation have not been tested; tagged structure presence does not establish screen-reader reading order or universal math accessibility. MathJax remains a jsDelivr dependency on opted-in pages; the styleguide fixture uses pinned local MathJax/font packages. Visual screenshots remain review candidates, not pixel-diff gates.
