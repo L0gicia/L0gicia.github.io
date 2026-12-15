@@ -482,6 +482,40 @@ test("coursework filters remain functional and report the visible count", async 
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
 });
 
+test("coursework schedule metadata and expandable course details render accessibly", async ({ page }) => {
+  const schedule = "https://classes.berkeley.edu/content/2027-spring-history-100b-002-lec-002";
+
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/coursework/");
+    const course = page.locator("[data-course-card]").filter({ hasText: "HIST 100ST" });
+
+    await expect(course.locator(".course-row__title a")).toHaveAttribute("href", schedule);
+    await expect(course.locator(".course-row__subtitle")).toHaveText("The Emergence of Modern Medicine in Europe");
+    await expect(course.locator(".course-row__details")).toContainText("Monica Libell");
+    await expect(course.locator(".course-row__details")).toContainText("LEC 002");
+    await expect(course.locator(".course-row__note")).toContainText("HISTORY 100B/HISTORY 100ST");
+
+    const description = course.locator("details").filter({ has: page.locator("summary", { hasText: "Course details" }) });
+    await expect(description).toHaveCount(1);
+    await expect(description).not.toHaveJSProperty("open", true);
+    await description.locator("summary").click();
+    await expect(description).toHaveJSProperty("open", true);
+    await expect(description).toContainText("medicine has been defined, practiced, and developed");
+
+    const biography = course.locator("details").filter({ has: page.locator("summary", { hasText: "Instructor biography" }) });
+    await expect(biography).toHaveCount(1);
+    await biography.locator("summary").click();
+    await expect(biography).toHaveJSProperty("open", true);
+    await expect(biography).toContainText("Lund University, Sweden");
+    const widths = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+    expect(widths.document, `course detail layout at ${width}px`).toBeLessThanOrEqual(widths.viewport);
+  }
+
+  await page.goto("/cv/");
+  await expect(page.getByText("Monica Libell earned her PhD", { exact: false })).toHaveCount(0);
+});
+
 test("keyboard users can reach and open navigation with visible focus", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");

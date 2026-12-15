@@ -525,7 +525,13 @@ html[data-theme="dark"] .academic-button--primary {
 .course-rows { margin-top: 0.25em; }
 .course-row { padding: 0.42em 0; border-top: 1px solid var(--color-border); }
 .course-row__title { margin: 0; font-family: var(--font-heading); font-size: 0.94em; line-height: 1.35; }
+.course-row__title a { color: inherit; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
+.course-row__subtitle { display: block; margin-top: 0.12em; font-family: var(--font-body); font-size: 0.9em; font-weight: 400; }
 .course-row__details { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em 0.55em; margin: 0.12em 0 0 !important; font-size: 0.79em !important; line-height: 1.4; }
+.course-row__note { margin: 0.35em 0 0 !important; font-size: 0.8em !important; line-height: 1.45; }
+.course-row__extra { margin-top: 0.35em; font-size: 0.8em; line-height: 1.5; }
+.course-row__extra summary { width: fit-content; cursor: pointer; font-weight: 600; text-underline-offset: 0.15em; }
+.course-row__extra p { max-width: 78ch; margin: 0.35em 0 0 !important; font-size: 1em !important; }
 .course-status { padding: 0.08em 0.45em; font-size: 0.68em; }
 .course-row__link { white-space: nowrap; }
 .course-filters { margin: 0.8em 0; padding: 0.75em 0.9em; }

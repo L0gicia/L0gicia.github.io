@@ -2,8 +2,8 @@
 
 ## Current State
 
-- Latest `master`: `abee873e154b2aea4eb3d5c4ed4998d398e28764`; PR #17 merged. Pages Actions deploy run `49423225537` succeeded. Master validation run `49423225574` passed its quality job; browser regression status should be checked before relying on that run.
-- Current task: SUST-001, sustainability/portability review. PR #18 is open for review. It contains a documentation-only assessment and prioritized plan; no site runtime, external service, security setting, or privacy practice changed.
+- Latest `master`: `c5750ae733dd449e4562f4c82298b6e166e8d9c9`; PR #18 merged. Pages deployment run `49427116573` succeeded. Validation run `49427116545` passed the quality and Chromium/WebKit/Firefox browser jobs.
+- Current task: SITE-013, verified coursework schedule metadata and expanded HIST 100ST record. Work is isolated on `content/coursework-metadata`, based on current master; PR review pending.
 
 ## Recently Completed
 
@@ -11,9 +11,9 @@
 - STAB-002 is complete in PR #16; first-paint stability, deterministic navigation, and reduced-motion-aware user transitions passed hosted cross-browser checks.
 - ARCH-001 remains complete: `_data/academic.yml`, `_data/coursework.yml`, collection front matter, and the generated LaTeX/PDF CV workflow are the approved sources and outputs.
 
-## Sustainability Review
+## Recently Completed Validation
 
-- `docs/SUSTAINABILITY.md` distinguishes current support from gaps, prioritizes future work, and lists personal involvement, repository-setting, payment, and authorization requirements. `git diff --check` passed; no site/browser tests were run for this documentation-only change.
-- Existing route/redirect collision checks, SEO canonical tags, sitemap/feed, lifecycle template, MathJax macros, production fixture exclusion, and static Pages artifact are in place.
-- Key gaps documented for approval: ignored/untracked `Gemfile.lock` and unlocked Ruby resolution; no Dependabot config; no generated-output test for old redirect aliases; no scheduled external link check; no retained visual-review artifacts; and a hard-coded current site origin in the CV generator.
-- Master run `49423225574`: quality/build job passed; the Chromium/WebKit/Firefox browser job remained in progress at handoff. No external-link, privacy, domain, or security setting was changed. Physical-device testing remains outstanding.
+- SUST-001 is complete in PR #18: `docs/SUSTAINABILITY.md` distinguishes existing support from gaps and proposes a staged maintenance plan. No services, privacy practices, security settings, or domain configuration changed.
+- SITE-013 verified all 15 supplied Berkeley schedule destinations; the Spring 2027 class page identifies HISTORY 100B/HISTORY 100ST as the shared LEC 002 offering. The coursework record keeps `HIST 100ST`.
+- Local `npm run validate:content`, `npm run check:cv`, strict production Jekyll build, `npm run validate:links` (933 references), `npm run check:js`, and all 18 Chromium browser tests passed. The suite includes the new schedule/details test at 375px and 1440px. The site data leaves course descriptions and instructor biographies out of both CV presentations.
+- Local Firefox/WebKit validation remains unavailable: Playwright browser files were downloaded, but the environment lacks required libraries and cannot install them without root authentication. GitHub Actions cross-browser validation on current master passed; current branch checks will run through its PR.
