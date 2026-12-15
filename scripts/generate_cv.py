@@ -10,7 +10,6 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE_URL = "https://l0gicia.github.io"
 MATH_PART = re.compile(r"(\$[^$]+\$|\\\(.+?\\\))", re.DOTALL)
 TEX_ESCAPES = {
     "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
@@ -50,10 +49,10 @@ def tex(value: object) -> str:
     return "".join(result)
 
 
-def href(url: object, label: object) -> str:
+def href(url: object, label: object, site_url: str = "") -> str:
     value = str(url or "")
     if not value.startswith(("https://", "http://", "mailto:")):
-        value = f"{SITE_URL}{value}"
+        value = f"{site_url}{value}"
     return rf"\href{{\detokenize{{{value}}}}}{{{tex(label)}}}"
 
 
@@ -78,6 +77,9 @@ def courses_for(group: dict, coursework: list[dict]) -> list[dict]:
 
 
 def render(academic: dict, config: dict, coursework: list[dict], projects: list[dict], talks: list[dict], teaching: list[dict]) -> str:
+    from functools import partial
+    site_url = str(config["url"]).rstrip("/") + str(config.get("baseurl", "")).rstrip("/")
+    link = partial(href, site_url=site_url)
     author = config["author"]
     name = author["name"]
     chunks: dict[str, str] = {
@@ -86,7 +88,7 @@ def render(academic: dict, config: dict, coursework: list[dict], projects: list[
         "HEADER": "\\\\[3pt]\n".join([
             r"{\LARGE\bfseries " + tex(name) + "}",
             tex(academic["profile"]["headline"]),
-            href(f"mailto:{author['email']}", author["email"]) + r"\quad\textbar\quad" + href(author["uri"], str(author["uri"]).removeprefix("https://").removeprefix("http://").rstrip("/")),
+            link(f"mailto:{author['email']}", author["email"]) + r"\quad\textbar\quad" + link(site_url + "/", site_url.removeprefix("https://").removeprefix("http://")),
         ]),
         "EDUCATION": "\\section{Education}\n" + "\n".join(
             entry(tex(item["institution"]), item["dates"], item["qualification"], tex(item.get("details", "")))
@@ -95,10 +97,10 @@ def render(academic: dict, config: dict, coursework: list[dict], projects: list[
         "INTERESTS": "\\section{Mathematical Interests}\n" + tex(academic["interests_summary"]),
         "PROJECTS": "\\section{Directed Reading and Academic Projects}\n" + "\n".join(
             entry(
-                href(project["permalink"], project.get("cv_title", project["title"])),
+                link(project["permalink"], project.get("cv_title", project["title"])),
                 project["completion_term"],
                 "; ".join(filter(None, [project.get("academic_context"), f"Mentor: {project['mentor']}" if project.get("mentor") else None])),
-                tex(project.get("cv_summary", project["excerpt"])) + " " + href(project["paperurl"], "Project PDF") + ".",
+                tex(project.get("cv_summary", project["excerpt"])) + " " + link(project["paperurl"], "Project PDF") + ".",
             )
             for project in sorted(projects, key=lambda item: item.get("project_order", 0))
         ),
@@ -107,15 +109,15 @@ def render(academic: dict, config: dict, coursework: list[dict], projects: list[
                 r"\textbf{" + tex(course["code"]) + r"} (" + tex(course["name"]) + ")" for course in courses_for(group, coursework)
             ) + r".\\"
             for group in academic["cv"]["coursework_groups"] if courses_for(group, coursework)
-        ) + "\nSee the full coursework page at " + href("/coursework/", "l0gicia.github.io/coursework") + " for STEM education courses, independent study, and directed reading.",
+        ) + "\nSee the full coursework page at " + link("/coursework/", site_url.removeprefix("https://").removeprefix("http://") + "/coursework") + " for STEM education courses, independent study, and directed reading.",
         "TALKS": "\\section{Talks}\n" + "\n".join(
-            entry(href(talk["permalink"], talk["title"]), display_date(talk["date"]), talk["venue"], tex(talk["summary"]))
+            entry(link(talk["permalink"], talk["title"]), display_date(talk["date"]), talk["venue"], tex(talk["summary"]))
             for talk in sorted(talks, key=lambda item: item["date"], reverse=True)
         ),
         "HONORS": "\\section{Honors and Academic Activities}\n" + "\\\\\n".join(tex(item) for item in academic["honors"]),
         "TEACHING": "\\section{Teaching Experience}\n" + "\n".join(
             entry(
-                href(record["permalink"], f"{record['role']} · {record['venue']}"), record["term"],
+                link(record["permalink"], f"{record['role']} · {record['venue']}"), record["term"],
                 f"CalTeach fieldwork for {record['course']}" + (f"; Mentor: {record['mentor']}" if record.get("mentor") else ""),
                 tex(record["summary"]),
             )
@@ -126,7 +128,7 @@ def render(academic: dict, config: dict, coursework: list[dict], projects: list[
             for item in academic["service"] if item.get("cv") is True
         ),
         "SKILLS": "\\section{Technical Skills}\n" + tex(academic["skills"]["summary"]),
-        "FOOTER": r"{\footnotesize\color{gray} Last updated: " + tex(academic["profile"]["cv_updated"]) + r"\hfill" + href("/cv/", "Web CV") + "}",
+        "FOOTER": r"{\footnotesize\color{gray} Last updated: " + tex(academic["profile"]["cv_updated"]) + r"\hfill" + link("/cv/", "Web CV") + "}",
     }
     template = (ROOT / "scripts/templates/cv.tex.template").read_text(encoding="utf-8")
     for key, value in chunks.items():

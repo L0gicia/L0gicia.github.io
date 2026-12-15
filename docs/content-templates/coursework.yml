@@ -11,6 +11,7 @@
       schedule_url: "https://classes.berkeley.edu/..." # Verify semester, course code, and section.
       schedule_note: "Optional clarification for a verified cross-listed/shared listing"
       description: "Optional course description (shown in accessible expandable details)"
-      instructor_bio: "Optional instructor biography (shown in accessible expandable details)"
+      instructor_bio: "Optional biography retained in canonical data; omitted from public HTML by default."
+      show_instructor_bio: false # Set true only after public display is approved.
       url: "/portfolio/example/" # Optional directed reading or independent-study project link.
       cv: false # Set true to include the course in both CV presentations.

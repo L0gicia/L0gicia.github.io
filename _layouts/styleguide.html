@@ -26,6 +26,8 @@ layout: default
         {% include academic/presentation/card-grid.html records=site.data.styleguide.single_records %}
         {% include academic/presentation/card-grid.html records=site.data.styleguide.multiple_records %}
         {% include academic/presentation/card-grid.html records=site.data.styleguide.long_records %}
+        <div id="styleguide-minimal-records">{% include academic/presentation/card-grid.html records=site.data.styleguide.minimal_records %}</div>
+        <div id="styleguide-many-records">{% include academic/presentation/card-grid.html records=site.data.styleguide.many_records %}</div>
       </div>
     </section>
 
@@ -96,6 +98,7 @@ layout: default
         <a class="academic-button" href="#styleguide-controls">Secondary resource</a>
       </nav>
       {% include academic/tags.html tags=site.data.styleguide.tags label="Synthetic topics" %}
+      <p class="social-icons" id="styleguide-profile-icons">{% include academic/profile-icon.html name="orcid" %}Synthetic future academic link {% include academic/profile-icon.html name="mastodon" %}Synthetic future social link</p>
     </section>
   </article>
 </div>

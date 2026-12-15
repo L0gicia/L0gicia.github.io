@@ -3,6 +3,7 @@ layout: single
 title: "Curriculum Vitae"
 permalink: /cv/
 author_profile: true
+mathjax: true
 section_id: cv
 redirect_from:
   - /resume

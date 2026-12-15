@@ -166,6 +166,8 @@ include:
   - _pages
   - files
 exclude:
+  - _site-browser
+  - _site-styleguide
   - README.md
   - requirements-cv.txt
   - AGENTS.md
@@ -179,6 +181,12 @@ exclude:
   - .github
   - .jekyll-assets-cache
   - .sass-cache
+  - tests/
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - playwright.deployment.config.js
+  - playwright.visual.config.js
   - assets/js/_main.js
   - assets/js/plugins
   - assets/js/vendor
@@ -192,6 +200,8 @@ exclude:
   - LICENSE
   - local
   - log
+  - maintenance-artifacts
+  - .artifacts
   - node_modules
   - package.json*
   - Rakefile
