@@ -31,7 +31,7 @@
         <li class="author__desktop">{% include academic/profile-icon.html name="building-columns" %}{{ author.employer }}</li>
       {% endif %}
       {% if author.uri %}
-        <li><a href="{{ author.uri }}">{% include academic/profile-icon.html name="link" %}{{ site.data.ui-text[site.locale].website_label | default: "Website" }}</a></li>
+        <li><a href="{{ '/' | absolute_url }}">{% include academic/profile-icon.html name="link" %}{{ site.data.ui-text[site.locale].website_label | default: "Website" }}</a></li>
       {% endif %}
       {% if author.email %}
         <li><a href="mailto:{{ author.email }}">{% include academic/profile-icon.html name="envelope" %}{{ site.data.ui-text[site.locale].email_label | default: "Email" }}</a></li>
