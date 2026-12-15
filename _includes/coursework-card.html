@@ -11,7 +11,7 @@
       {% if course.term %}<span>{{ course.term | escape }}</span>{% endif %}
       {% if course.instructor %}<span>Instructor: {{ course.instructor | escape }}</span>{% endif %}
       {% if course.section %}<span>{{ course.section | escape }}</span>{% endif %}
-      {% if course.schedule_url %}<a class="course-row__link" href="{{ course.schedule_url | escape }}">Berkeley class schedule</a>{% endif %}
+      {% if course.schedule_url %}<a class="course-row__link" href="{{ course.schedule_url | escape }}">Official Course Listing</a>{% endif %}
       {% if course.url %}<a class="course-row__link" href="{{ course.url | relative_url }}">Related project</a>{% endif %}
     </div>
     {% if course.schedule_note %}<p class="course-row__note">{{ course.schedule_note | escape }}</p>{% endif %}
@@ -21,7 +21,7 @@
         <p>{{ course.description | escape }}</p>
       </details>
     {% endif %}
-    {% if course.instructor_bio %}
+    {% if course.instructor_bio and course.show_instructor_bio == true %}
       <details class="course-row__extra">
         <summary>Instructor biography</summary>
         <p>{{ course.instructor_bio | escape }}</p>
