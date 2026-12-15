@@ -26,19 +26,19 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.2"
           bundler-cache: true
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install pinned CV generation dependency
@@ -84,7 +84,7 @@ jobs:
         id: production_fixtures
         run: python3 scripts/validate_styleguide.py production
       - name: Publish short-lived production-equivalent preview
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: production-equivalent-static-preview
           path: _site/
@@ -101,7 +101,7 @@ jobs:
         env:
           JEKYLL_ENV: production
       - name: Save browser-test site for this run
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-test-site
           path: _site-browser/
@@ -160,25 +160,25 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install pinned JavaScript dependencies
         run: npm ci
       - name: Retrieve browser-test site from this run
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: browser-test-site
           path: _site
       - name: Cache pinned Playwright browser binaries
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: ubuntu-24.04-playwright-1.56.1-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
@@ -268,7 +268,7 @@ jobs:
             --duration "$duration"
       - name: Save browser report and failure evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-report-${{ matrix.group }}
           path: |
@@ -278,7 +278,7 @@ jobs:
           retention-days: 7
       - name: Save owner-review candidate screenshots
         if: always() && github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: candidate-review-matrix
           path: .artifacts/review-candidate/
@@ -286,7 +286,7 @@ jobs:
           retention-days: 7
       - name: Save performance lab report
         if: always() && github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: performance-lab-report
           path: .artifacts/performance/
@@ -294,7 +294,7 @@ jobs:
           retention-days: 7
       - name: Save matrix result marker
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-result-${{ matrix.group }}
           path: browser-result/
@@ -308,10 +308,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository gate scripts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Retrieve all browser project result markers
         if: always()
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: browser-result-*
           path: browser-results

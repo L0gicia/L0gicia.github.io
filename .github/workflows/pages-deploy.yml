@@ -18,14 +18,14 @@ jobs:
       pages: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.2"
           bundler-cache: true
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install pinned CV generation dependency
@@ -35,7 +35,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended poppler-utils
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -58,9 +58,9 @@ jobs:
       - name: Validate generated internal links and assets
         run: npm run validate:links
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload production site artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -80,7 +80,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   verify:
     name: Verify published site against artifact
@@ -90,8 +90,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: github-pages
           path: pages-artifact
@@ -102,7 +102,7 @@ jobs:
           DEPLOYED_URL: ${{ needs.deploy.outputs.page_url }}
         run: python3 scripts/verify_deployment.py --artifact expected-site --origin "$DEPLOYED_URL" --sha "$GITHUB_SHA"
       - name: Set up Node.js for live behavior smoke test
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -116,7 +116,7 @@ jobs:
         run: npx playwright test --config playwright.deployment.config.js --reporter=list,html
       - name: Upload deployed-site browser evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: deployed-site-browser-evidence
           path: |
