@@ -642,8 +642,8 @@ html[data-theme="dark"] .academic-button--primary {
 .teaching-card .academic-card__summary { -webkit-line-clamp: 3; }
 .teaching-card .academic-card__detail-link { margin-top: auto; padding-top: 0.7em; }
 
-.course-groups { gap: 0.75em; }
-.course-groups > .course-group { width: 100%; margin: 0; align-self: start; }
+.course-groups { display: block; columns: 1; column-gap: 0.75em; }
+.course-groups > .course-group { width: 100%; margin: 0 0 0.75em; break-inside: avoid; }
 .course-group { display: flex; flex-direction: column; }
 .academic-card.course-group { background: var(--color-surface-group); }
 .course-rows { flex: 0 1 auto; }
@@ -665,8 +665,8 @@ html[data-theme="dark"] .academic-button--primary {
 @container academic-layout (min-width: #{$academic-grid-two-column}) {
   .academic-card-list,
   .academic-navigation-cards,
-  .academic-highlight-list,
-  .course-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .academic-highlight-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .course-groups { columns: 2; }
 
   .teaching-timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -680,8 +680,8 @@ html[data-theme="dark"] .academic-button--primary {
 @container academic-layout (min-width: #{$academic-grid-three-column}) {
   .academic-card-list,
   .academic-navigation-cards,
-  .academic-highlight-list,
-  .course-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .academic-highlight-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .course-groups { columns: 3; }
 
   .teaching-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

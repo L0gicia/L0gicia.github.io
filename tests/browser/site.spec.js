@@ -592,6 +592,28 @@ test("course disclosures remain usable without JavaScript", async ({ browser }) 
   await context.close();
 });
 
+test("course groups remain compact and follow reading order", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/coursework/");
+  const disclosure = page.locator("details.course-group__disclosure").first();
+  await disclosure.locator(":scope > summary").click();
+  const rects = await page.locator("[data-course-group]").evaluateAll((groups) => groups.map((group) => {
+    const rect = group.getBoundingClientRect();
+    return { x: rect.x, y: rect.y, bottom: rect.bottom, height: rect.height };
+  }));
+  expect(rects[2].height).toBeLessThan(100);
+  expect(rects[4].height).toBeLessThan(rects[3].height);
+  expect(rects[5].height).toBeLessThan(rects[3].height);
+  for (let i = 1; i < rects.length; i += 1) {
+    if (Math.abs(rects[i].x - rects[i - 1].x) < 2) {
+      expect(rects[i].y - rects[i - 1].bottom).toBeGreaterThanOrEqual(0);
+      expect(rects[i].y - rects[i - 1].bottom).toBeLessThan(40);
+    } else {
+      expect(rects[i].x).toBeGreaterThan(rects[i - 1].x);
+    }
+  }
+});
+
 test("theme surfaces and coursework header remain distinguishable and use available width", async ({ browser }) => {
   for (const theme of ["light", "dark"]) {
     for (const width of [390, 768, 1024, 1180, 1440]) {
