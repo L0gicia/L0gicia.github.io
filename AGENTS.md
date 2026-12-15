@@ -46,6 +46,9 @@
 - Preserve existing URLs and original academic PDFs.
 - Prefer reusable Liquid templates, structured YAML metadata, and scoped SCSS.
 - Before adding a page or component, read `docs/DESIGN_SYSTEM.md` and `docs/FUTURE_SECTIONS.md`; reuse or compose an existing component before adding section-specific CSS, JavaScript, or markup patterns.
+- Before changing dependency automation, external-link monitoring, lifecycle or scholarly metadata, hosting, or canonical-domain settings, read `docs/SUSTAINABILITY.md` and keep existing URLs and privacy practices intact unless the user explicitly authorizes a change.
+- Do not claim Ruby/Jekyll builds are reproducible while `Gemfile.lock` is untracked or ignored. Review dependency diffs before changing the Ruby build graph; keep npm installs lockfile-based with `npm ci` and Python requirements exactly pinned.
+- When a route changes, test that every declared historical `redirect_from` alias is emitted in the generated site and reaches the canonical content. Existing validation checks path collisions but is not itself proof that deployed aliases work.
 - Keep semantic tokens in `_sass/design-system/_tokens.scss`, palette values in `_sass/theme/`, and responsive breakpoints in `_sass/_themes.scss`. Do not add parallel token scales. Remove legacy styling only after usage and visual/browser checks prove it is obsolete.
 - Use the active section registry and generic `academic_records` collection for future sections. Navigation links and homepage cards are generated from active registry entries plus page metadata. Keep inactive sections and synthetic style-guide fixtures out of production output.
 - Preserve canonical public URLs. A requested route change must retain a permanent `redirect_from` alias, preserve referenced PDFs, update internal links, and verify old/new URLs after build and deployment. See `docs/FUTURE_SECTIONS.md`.
