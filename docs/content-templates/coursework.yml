@@ -4,7 +4,13 @@
   courses:
     - code: "Official course code, if assigned"
       name: "Official course title"
+      subtitle: "Optional semester-specific subtitle"
       term: "Term YYYY"
       instructor: "Instructor, if known"
-      description: "Optional concise description"
+      section: "LEC 001, SEM 001, or another verified section"
+      schedule_url: "https://classes.berkeley.edu/..." # Verify semester, course code, and section.
+      schedule_note: "Optional clarification for a verified cross-listed/shared listing"
+      description: "Optional course description (shown in accessible expandable details)"
+      instructor_bio: "Optional instructor biography (shown in accessible expandable details)"
+      url: "/portfolio/example/" # Optional directed reading or independent-study project link.
       cv: false # Set true to include the course in both CV presentations.
