@@ -3,7 +3,7 @@
 ## Current State
 
 - Latest `master`: `c5750ae733dd449e4562f4c82298b6e166e8d9c9`; PR #18 merged. Pages deployment run `49427116573` succeeded. Validation run `49427116545` passed the quality and Chromium/WebKit/Firefox browser jobs.
-- Current task: SITE-013, verified coursework schedule metadata and expanded HIST 100ST record. Work is isolated on `content/coursework-metadata`, based on current master; PR review pending.
+- Current task: SITE-013, verified coursework schedule metadata and expanded HIST 100ST record. PR #19 (`5ae6c85`) is open against current master for review.
 
 ## Recently Completed
 
