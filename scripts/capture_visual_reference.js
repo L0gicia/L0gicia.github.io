@@ -24,10 +24,16 @@ async function main() {
     });
     const page = await context.newPage();
     let total = 0;
+    let referenceAssetVersion = null;
     for (const candidate of candidates) {
       for (const theme of candidate.themes) {
         for (const sidebarCollapsed of candidate.sidebars) {
           await selectState(page, baseURL, candidate, theme, sidebarCollapsed);
+          if (referenceAssetVersion === null) {
+            referenceAssetVersion = await page.locator('link[href*="/assets/css/main.css"]').evaluate((link) => {
+              try { return new URL(link.href).searchParams.get("v"); } catch (_) { return null; }
+            });
+          }
           const fileName = `${screenshotName(candidate, theme, sidebarCollapsed).replace(/\.png$/, "")}--${process.platform}.png`;
           await page.screenshot({ path: path.join(outputDir, fileName), fullPage: true, animations: "disabled" });
           total += 1;
@@ -40,13 +46,14 @@ async function main() {
     await page.screenshot({ path: path.join(outputDir, fixtureName), fullPage: true, animations: "disabled" });
     const manifest = {
       source: baseURL,
+      deployedAssetVersion: referenceAssetVersion,
       capturedAt: new Date().toISOString(),
       browser: `Playwright Chromium ${browser.version()}`,
       snapshotCount: total,
       note: "Ephemeral same-run comparison reference from the deployed master site. Not an approved baseline; third-party requests are blocked."
     };
     fs.writeFileSync(path.join(outputDir, "reference-manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-    console.log(`Captured ${total} deployed-master reference screenshots using Playwright Chromium ${browser.version()}.`);
+    console.log(`Captured ${total} deployed-master reference screenshots using Playwright Chromium ${browser.version()}; deployed CSS asset version ${referenceAssetVersion || "not encoded"}.`);
     await context.close();
   } finally {
     await browser.close();

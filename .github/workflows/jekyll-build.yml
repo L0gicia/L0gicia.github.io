@@ -58,6 +58,14 @@ jobs:
       - name: Check compiled JavaScript bundle
         id: javascript
         run: npm run check:js
+      - name: Measure quick validation command
+        if: github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix
+        run: |
+          start=$SECONDS
+          if npm run test:quick; then status=0; result=passed; else status=$?; result=failed; fi
+          duration=$((SECONDS - start))
+          echo "Quick validation command: $result in ${duration}s (content plus JavaScript checks)." >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
       - name: Check generated LaTeX and PDF consistency
         id: cv
         run: npm run check:cv
@@ -111,6 +119,7 @@ jobs:
           FIXTURES_RESULT: ${{ steps.production_fixtures.outcome }}
           SHOWCASE_RESULT: ${{ steps.showcase.outcome }}
           BROWSER_SITE_RESULT: ${{ steps.browser_site.outcome }}
+          CAPTURE_REVIEW_MATRIX: ${{ inputs.capture_review_matrix }}
         run: |
           {
             echo "# Quality report for $GITHUB_SHA"
@@ -124,7 +133,11 @@ jobs:
             echo "- Development showcase: ${SHOWCASE_RESULT:-unrun}"
             echo "- Same-run browser-test site artifact: ${BROWSER_SITE_RESULT:-unrun}"
             echo "- Browser execution: see the protected aggregate browser check and per-engine reports."
-            echo "- Local performance/screenshots are optional manual-dispatch artifacts, not assumed from this CI run."
+            if [[ "$CAPTURE_REVIEW_MATRIX" == "true" ]]; then
+              echo "- Performance and owner-review candidate artifacts: see the Chromium job summary and short-lived artifacts."
+            else
+              echo "- Performance and owner-review candidate captures: not run in this workflow event."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
   browser-project:
@@ -175,14 +188,20 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.engine }}
       - name: Capture candidate review matrix
         if: github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
+        env:
+          PLAYWRIGHT_SITE_DIR: _site
         run: node scripts/capture_review_matrix.js
       - name: Measure local performance baseline
         if: github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
+        env:
+          PLAYWRIGHT_SITE_DIR: _site
         run: |
-          status=0
-          if node scripts/measure_performance.js; then status=0; else status=$?; fi
+          start=$SECONDS
+          if node scripts/measure_performance.js; then status=0; result=passed; else status=$?; result=failed; fi
+          duration=$((SECONDS - start))
+          echo "Performance lab: $result in ${duration}s (three-run deployed-master/current comparison)." >> "$GITHUB_STEP_SUMMARY"
           if test -f .artifacts/performance/performance.md; then
-            cat .artifacts/performance/performance.md >> "$GITHUB_STEP_SUMMARY"
+            tee -a "$GITHUB_STEP_SUMMARY" < .artifacts/performance/performance.md
           fi
           exit "$status"
       - name: Capture same-run deployed-master visual reference
@@ -222,6 +241,8 @@ jobs:
           bundler-cache: true
       - name: Run and time focused smoke tier
         if: github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
+        env:
+          PLAYWRIGHT_SITE_DIR: _site
         run: |
           start=$(date +%s)
           if npm run test:smoke; then result=passed; status=0; else status=$?; result=failed; fi

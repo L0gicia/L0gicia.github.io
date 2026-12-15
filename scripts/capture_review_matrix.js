@@ -6,7 +6,7 @@ const { spawn } = require("node:child_process");
 const { chromium } = require("playwright");
 
 const root = path.resolve(__dirname, "..");
-const siteDir = path.join(root, "_site-browser");
+const siteDir = path.resolve(process.env.PLAYWRIGHT_SITE_DIR || path.join(root, "_site-browser"));
 const output = path.resolve(process.env.REVIEW_MATRIX_DIR || ".artifacts/review-candidate");
 // The test build hard-codes this local origin in _config.browser-tests.yml.
 const port = Number(process.env.REVIEW_MATRIX_PORT || 4174);

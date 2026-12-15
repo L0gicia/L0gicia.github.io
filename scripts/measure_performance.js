@@ -6,7 +6,7 @@ const { spawn } = require("node:child_process");
 const { chromium } = require("playwright");
 
 const root = path.resolve(__dirname, "..");
-const siteDir = path.join(root, "_site-browser");
+const siteDir = path.resolve(process.env.PLAYWRIGHT_SITE_DIR || path.join(root, "_site-browser"));
 const outDir = path.resolve(process.env.PERFORMANCE_DIR || ".artifacts/performance");
 // The browser-test build hard-codes this local origin in _config.browser-tests.yml.
 const port = Number(process.env.PERFORMANCE_PORT || 4174);
@@ -55,6 +55,7 @@ async function metrics(page, baseURL, route, cache, site, repeat) {
       firstPartyEncodedBodyBytes: resources.reduce((sum, item) => sum + item.encodedBodySize, navigation ? navigation.encodedBodySize : 0),
       mainJsBytes: mainJs ? mainJs.encodedBodySize : 0,
       mainCssBytes: mainCss ? mainCss.encodedBodySize : 0,
+      assetVersion: mainCss ? new URL(mainCss.name).searchParams.get("v") : null,
       lcpMs: Number(lcp.toFixed(1)),
       cls: Number(cls.toFixed(4))
     };
@@ -198,6 +199,7 @@ async function main() {
       externalResources: "third-party requests blocked; count of attempted requests recorded",
       externalRequestsBlocked,
       referenceURL,
+      referenceAssetVersion: results.find((item) => item.site === "deployed master reference")?.assetVersion || null,
       routes,
       budgets,
       artifactSizes: { homepageHtmlBytes: rootPage.length, mainJsBytes, mainCssBytes },
@@ -210,7 +212,7 @@ async function main() {
     };
     fs.writeFileSync(path.join(outDir, "performance.json"), `${JSON.stringify(report, null, 2)}\n`);
 
-    const lines = ["# Local Performance Lab", "", `- Status: ${report.status}`, `- Commit: ${report.commit}`, `- Reference: deployed master at ${referenceURL}`, `- Browser: ${report.browser}`, `- Conditions: 1440×900 CSS px, DPR 1, three fresh-context repetitions per route, no network throttling; third-party requests blocked.`, `- Budgets for current candidate: HTML ≤ ${budgets.htmlBytes} B; same-origin resource count ≤ ${budgets.firstPartyRequests}; per-route first-party transfer ≤ ${budgets.firstPartyTransferBytes} B; main JS ≤ ${budgets.mainJsBytes} B; main CSS ≤ ${budgets.mainCssBytes} B.`, `- Candidate artifact sizes: homepage HTML ${rootPage.length} B; main JS ${mainJsBytes} B; main CSS ${mainCssBytes} B.`, `- Blocked third-party requests by site: ${JSON.stringify(externalRequestsBlocked)}.`, "", "## Cold/warm route measurements", "", "| Site | Route | Cache | Runs | Requests median [min–max] | Transfer B median [min–max] | LCP ms median [min–max] | CLS median [min–max] |", "|---|---|---|---:|---:|---:|---:|---:|"];
+    const lines = ["# Local Performance Lab", "", `- Status: ${report.status}`, `- Commit: ${report.commit}`, `- Reference: deployed master at ${referenceURL}`, `- Reference CSS asset version: ${report.referenceAssetVersion || "not encoded"}`, `- Browser: ${report.browser}`, `- Conditions: 1440×900 CSS px, DPR 1, three fresh-context repetitions per route, no network throttling; third-party requests blocked.`, `- Budgets for current candidate: HTML ≤ ${budgets.htmlBytes} B; same-origin resource count ≤ ${budgets.firstPartyRequests}; per-route first-party transfer ≤ ${budgets.firstPartyTransferBytes} B; main JS ≤ ${budgets.mainJsBytes} B; main CSS ≤ ${budgets.mainCssBytes} B.`, `- Candidate artifact sizes: homepage HTML ${rootPage.length} B; main JS ${mainJsBytes} B; main CSS ${mainCssBytes} B.`, `- Blocked third-party requests by site: ${JSON.stringify(externalRequestsBlocked)}.`, "", "## Cold/warm route measurements", "", "| Site | Route | Cache | Runs | Requests median [min–max] | Transfer B median [min–max] | LCP ms median [min–max] | CLS median [min–max] |", "|---|---|---|---:|---:|---:|---:|---:|"];
     for (const row of grouped) lines.push(`| ${row.site} | ${row.route} | ${row.cache} | ${row.runs} | ${formatRange(row.firstPartyRequests)} | ${formatRange(row.firstPartyTransferBytes)} | ${formatRange(row.lcpMs)} | ${formatRange(row.cls)} |`);
     lines.push("", "## Candidate change from deployed master median", "", "| Route | Cache | Requests Δ% | Transfer bytes Δ% | LCP Δ% | CLS Δ% |", "|---|---|---:|---:|---:|---:|");
     for (const row of comparisons) {
