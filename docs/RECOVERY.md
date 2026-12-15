@@ -2,6 +2,18 @@
 
 Git history plus an independent, periodically tested backup of the repository and its original academic assets are the recovery source. GitHub Actions artifacts expire and are not backups. Keep private credentials and unpublished materials outside the public repository and its backups according to their own handling requirements.
 
+## Owner-managed independent backup
+
+Choose an owner-controlled offline or otherwise independent storage location first. Replace `/path/on/independent/storage` below with that location; these commands do not create or verify such storage themselves.
+
+```sh
+git bundle create /path/on/independent/storage/L0gicia.github.io.bundle --all
+git archive --format=tar HEAD files/ images/ | gzip > /path/on/independent/storage/L0gicia-original-assets.tar.gz
+git bundle verify /path/on/independent/storage/L0gicia.github.io.bundle
+```
+
+Repeat after meaningful repository changes and periodically restore into a fresh temporary directory. Validate that the bundle contains history, restore the tracked asset archive, then run the documented clean-checkout build/CV/content checks below. Record the backup date and restoration result in owner-controlled notes. Do not store credentials, unpublished academic work or excluded personal material in this public repository backup. Keep those materials in their approved private storage, encrypted as appropriate, with access restricted to their owner. No independent backup is claimed until the owner creates and validates one.
+
 ## Restore and validate
 
 Clone the repository and check out the desired reviewed commit. The hosted workflows currently use Ubuntu 24.04, Ruby 3.2, Node 22 and Python 3.12. Install Bundler, the TeX packages and Poppler tools listed in `AGENTS.md`, then from the repository root run:
