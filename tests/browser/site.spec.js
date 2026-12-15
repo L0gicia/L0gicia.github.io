@@ -558,25 +558,61 @@ test("coursework filters remain functional and report the visible count", async 
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
 });
 
-test("home and other primary links share the selected indicator", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+test("primary navigation selection, hover, focus, and mobile keyboard states are consistent", async ({ page }) => {
   for (const theme of ["light", "dark"]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     await page.evaluate((value) => localStorage.setItem("theme", value), theme);
-    const selected = [];
+
+    const selectedIndicators = [];
     for (const route of ["/", "/coursework/"]) {
       await page.goto(route);
-      const link = page.locator(".visible-links a[aria-current=page]");
-      await expect(link).toHaveCount(1);
-      selected.push(await link.evaluate((element) => {
-        const style = getComputedStyle(element, "::before");
-        return { transform: style.transform, height: style.height, background: style.backgroundColor };
-      }));
-      await link.focus();
-      await expect(link).toBeFocused();
+      const selected = page.locator("#site-nav .visible-links a[aria-current=page]");
+      await expect(selected).toHaveCount(1);
+      const selectedStyle = await selected.evaluate((element) => {
+        const indicator = getComputedStyle(element, "::before");
+        return { transform: indicator.transform, height: indicator.height, background: indicator.backgroundColor };
+      });
+      expect(selectedStyle.transform).not.toBe("matrix(0, 0, 0, 1, 0, 0)");
+      expect(parseFloat(selectedStyle.height)).toBeGreaterThan(0);
+      selectedIndicators.push(selectedStyle);
+
+      const inactive = page.locator("#site-nav .visible-links a[href='/coursework/']").filter({ hasNot: page.locator("[aria-current=page]") });
+      if (route === "/") {
+        await page.mouse.move(1439, 899);
+        const inactiveTransform = "matrix(0, 0, 0, 1, 0, 0)";
+        await expect.poll(() => inactive.evaluate((element) => getComputedStyle(element, "::before").transform)).toBe(inactiveTransform);
+        await inactive.hover();
+        await expect.poll(() => inactive.evaluate((element) => getComputedStyle(element, "::before").transform)).not.toBe(inactiveTransform);
+      }
+
+      await page.evaluate(() => document.activeElement.blur());
+      let selectedByKeyboard = false;
+      for (let index = 0; index < 16; index += 1) {
+        await page.keyboard.press("Tab");
+        if (await selected.evaluate((element) => element === document.activeElement)) {
+          selectedByKeyboard = true;
+          break;
+        }
+      }
+      expect(selectedByKeyboard).toBe(true);
+      const focus = await selected.evaluate((element) => getComputedStyle(element).outlineStyle);
+      expect(focus).not.toBe("none");
     }
-    expect(selected[0]).toEqual(selected[1]);
-    expect(selected[0].transform).not.toBe("matrix(0, 0, 0, 1, 0, 0)");
+    expect(selectedIndicators[0]).toEqual(selectedIndicators[1]);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const menu = page.locator("#site-nav-toggle");
+    await menu.focus();
+    await page.keyboard.press("Enter");
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    const mobileCoursework = page.locator("#site-nav-mobile-links a[href='/coursework/']");
+    await mobileCoursework.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/coursework\/$/);
+    await expect(page.locator("#site-nav-mobile-links a[aria-current=page]")).toHaveCount(1);
+    await expect(page.locator("#site-nav-mobile-links a[aria-current=page]")).toHaveText("Coursework");
   }
 });
 
