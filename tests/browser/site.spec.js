@@ -580,6 +580,40 @@ test("coursework filters remain functional and report the visible count", async 
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
 });
 
+test("home highlights and CV and profile separators remain distinguishable", async ({ browser }) => {
+  for (const theme of ["light", "dark"]) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await context.addInitScript((value) => localStorage.setItem("theme", value), theme);
+    const page = await context.newPage();
+    await page.goto("/");
+    const highlights = page.locator(".academic-highlight-list > li");
+    expect(await highlights.count()).toBeGreaterThan(1);
+    for (const item of await highlights.all()) {
+      const colors = await item.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return [style.backgroundColor, style.borderTopColor, getComputedStyle(document.body).backgroundColor, style.borderTopWidth];
+      });
+      expect(colors[0]).not.toBe(colors[2]);
+      expect(colors[1]).not.toBe(colors[0]);
+      expect(parseFloat(colors[3])).toBeGreaterThan(0);
+    }
+    const sidebar = await page.locator(".profile-sidebar").evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.borderTopColor, style.backgroundColor, style.borderTopWidth];
+    });
+    expect(sidebar[0]).not.toBe(sidebar[1]);
+    expect(parseFloat(sidebar[2])).toBeGreaterThan(0);
+    await page.goto("/cv/");
+    const separator = await page.locator(".academic-cv-entry").first().evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.borderBottomColor, getComputedStyle(document.body).backgroundColor, style.borderBottomWidth];
+    });
+    expect(separator[0]).not.toBe(separator[1]);
+    expect(parseFloat(separator[2])).toBeGreaterThan(0);
+    await context.close();
+  }
+});
+
 test("course category disclosures work with filters and keyboard", async ({ page }) => {
   await page.goto("/coursework/");
   const group = page.locator("[data-course-group]").filter({ has: page.getByRole("heading", { name: /Lower-Division Mathematics/ }) });
