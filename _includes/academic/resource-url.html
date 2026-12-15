@@ -1,0 +1,2 @@
+{%- assign resource = include.url | default: '' -%}
+{%- if resource contains '://' or resource contains 'mailto:' -%}{{- resource | escape -}}{%- else -%}{{- resource | relative_url | escape -}}{%- endif -%}
