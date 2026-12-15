@@ -131,6 +131,11 @@ test("development styleguide exposes the documented component variants and synth
     await expect(page.getByText(fixture, { exact: false }).first()).toBeVisible();
   }
   await expect(page.locator(".academic-empty-state")).toBeVisible();
+  const minimalCard = page.locator("#styleguide-minimal-records .academic-record-card");
+  await expect(minimalCard).toHaveCount(1);
+  await expect(minimalCard.locator(".academic-card__summary, .academic-card__eyebrow, .academic-resources, .academic-tags")).toHaveCount(0);
+  await expect(page.locator("#styleguide-many-records .academic-record-card")).toHaveCount(8);
+  await expect(page.locator("#styleguide-many-records .academic-resources a")).toHaveCount(2);
   await expect(page.locator("#styleguide-profile-icons svg")).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "Configured future section example" }).locator("..").locator(".academic-publication-list")).toBeVisible();
   await expect(page.locator(".academic-timeline")).toBeVisible();

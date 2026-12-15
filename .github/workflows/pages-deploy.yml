@@ -101,3 +101,26 @@ jobs:
         env:
           DEPLOYED_URL: ${{ needs.deploy.outputs.page_url }}
         run: python3 scripts/verify_deployment.py --artifact expected-site --origin "$DEPLOYED_URL" --sha "$GITHUB_SHA"
+      - name: Set up Node.js for live behavior smoke test
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install pinned browser-test dependencies
+        run: npm ci
+      - name: Install Chromium and Linux dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Verify deployed navigation, filters, and CV download
+        env:
+          LIVE_SITE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: npx playwright test --config playwright.deployment.config.js --reporter=list,html
+      - name: Upload deployed-site browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployed-site-browser-evidence
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 7

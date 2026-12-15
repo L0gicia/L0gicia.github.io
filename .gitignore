@@ -12,6 +12,7 @@ node_modules
 test-results/
 playwright-report/
 maintenance-artifacts/
+.artifacts/
 
 # Ignore the vendor file at root level and bundle for alternative installation
 /vendor/

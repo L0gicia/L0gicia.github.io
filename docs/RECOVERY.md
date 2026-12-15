@@ -14,9 +14,21 @@ git bundle verify /path/on/independent/storage/L0gicia.github.io.bundle
 
 Repeat after meaningful repository changes and periodically restore into a fresh temporary directory. Validate that the bundle contains history, restore the tracked asset archive, then run the documented clean-checkout build/CV/content checks below. Record the backup date and restoration result in owner-controlled notes. Do not store credentials, unpublished academic work or excluded personal material in this public repository backup. Keep those materials in their approved private storage, encrypted as appropriate, with access restricted to their owner. No independent backup is claimed until the owner creates and validates one.
 
+Example restoration check, performed only after the owner has placed the bundle and archive in independent storage:
+
+```sh
+mkdir -p /tmp/l0gicia-restore-check
+git clone /path/on/independent/storage/L0gicia.github.io.bundle /tmp/l0gicia-restore-check/repository
+git -C /tmp/l0gicia-restore-check/repository checkout master
+tar -xzf /path/on/independent/storage/L0gicia-original-assets.tar.gz -C /tmp/l0gicia-restore-check
+git -C /tmp/l0gicia-restore-check/repository log -1 --oneline
+```
+
+Then run the clean validation commands below from the restored repository; keep the restored asset copy outside the public checkout unless the owner is intentionally replacing a file from version control.
+
 ## Restore and validate
 
-Clone the repository and check out the desired reviewed commit. The hosted workflows currently use Ubuntu 24.04, Ruby 3.2, Node 22 and Python 3.12. Install Bundler, the TeX packages and Poppler tools listed in `AGENTS.md`, then from the repository root run:
+Clone the repository and check out the desired reviewed commit. The hosted workflows currently use Ubuntu 24.04, Ruby 3.2, Node 22 and Python 3.12. On Ubuntu, install Bundler, `lmodern`, `texlive-latex-base`, `texlive-latex-recommended`, `texlive-latex-extra`, `texlive-fonts-recommended`, and `poppler-utils`, then from the repository root run:
 
 ```sh
 bundle install
