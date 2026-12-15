@@ -1,5 +1,13 @@
 # Project Handoff
 
+## Phase 1–3 implementation checkpoint
+
+- Planning PR #22 contains the authorized plan at `e45f7cd`; its required browser check was pending when this checkpoint was written. Merge only after both required checks pass and GitHub permits it.
+- Branch `implementation/phases-1-3` starts at master `6ff20d4`. Initial scoped work changes the HIST 100ST public note, defaults instructor biographies to hidden in HTML, and changes schedule-link labels. Canonical biography and course metadata remain in source. Focused browser coverage was updated; acceptance remains unverified.
+- Local content validation, strict Jekyll build, internal-link validation, and the focused Chromium test passed. Browser binaries were installed under `/workspace/.playwright-browsers`; WebKit lacks system libraries and `sudo` is unavailable. The multi-engine focused run was interrupted while Firefox was launching. Required hosted checks and deployment verification remain outstanding.
+- Independent checkpoints: draft PR #24, branch `implementation/course-topics` (`a4a0a80`), validates optional topic lists; branch `implementation/dependency-maintenance` (`2bc783e`) proposes monthly Dependabot updates but has not been opened as a PR or hosted-tested. Neither is merged.
+- Next: check #22's required browser run and merge only after required checks succeed; update implementation branches from the resulting master without rewriting published history. Complete focused cross-browser and hosted validation before merging #23 or #24, and finish the Phase 1 acceptance matrix and remaining corrections. All other P1 items and all P2/P3 items remain unverified, and no candidate visual baseline has been approved.
+
 ## Current State
 
 - Latest `master`: `0c9cad0dcae9e80fffa5b80d0dcdb89c1c6c4124`; PR #20 is merged. GitHub Pages deployment run `49446868852` and validation run `49446868854` both succeeded, including Chromium, WebKit, and Firefox.
