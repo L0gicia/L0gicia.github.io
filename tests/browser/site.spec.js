@@ -557,6 +557,41 @@ test("coursework filters remain functional and report the visible count", async 
   await expect(page.locator("#course-filter-result")).toHaveText("Showing 17 of 17 courses and studies.");
 });
 
+test("course category disclosures work with filters and keyboard", async ({ page }) => {
+  await page.goto("/coursework/");
+  const group = page.locator("[data-course-group]").filter({ has: page.getByRole("heading", { name: /Lower-Division Mathematics/ }) });
+  const details = group.locator("details.course-group__disclosure");
+  await expect(details).toHaveJSProperty("open", true);
+  await details.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(details).toHaveJSProperty("open", false);
+  await expect(group.locator("[data-course-group-count]")).toBeVisible();
+  await page.locator("#course-level-filter").selectOption("graduate");
+  await expect(group).toBeHidden();
+  await page.locator("#course-filters button[type=reset]").click();
+  await expect(group).toBeVisible();
+  await expect(details).toHaveJSProperty("open", false);
+  await details.locator("summary").click();
+  await expect(details).toHaveJSProperty("open", true);
+  const stem = page.locator("[data-course-group]").filter({ has: page.getByRole("heading", { name: /STEM Education/ }) }).locator("details.course-group__disclosure");
+  await expect(stem).toHaveJSProperty("open", true);
+  await stem.locator(":scope > summary").click();
+  await expect(stem).toHaveJSProperty("open", false);
+});
+
+test("course disclosures remain usable without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/coursework/");
+  const details = page.locator("details.course-group__disclosure").first();
+  await expect(details).toHaveJSProperty("open", true);
+  await details.locator("summary").click();
+  await expect(details).toHaveJSProperty("open", false);
+  await details.locator("summary").click();
+  await expect(details.locator("[data-course-card]").first()).toBeVisible();
+  await context.close();
+});
+
 test("theme surfaces and coursework header remain distinguishable and use available width", async ({ browser }) => {
   for (const theme of ["light", "dark"]) {
     for (const width of [390, 768, 1024, 1180, 1440]) {
