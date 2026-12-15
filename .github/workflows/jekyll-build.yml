@@ -178,7 +178,13 @@ jobs:
         run: node scripts/capture_review_matrix.js
       - name: Measure local performance baseline
         if: github.event_name == 'workflow_dispatch' && inputs.capture_review_matrix && matrix.group == 'chromium'
-        run: node scripts/measure_performance.js
+        run: |
+          status=0
+          if node scripts/measure_performance.js; then status=0; else status=$?; fi
+          if test -f .artifacts/performance/performance.md; then
+            cat .artifacts/performance/performance.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$status"
       - name: Capture same-run deployed-master visual reference
         if: matrix.group == 'chromium'
         env:
@@ -189,7 +195,12 @@ jobs:
         if: matrix.group == 'chromium'
         env:
           VISUAL_SNAPSHOT_DIR: ${{ runner.temp }}/phase1-visual-reference
-        run: npm run test:visual
+        run: |
+          start=$SECONDS
+          if npm run test:visual; then status=0; result=passed; else status=$?; result=failed; fi
+          duration=$((SECONDS - start))
+          echo "Pinned Chromium route snapshot comparison and changed-fixture detection: $result in ${duration}s; technical candidate, not owner-approved." >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
       - name: Run browser, responsive, keyboard, storage, theme, filter, and contrast checks
         run: |
           start=$SECONDS

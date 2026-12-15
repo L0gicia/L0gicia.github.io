@@ -8,7 +8,8 @@ const { chromium } = require("playwright");
 const root = path.resolve(__dirname, "..");
 const siteDir = path.join(root, "_site-browser");
 const output = path.resolve(process.env.REVIEW_MATRIX_DIR || ".artifacts/review-candidate");
-const port = Number(process.env.REVIEW_MATRIX_PORT || 4179);
+// The test build hard-codes this local origin in _config.browser-tests.yml.
+const port = Number(process.env.REVIEW_MATRIX_PORT || 4174);
 const routes = [
   ["home", "/"], ["portfolio", "/portfolio/"], ["talks", "/talks/"],
   ["teaching", "/teaching/"], ["coursework", "/coursework/"], ["cv", "/cv/"]
@@ -23,6 +24,15 @@ async function waitForServer(url, child) {
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   throw new Error("Local preview server did not become ready");
+}
+
+async function stopServer(child) {
+  if (child.exitCode !== null || child.signalCode !== null) return;
+  await new Promise((resolve) => {
+    const timeout = setTimeout(() => child.kill("SIGKILL"), 2000);
+    child.once("exit", () => { clearTimeout(timeout); resolve(); });
+    child.kill("SIGTERM");
+  });
 }
 
 async function main() {
@@ -92,7 +102,7 @@ async function main() {
     await context.close();
   } finally {
     if (browser) await browser.close();
-    server.kill("SIGTERM");
+    await stopServer(server);
   }
 }
 
