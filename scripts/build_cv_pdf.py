@@ -17,6 +17,11 @@ def pdf_text(path: Path) -> str:
     return re.sub(r"\s+", " ", result.stdout).strip()
 
 
+def is_tagged_pdf(path: Path) -> bool:
+    result = subprocess.run(["pdfinfo", str(path)], check=True, capture_output=True, text=True)
+    return re.search(r"^Tagged:\s+yes\s*$", result.stdout, flags=re.MULTILINE) is not None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true", help="replace files/cv.pdf with the freshly compiled PDF")
@@ -35,6 +40,8 @@ def main() -> int:
         generated = temp / "cv.pdf"
         if not generated.exists():
             raise SystemExit("LaTeX did not produce a PDF")
+        if not is_tagged_pdf(generated):
+            raise SystemExit("Generated CV PDF is not tagged")
         if args.write:
             shutil.copy2(generated, target)
             print("Recompiled files/cv.pdf from generated LaTeX.")

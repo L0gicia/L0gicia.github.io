@@ -1,9 +1,11 @@
 <!-- start custom footer snippets -->
 
+{% if page.mathjax or site.mathjax %}
 <!-- Support for MathJax -->
 <script>
   window.MathJax = {
     tex: {
+      inlineMath: [["\\(", "\\)"], ["$", "$"]],
       macros: {
         NN: "\\mathbb{N}", ZZ: "\\mathbb{Z}", QQ: "\\mathbb{Q}",
         RR: "\\mathbb{R}", CC: "\\mathbb{C}",
@@ -17,5 +19,6 @@
   };
 </script>
 <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script>
+{% endif %}
 
 <!-- end custom footer snippets -->
