@@ -43,7 +43,7 @@
     "build:js": "npm run uglify",
     "validate:content": "ruby scripts/validate_content.rb && python3 scripts/validate_academic_sync.py",
     "check:js": "node scripts/check_js_bundle.js",
-    "validate:links": "node scripts/validate_internal_links.js",
+    "validate:links": "node scripts/validate_internal_links.js && ruby scripts/validate_redirects.rb",
     "setup:browsers": "bash scripts/setup_browser_tests.sh",
     "test:browser": "playwright test",
     "generate:cv": "python3 scripts/generate_cv.py",
