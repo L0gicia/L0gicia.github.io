@@ -95,9 +95,11 @@ def build_manifest(root: Path) -> tuple[dict, list[str]]:
     try:
         registry = load_yaml((data_dir / "academic_sections.yml").read_text(encoding="utf-8")) or []
         coursework = load_yaml((data_dir / "coursework.yml").read_text(encoding="utf-8")) or []
+        academic_path = data_dir / "academic.yml"
+        academic = load_yaml(academic_path.read_text(encoding="utf-8")) or {} if academic_path.exists() else {}
     except (OSError, Exception) as error:
         errors.append(f"_data: cannot read navigation/coursework sources ({type(error).__name__})")
-        registry, coursework = [], []
+        registry, coursework, academic = [], [], {}
 
     page_by_section: dict[str, list[tuple[str, dict]]] = {}
     for relative, metadata in pages:
@@ -135,6 +137,10 @@ def build_manifest(root: Path) -> tuple[dict, list[str]]:
     counts = Counter()
     by_level = Counter()
     by_status = Counter()
+    cv_coursework = []
+    cv_config = academic.get("cv", {}) if isinstance(academic, dict) else {}
+    configured_groups = cv_config.get("coursework_groups", [])
+    subject_mode = cv_config.get("coursework_mode") == "subject" and cv_config.get("coursework_subject_mode", {}).get("enabled") is True
     if isinstance(coursework, list):
         for category in coursework:
             if not isinstance(category, dict):
@@ -151,6 +157,18 @@ def build_manifest(root: Path) -> tuple[dict, list[str]]:
                     by_level[level] += 1
                 if isinstance(status, str):
                     by_status[status] += 1
+                resolved_status = course.get("status", status)
+                if course.get("cv") is True and (
+                    subject_mode or any(
+                        isinstance(group, dict) and group.get("status") == resolved_status and level in (group.get("levels") or [])
+                        for group in configured_groups
+                    )
+                ):
+                    cv_coursework.append({
+                        "code": course.get("code", ""), "name": course.get("name", ""),
+                        "term": course.get("term", ""), "status": resolved_status, "level": level,
+                        "primary_topic": course.get("primary_mathematical_topic", ""),
+                    })
     manifest = {
         "navigation": nav_items,
         "navigation_routes": [item["route"] for item in nav_items if item["route"] != "/"],
@@ -159,7 +177,7 @@ def build_manifest(root: Path) -> tuple[dict, list[str]]:
         "redirect_routes": sorted(route for route, source in routes.items() if source.startswith("redirect from ")),
         "static_routes": sorted(route for route, source in routes.items() if source == "tracked generated static HTML"),
         "active_sections": sorted(active_ids),
-        "coursework": {"total": counts["total"], "by_level": dict(by_level), "by_status": dict(by_status)},
+        "coursework": {"total": counts["total"], "by_level": dict(by_level), "by_status": dict(by_status), "cv_selected": cv_coursework},
     }
     return manifest, errors
 

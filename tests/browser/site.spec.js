@@ -19,6 +19,23 @@ test("footer identifies the timestamp as the site build date", async ({ page }) 
   await expect(page.locator(".page__footer-copyright")).toContainText(/Site built on \d{4}-\d{2}-\d{2}/);
 });
 
+test("web CV coursework matches canonical selected status and term records", async ({ page }) => {
+  await page.goto("/cv/");
+  const section = page.locator("#coursework");
+  const rendered = await section.innerText();
+  const selected = sourceManifest.coursework.cv_selected;
+  expect(selected.length).toBeGreaterThan(0);
+  for (const course of selected) {
+    const signature = [course.code, course.name, course.term, course.status].filter(Boolean);
+    for (const value of signature) expect(rendered).toContain(value);
+  }
+  const codeCounts = new Map();
+  for (const course of selected) codeCounts.set(course.code, (codeCounts.get(course.code) || 0) + 1);
+  for (const [code, count] of codeCounts) {
+    expect(await section.getByText(code, { exact: true }).count()).toBe(count);
+  }
+});
+
 async function clickControl(page, locator, testInfo) {
   if (testInfo.project.name === "webkit-iphone17") {
     const box = await locator.boundingBox();

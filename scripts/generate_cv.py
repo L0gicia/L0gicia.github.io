@@ -86,13 +86,63 @@ def date_key(record: dict) -> dt.date:
 
 
 def courses_for(group: dict, coursework: list[dict]) -> list[dict]:
-    return [
-        course
-        for block in coursework
-        if block.get("status") == group.get("status") and block.get("level") in group.get("levels", [])
-        for course in block.get("courses", [])
-        if course.get("cv") is True
-    ]
+    selected = []
+    for block in coursework:
+        if block.get("level") not in group.get("levels", []):
+            continue
+        for course in block.get("courses", []):
+            status = course.get("status", block.get("status"))
+            if course.get("cv") is True and status == group.get("status"):
+                selected.append({**course, "_status": status, "_level": block.get("level")})
+    return selected
+
+
+def courses_by_subject(subject_mode: dict, coursework: list[dict]) -> tuple[list[tuple[dict, list[dict]]], list[dict]]:
+    """Place each selected course once by its approved primary topic."""
+    topics = {item["topic"]: [] for item in subject_mode["subjects"]}
+    unassigned = []
+    for block in coursework:
+        for course in block.get("courses", []):
+            if course.get("cv") is not True:
+                continue
+            selected = {**course, "_status": course.get("status", block.get("status")), "_level": block.get("level")}
+            primary = course.get("primary_mathematical_topic")
+            if primary in topics:
+                topics[primary].append(selected)
+            else:
+                unassigned.append(selected)
+    level_order = subject_mode.get("level_order", ["graduate", "upper-division", "lower-division"])
+    grouped = [(subject, [course for level in level_order for course in topics[subject["topic"]] if course["_level"] == level]) for subject in subject_mode["subjects"]]
+    return grouped, [course for level in level_order for course in unassigned if course["_level"] == level]
+
+
+def cv_course_text(course: dict) -> str:
+    context = [tex(value) for value in (course.get("term"), course.get("_status")) if value]
+    return r"\textbf{" + tex(course["code"]) + r"} (" + tex(course["name"]) + ")" + (" [" + "; ".join(context) + "]" if context else "")
+
+
+def render_coursework(academic: dict, coursework: list[dict], link, site_url: str) -> str:
+    cv = academic["cv"]
+    if cv.get("coursework_subject_mode", {}).get("enabled", False):
+        groups, unassigned = courses_by_subject(cv["coursework_subject_mode"], coursework)
+        rows = []
+        for subject, courses in groups:
+            if courses:
+                entries = []
+                for course in courses:
+                    secondary = course.get("mathematical_topics", [])
+                    suffix = " (also associated with " + tex(", ".join(secondary)) + ")" if secondary else ""
+                    entries.append(cv_course_text(course) + suffix)
+                rows.append(r"\textbf{" + tex(subject["label"]) + r":} " + "; ".join(entries) + r".\\")
+        if unassigned:
+            rows.append(r"\textbf{Topic not assigned; review required:} " + "; ".join(cv_course_text(course) for course in unassigned) + r".\\")
+    else:
+        rows = [
+            r"\textbf{" + tex(group["status"].capitalize() + " · " + group["label"]) + r":} " + ", ".join(cv_course_text(course) for course in courses_for(group, coursework)) + r".\\"
+            for group in cv["coursework_groups"] if courses_for(group, coursework)
+        ]
+    site_label = site_url.removeprefix("https://").removeprefix("http://") + "/coursework"
+    return "\\section{Selected Mathematics Coursework}\n" + "\n".join(rows) + "\nSee the full coursework page at " + link("/coursework/", site_label) + " for STEM education courses, independent study, and directed reading."
 
 
 def render(academic: dict, config: dict, coursework: list[dict], projects: list[dict], talks: list[dict], teaching: list[dict], academic_records: list[dict] | None = None) -> str:
@@ -132,12 +182,7 @@ def render(academic: dict, config: dict, coursework: list[dict], projects: list[
             )
             for record in academic_records
         ),
-        "COURSEWORK": "\\section{Selected Mathematics Coursework}\n" + "\n".join(
-            r"\textbf{" + tex(group["label"]) + ":} " + ", ".join(
-                r"\textbf{" + tex(course["code"]) + r"} (" + tex(course["name"]) + ")" for course in courses_for(group, coursework)
-            ) + r".\\"
-            for group in academic["cv"]["coursework_groups"] if courses_for(group, coursework)
-        ) + "\nSee the full coursework page at " + link("/coursework/", site_url.removeprefix("https://").removeprefix("http://") + "/coursework") + " for STEM education courses, independent study, and directed reading.",
+        "COURSEWORK": render_coursework(academic, coursework, link, site_url),
         "TALKS": "\\section{Talks}\n" + "\n".join(
             entry(link(talk["permalink"], talk["title"]), display_date(talk["date"]), talk["venue"], tex(talk["summary"]))
             for talk in sorted(talks, key=date_key, reverse=True)
