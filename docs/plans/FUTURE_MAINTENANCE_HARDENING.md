@@ -1,6 +1,6 @@
 # Phase 1–3 Future-Maintenance Hardening
 
-Status: proposed, awaiting scoped owner authorization in Codex. A plan in Git does not itself authorize implementation or merges. Once approved, authority expires at the conclusion of this initiative. No Phase 4 or unrelated work.
+Status: implementation complete on PR #58 (`c513af2`); final evidence and dependency-grouping closure are being validated under the same temporary authorization in PR #59. The explicit scope expires after that protected merge and post-merge verification. This specification does not authorize Phase 4 or unrelated work.
 
 Repository: L0gicia/L0gicia.github.io; production branch master. Planning baseline ad3e05f5f1b3d6365b0736e7165dc72c2f192b89, 2026-12-15. PRs #38 (PyYAML), #41 (connection_pool), #50 (Actions) merged; #45 npm group closed unmerged. At planning time latest master validation #49626639586 and deployment #49626639679 were in progress. Recheck actual current master, open PRs, exact required gates and deployment before starting; validate monthly maintenance with updated Actions. Do not undo intentional dependency decisions, reopen/merge #45, or merge newly arriving Dependabot proposals under this authorization. If an actual post-upgrade regression is found, diagnose and fix narrowly or propose a revert with evidence, preserving protections.
 
