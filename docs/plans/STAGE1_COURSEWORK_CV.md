@@ -1,6 +1,6 @@
 # Stage 1 — Coursework and CV Sustainability
 
-Status: implementation checkpoint; review and protected checks pending. Scope: Stage 1 only.
+Status: complete on PR #63 (`91d8579d164436d26a5c16cf63193c62de4cf20f`); deployment verified in Pages run #49705328925. Scope: Stage 1 only.
 
 Baseline: `da6736586c933a61935083f23b05cf9cf65a75a0` (fresh `origin/master`, 2026-12-16).
 
@@ -19,4 +19,4 @@ Baseline: `da6736586c933a61935083f23b05cf9cf65a75a0` (fresh `origin/master`, 202
 - Exercise configured subject mode in an isolated Jekyll copy with graduate-first order, primary placement, secondary associations, and unassigned-topic handling; confirm fixture codes do not occur in production output.
 - Preserve public routes, existing approved academic facts and grouping mode, PDF link annotations/tags, and the repository's two required hosted checks.
 
-Implementation branch: `codex/stage1-coursework-sustainability`. PR/check/deployment evidence will be recorded in `docs/HANDOFF.md` after it is available.
+Implementation PR [#63](https://github.com/L0gicia/L0gicia.github.io/pull/63) merged as `91d8579d164436d26a5c16cf63193c62de4cf20f`. Required checks and CodeQL passed on PR head `120f1fd55d506bacb926ce67dc9490df137ccebd`; Pages run [#49705328925](https://github.com/L0gicia/L0gicia.github.io/actions/runs/49705328925) verified the published artifact and live Chromium smoke. Full evidence is recorded in `docs/HANDOFF.md`.
