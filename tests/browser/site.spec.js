@@ -28,7 +28,7 @@ test("public academic routes emit specific descriptions and truthful metadata", 
   ];
   for (const [route, description] of cases) {
     await page.goto(route);
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", description);
+    await expect(page.locator('meta[name="description"]').first()).toHaveAttribute("content", description);
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", description);
