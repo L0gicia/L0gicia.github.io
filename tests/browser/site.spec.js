@@ -32,7 +32,11 @@ test("public academic routes emit specific descriptions and truthful metadata", 
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", description);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/l0gicia\.github\.io\/images\/favicon-512x512\.png$/);
+    const previewImage = await page.locator('meta[property="og:image"]').getAttribute("content");
+    expect(previewImage).toMatch(/^https:\/\/l0gicia\.github\.io\/images\/favicon-512x512\.png$/);
+    const previewResponse = await page.request.get(previewImage);
+    expect(previewResponse.ok()).toBe(true);
+    expect(previewResponse.headers()["content-type"]).toContain("image/png");
     const graph = await page.locator('script[type="application/ld+json"]').allTextContents();
     const identity = graph.map((json) => JSON.parse(json)).find((item) => item["@type"] === "Person");
     expect(identity).toMatchObject({ name: "David Ni", sameAs: ["https://github.com/L0gicia"] });

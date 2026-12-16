@@ -69,7 +69,7 @@
     {% if site.og_image %}
       <meta name="twitter:image" content="{{ site.og_image | prepend: "/images/" | prepend: base_path | absolute_url }}">
     {% else %}
-      <meta name="twitter:image" content="{{ '/images/favicon-512x512.png' | absolute_url }}">
+      <meta name="twitter:image" content="{{ '/images/favicon-512x512.png' | prepend: site.url | prepend: site.baseurl }}">
     {% endif %}
   {% endif %}
 
@@ -163,6 +163,6 @@
 {% elsif page.url != '/basement/' and site.og_image %}
   <meta property="og:image" content="{{ site.og_image | prepend: "/images/" | prepend: base_path | absolute_url }}">
 {% elsif page.url != '/basement/' %}
-  <meta property="og:image" content="{{ '/images/favicon-512x512.png' | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/favicon-512x512.png' | prepend: site.url | prepend: site.baseurl }}">
 {% endif %}
 <!-- end Open Graph protocol -->
