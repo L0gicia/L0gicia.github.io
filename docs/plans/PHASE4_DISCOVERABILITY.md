@@ -11,7 +11,7 @@ The title tags were route-specific. Home, coursework, and CV descriptions fell t
 ## Changes
 
 - Add specific descriptions for homepage, coursework, and CV, preserving route and title values.
-- Emit Open Graph descriptions for every route and a reusable absolute local image for indexable/public routes; suppress Open Graph and Twitter preview images on Basement.
+- Emit Open Graph descriptions for every route and a reusable absolute first-party image for indexable/public routes; suppress Open Graph and Twitter preview images on Basement.
 - Populate Person identity metadata only with the configured name and public GitHub URL.
 - Add minimal `ScholarlyArticle` JSON-LD to portfolio, teaching, talks, and academic-record detail routes using existing title, excerpt/description, canonical URL, and site author name/profile URL. No DOI, ORCID, citation export, journal/publisher status, or inferred identifiers are emitted.
 - Add browser regression assertions for representative rendered metadata and the Basement exclusion contract.

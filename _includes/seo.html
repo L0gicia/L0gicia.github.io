@@ -69,7 +69,7 @@
     {% if site.og_image %}
       <meta name="twitter:image" content="{{ site.og_image | prepend: "/images/" | prepend: base_path | absolute_url }}">
     {% else %}
-      <meta name="twitter:image" content="{{ '/images/favicon-512x512.png' | prepend: site.url | prepend: site.baseurl }}">
+      <meta name="twitter:image" content="{{ '/images/favicon-512x512.png' | prepend: site.baseurl | prepend: 'https://l0gicia.github.io' }}">
     {% endif %}
   {% endif %}
 
@@ -163,6 +163,6 @@
 {% elsif page.url != '/basement/' and site.og_image %}
   <meta property="og:image" content="{{ site.og_image | prepend: "/images/" | prepend: base_path | absolute_url }}">
 {% elsif page.url != '/basement/' %}
-  <meta property="og:image" content="{{ '/images/favicon-512x512.png' | prepend: site.url | prepend: site.baseurl }}">
+  <meta property="og:image" content="{{ '/images/favicon-512x512.png' | prepend: site.baseurl | prepend: 'https://l0gicia.github.io' }}">
 {% endif %}
 <!-- end Open Graph protocol -->
