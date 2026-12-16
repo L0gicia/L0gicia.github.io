@@ -6,29 +6,63 @@ updates:
       interval: monthly
     open-pull-requests-limit: 3
     groups:
-      ruby-dependencies:
+      ruby-patch-minor:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
+      ruby-major:
+        patterns: ["*"]
+        update-types: ["major"]
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
     groups:
-      npm-dependencies:
-        patterns: ["*"]
+      production-js-patch-minor:
+        patterns: ["jquery", "plotly.js-dist-min"]
+        update-types: ["minor", "patch"]
+      production-js-major:
+        patterns: ["jquery", "plotly.js-dist-min"]
+        update-types: ["major"]
+      mathjax-patch-minor:
+        patterns: ["mathjax", "@mathjax/mathjax-newcm-font"]
+        update-types: ["minor", "patch"]
+      mathjax-major:
+        patterns: ["mathjax", "@mathjax/mathjax-newcm-font"]
+        update-types: ["major"]
+      playwright-patch-minor:
+        patterns: ["@axe-core/playwright", "@playwright/test", "playwright"]
+        update-types: ["minor", "patch"]
+      playwright-major:
+        patterns: ["@axe-core/playwright", "@playwright/test", "playwright"]
+        update-types: ["major"]
+      other-npm-patch-minor:
+        patterns: ["onchange", "uglify-js"]
+        update-types: ["minor", "patch"]
+      other-npm-major:
+        patterns: ["onchange", "uglify-js"]
+        update-types: ["major"]
   - package-ecosystem: pip
     directory: /
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
     groups:
-      python-dependencies:
+      python-patch-minor:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
+      python-major:
+        patterns: ["*"]
+        update-types: ["major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
     groups:
-      actions:
+      actions-patch-minor:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
+      actions-major:
+        patterns: ["*"]
+        update-types: ["major"]
