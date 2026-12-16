@@ -19,6 +19,34 @@ test("footer identifies the timestamp as the site build date", async ({ page }) 
   await expect(page.locator(".page__footer-copyright")).toContainText(/Site built on \d{4}-\d{2}-\d{2}/);
 });
 
+test("public academic routes emit specific descriptions and truthful metadata", async ({ page }) => {
+  const cases = [
+    ["/", "I am a second-year undergraduate studying mathematics at the University of California, Berkeley, with a CalTeach minor in progress."],
+    ["/coursework/", "A curated view of selected completed, ongoing, and planned mathematics and STEM education coursework, directed reading, and independent study."],
+    ["/cv/", "Curriculum vitae of David Ni, a mathematics undergraduate at the University of California, Berkeley."],
+    ["/portfolio/lie-algebras-decompositions/", "Fall 2026 Directed Reading Program. An expository derivation of the tensor product decomposition for irreducible sl(2, ℂ) modules using Weyl’s theorem and weight spaces."],
+  ];
+  for (const [route, description] of cases) {
+    await page.goto(route);
+    await expect(page.locator('meta[name="description"]').first()).toHaveAttribute("content", description);
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", description);
+    const previewImage = await page.locator('meta[property="og:image"]').getAttribute("content");
+    expect(previewImage).toMatch(/^https:\/\/l0gicia\.github\.io\/images\/favicon-512x512\.png$/);
+    const previewResponse = await page.request.get(previewImage);
+    expect(previewResponse.ok()).toBe(true);
+    expect(previewResponse.headers()["content-type"]).toContain("image/png");
+    const graph = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const identity = graph.map((json) => JSON.parse(json)).find((item) => item["@type"] === "Person");
+    expect(identity).toMatchObject({ name: "David Ni", sameAs: ["https://github.com/L0gicia"] });
+    if (route.startsWith("/portfolio/")) {
+      const work = graph.map((json) => JSON.parse(json)).find((item) => item["@type"] === "ScholarlyArticle");
+      expect(work).toMatchObject({ name: "Decompositions of Vₙ ⊗ Vₘ as Irreducible sl(2, ℂ) Modules", url: canonical, description, author: { "@type": "Person", name: "David Ni" } });
+    }
+  }
+});
+
 test("Basement opens after three pointer activations and returns to the academic site", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -39,6 +67,8 @@ test("Basement opens after three pointer activations and returns to the academic
   await clickControl(page, page.getByRole("link", { name: "Enter The Codex Basement" }), testInfo);
   await expect(page).toHaveURL(/\/basement\/$/);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+  await expect(page.locator('meta[property="og:image"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /https?:\/\/[^/]+\/basement\/$/);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("h1")).toHaveText("The Codex Basement");

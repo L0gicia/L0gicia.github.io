@@ -21,6 +21,13 @@
 <title>{{ seo_title | default: site.title }}{% if paginator %}{% unless paginator.page == 1 %} {{ site.title_separator }} {{ site.data.ui-text[site.locale].page | default: "Page" }} {{ paginator.page }}{% endunless %}{% endif %}</title>
 
 {% assign seo_description = page.description | default: page.excerpt | default: site.description %}
+{% if page.url == '/' and site.data.academic.homepage %}
+  {% assign seo_description = site.data.academic.homepage.introduction %}
+{% elsif page.url == '/coursework/' %}
+  {% assign seo_description = 'A curated view of selected completed, ongoing, and planned mathematics and STEM education coursework, directed reading, and independent study.' %}
+{% elsif page.url == '/cv/' %}
+  {% assign seo_description = 'Curriculum vitae of David Ni, a mathematics undergraduate at the University of California, Berkeley.' %}
+{% endif %}
 {% if seo_description %}
   {% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | escape_once %}
 {% endif %}
@@ -54,13 +61,15 @@
   <meta name="twitter:description" content="{{ seo_description }}">
   <meta name="twitter:url" content="{{ canonical_url }}">
 
-  {% if page.header.image %}
+  {% if page.url != '/basement/' and page.header.image %}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
-  {% else %}
+    <meta name="twitter:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path | absolute_url }}{% endif %}">
+  {% elsif page.url != '/basement/' %}
     <meta name="twitter:card" content="summary">
     {% if site.og_image %}
-      <meta name="twitter:image" content="{{ site.og_image | prepend: "/images/" | prepend: base_path }}">
+      <meta name="twitter:image" content="{{ site.og_image | prepend: "/images/" | prepend: base_path | absolute_url }}">
+    {% else %}
+      <meta name="twitter:image" content="{{ '/images/favicon-512x512.png' | prepend: site.baseurl | prepend: 'https://l0gicia.github.io' }}">
     {% endif %}
   {% endif %}
 
@@ -89,11 +98,28 @@
 {% if site.social %}
   <script type="application/ld+json">
     {
-      "@context" : "http://schema.org",
+      "@context" : "https://schema.org",
       "@type" : "{% if site.social.type %}{{ site.social.type }}{% else %}Person{% endif %}",
       "name" : "{{ site.social.name | default: site.name }}",
       "url" : {{ seo_url | jsonify }},
       "sameAs" : {{ site.social.links | jsonify }}
+    }
+  </script>
+{% endif %}
+
+{% if page.collection == 'portfolio' or page.collection == 'teaching' or page.collection == 'talks' or page.collection == 'academic_records' %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "name": {{ page.title | jsonify }},
+      "description": {{ seo_description | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "author": {
+        "@type": "Person",
+        "name": {{ site.author.name | jsonify }},
+        "url": {{ site.url | append: '/' | jsonify }}
+      }
     }
   </script>
 {% endif %}
@@ -121,6 +147,8 @@
 {% endif %}
 {% if page.excerpt %}
   <meta property="og:description" name="description" content="{{ seo_description }}">
+{% elsif seo_description %}
+  <meta property="og:description" content="{{ seo_description }}">
 {% elsif site.og_description %}
   <meta property="og:description" name="description" content="{{ site.og_description }}">
 {% endif %}
@@ -128,20 +156,13 @@
   <meta property="og:url" content="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
 {% endif %}
 
-{% if site.og_image %}
-  <script type="application/ld+json">
-    {
-      "@context": "http://schema.org",
-      "@type": "Organization",
-      "url": {{ seo_url | jsonify }},
-      "logo": {{ site.og_image | prepend: "/images/" | prepend: base_path | jsonify }}
-    }
-  </script>
-{% endif %}
-
-{% if page.header.image %}
-  <meta property="og:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
-{% elsif page.header.overlay_image %}
-  <meta property="og:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
+{% if page.url != '/basement/' and page.header.image %}
+  <meta property="og:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path | absolute_url }}{% endif %}">
+{% elsif page.url != '/basement/' and page.header.overlay_image %}
+  <meta property="og:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path | absolute_url }}{% endif %}">
+{% elsif page.url != '/basement/' and site.og_image %}
+  <meta property="og:image" content="{{ site.og_image | prepend: "/images/" | prepend: base_path | absolute_url }}">
+{% elsif page.url != '/basement/' %}
+  <meta property="og:image" content="{{ '/images/favicon-512x512.png' | prepend: site.baseurl | prepend: 'https://l0gicia.github.io' }}">
 {% endif %}
 <!-- end Open Graph protocol -->

@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Curriculum Vitae"
+description: "Curriculum vitae of David Ni, a mathematics undergraduate at the University of California, Berkeley."
 permalink: /cv/
 author_profile: true
 mathjax: true
