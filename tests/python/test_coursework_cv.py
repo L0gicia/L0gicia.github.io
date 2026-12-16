@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.generate_cv import courses_by_subject, courses_for, render_coursework
+from scripts.generate_cv import courses_by_subject, courses_for, display_course_term, render_coursework
 
 
 def fixture():
@@ -35,9 +35,18 @@ class CourseworkCVContractTests(unittest.TestCase):
         self.assertEqual([c["term"] for c in courses_for(groups[1], records)], ["Spring 2031"])
         self.assertEqual([c["term"] for c in courses_for(groups[2], records)], ["Fall 2031"])
         rendered = render_coursework({"cv": {"coursework_groups": groups}}, records, lambda url, label: label, "https://example.test")
-        for expected in ("Fall 2030", "Spring 2031", "Fall 2031", "Ongoing", "Completed"):
+        for expected in (r"FA \textquoteright{}30", r"SP \textquoteright{}31", r"FA \textquoteright{}31", "Ongoing", "Completed"):
             self.assertIn(expected, rendered)
+        self.assertNotIn("; planned]", rendered)
+        self.assertNotIn("; ongoing]", rendered)
+        self.assertNotIn("; completed]", rendered)
         self.assertEqual(rendered.count("MATH 120"), 2, "same-code retakes in separate terms must both appear")
+
+    def test_pdf_course_terms_use_compact_display_only(self):
+        self.assertEqual(display_course_term("Fall 2026"), "FA ’26")
+        self.assertEqual(display_course_term("Spring 2027"), "SP ’27")
+        self.assertEqual(display_course_term("Summer 2026"), "Su ’26")
+        self.assertEqual(display_course_term("Winter Break 2026–2027"), "Winter Break 2026–2027")
 
     def test_subject_mode_is_primary_only_graduate_first_and_keeps_secondary_tags(self):
         records = fixture()
@@ -55,6 +64,7 @@ class CourseworkCVContractTests(unittest.TestCase):
         self.assertEqual(rendered.count("MATH 501"), 1)
         self.assertIn("also associated with Logic, Analysis", rendered)
         self.assertIn("Topic not assigned; review required", rendered)
+        self.assertIn(r"FA \textquoteright{}30; planned", rendered, "subject mode keeps the item status because its heading is not a status")
 
 
 if __name__ == "__main__":

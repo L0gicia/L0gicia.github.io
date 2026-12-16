@@ -15,7 +15,7 @@ TEX_ESCAPES = {
     "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
     "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
     "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
-    "–": "--", "—": "---", "·": r"$\cdot$",
+    "–": "--", "—": "---", "·": r"$\cdot$", "’": r"\textquoteright{}",
     "ℂ": r"$\mathbb{C}$",
 }
 
@@ -97,6 +97,16 @@ def courses_for(group: dict, coursework: list[dict]) -> list[dict]:
     return selected
 
 
+def display_course_term(value: object) -> str:
+    """Compact a semester/year for the selected coursework PDF presentation."""
+    term = str(value or "")
+    match = re.fullmatch(r"(Fall|Spring|Summer)\s+(20\d{2})", term)
+    if not match:
+        return term
+    season = {"Fall": "FA", "Spring": "SP", "Summer": "Su"}[match.group(1)]
+    return f"{season} ’{match.group(2)[2:]}"
+
+
 def courses_by_subject(subject_mode: dict, coursework: list[dict]) -> tuple[list[tuple[dict, list[dict]]], list[dict]]:
     """Place each selected course once by its approved primary topic."""
     topics = {item["topic"]: [] for item in subject_mode["subjects"]}
@@ -116,8 +126,11 @@ def courses_by_subject(subject_mode: dict, coursework: list[dict]) -> tuple[list
     return grouped, [course for level in level_order for course in unassigned if course["_level"] == level]
 
 
-def cv_course_text(course: dict) -> str:
-    context = [tex(value) for value in (course.get("term"), course.get("_status")) if value]
+def cv_course_text(course: dict, include_status: bool = True) -> str:
+    values = [display_course_term(course.get("term"))]
+    if include_status:
+        values.append(course.get("_status"))
+    context = [tex(value) for value in values if value]
     return r"\textbf{" + tex(course["code"]) + r"} (" + tex(course["name"]) + ")" + (" [" + "; ".join(context) + "]" if context else "")
 
 
@@ -138,7 +151,7 @@ def render_coursework(academic: dict, coursework: list[dict], link, site_url: st
             rows.append(r"\textbf{Topic not assigned; review required:} " + "; ".join(cv_course_text(course) for course in unassigned) + r".\\")
     else:
         rows = [
-            r"\textbf{" + tex(group["status"].capitalize() + " · " + group["label"]) + r":} " + ", ".join(cv_course_text(course) for course in courses_for(group, coursework)) + r".\\"
+            r"\textbf{" + tex(group["status"].capitalize() + " · " + group["label"]) + r":} " + ", ".join(cv_course_text(course, include_status=False) for course in courses_for(group, coursework)) + r".\\"
             for group in cv["coursework_groups"] if courses_for(group, coursework)
         ]
     site_label = site_url.removeprefix("https://").removeprefix("http://") + "/coursework"
