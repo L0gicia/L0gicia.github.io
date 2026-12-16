@@ -24,7 +24,7 @@ test("public academic routes emit specific descriptions and truthful metadata", 
     ["/", "I am a second-year undergraduate studying mathematics at the University of California, Berkeley, with a CalTeach minor in progress."],
     ["/coursework/", "A curated view of selected completed, ongoing, and planned mathematics and STEM education coursework, directed reading, and independent study."],
     ["/cv/", "Curriculum vitae of David Ni, a mathematics undergraduate at the University of California, Berkeley."],
-    ["/portfolio/lie-algebras-decompositions/", "Fall 2026 Directed Reading Program. An expository derivation of the tensor product decomposition for irreducible sl(2, ℂ) modules using Weyl's theorem and weight spaces."],
+    ["/portfolio/lie-algebras-decompositions/", "Fall 2026 Directed Reading Program. An expository derivation of the tensor product decomposition for irreducible sl(2, ℂ) modules using Weyl’s theorem and weight spaces."],
   ];
   for (const [route, description] of cases) {
     await page.goto(route);
