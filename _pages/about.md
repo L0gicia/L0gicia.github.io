@@ -56,3 +56,10 @@ redirect_from:
     <p>{{ academic.homepage.personal_interests | escape }}</p>
   </section>
 </div>
+
+<aside class="basement-entry" aria-label="A quiet corner">
+  <details id="basement-door">
+    <summary aria-controls="basement-invitation">A quiet corner</summary>
+    <p id="basement-invitation"><a href="{{ '/basement/' | relative_url }}">Enter The Codex Basement</a></p>
+  </details>
+</aside>

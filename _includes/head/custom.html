@@ -2,6 +2,8 @@
 
 <!-- start custom head snippets -->
 
+{% if page.url == '/basement/' %}<meta name="robots" content="noindex, nofollow">{% endif %}
+
 <!-- Support for Font Awesome -->
  <link rel="preload" href="{{ base_path }}/assets/css/fontawesome.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="{{ base_path }}/assets/css/fontawesome.css"></noscript>
