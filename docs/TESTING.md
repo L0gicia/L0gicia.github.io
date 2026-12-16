@@ -1,6 +1,8 @@
 # Testing and Evidence
 
-Use the pinned dependency inputs: `npm ci`, `bundle install`, and `python3 -m pip install -r requirements-cv.txt`. Browser tests use the exact Playwright and Axe versions in `package-lock.json`. The hosted workflows currently use Ubuntu 24.04, Ruby 3.2, Node 22, Python 3.12, TeX Live and Poppler. `npm run setup:browsers` installs Chromium, Firefox, WebKit and Linux browser libraries; it requires system package privileges.
+Use Ubuntu 24.04 (or a compatible Linux host), Ruby 3.2, Node 22, and Python 3.12, as recorded in `.ruby-version`, `.node-version`, and `.python-version`. `package-lock.json`, `Gemfile.lock`, and `requirements-cv.txt` pin dependency inputs; do not substitute `npm install` for `npm ci`. TeX Live and Poppler are system prerequisites for CV/PDF checks. With those runtimes and `pdflatex`, `pdftotext`, and `pdfinfo` installed, run `bash scripts/setup_local.sh` for Ruby, Python, Node, Playwright package, browser, and browser-library setup. Browser installation uses `--with-deps` and requires package-install privileges. The script checks prerequisite versions before installing dependencies and reports all missing or mismatched prerequisites together.
+
+For manual setup, run `bundle install`, `python3 -m pip install -r requirements-cv.txt`, `npm ci`, and `npm run setup:browsers` after installing the pinned runtimes and TeX Live/Poppler. The hosted workflows use the same runtime families and lockfiles. The setup script does not change system package sources or install runtimes from third-party feeds.
 
 ## Command tiers
 
