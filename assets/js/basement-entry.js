@@ -27,7 +27,7 @@
     if (activations >= 3) {
       reveal();
     } else {
-      status.textContent = (3 - activations) + (activations === 2 ? " more click needed." : " more clicks needed.");
+      status.textContent = activations === 1 ? "Two more clicks needed." : "One more click needed.";
     }
   });
 }());

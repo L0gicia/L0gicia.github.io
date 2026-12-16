@@ -712,9 +712,9 @@ html[data-theme="dark"] .academic-button--primary {
 
 .basement-entry {
   margin: 2rem 0 0.5rem;
+  min-height: 4rem;
   text-align: right;
   font-size: 0.82rem;
-  opacity: 0.72;
 }
 .basement-entry button { cursor: pointer; border: 1px solid currentColor; background: transparent; color: inherit; padding: 0.5rem; font: inherit; }
 .basement-entry button:focus-visible, .basement-entry a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
