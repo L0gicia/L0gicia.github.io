@@ -1,0 +1,10 @@
+.basement { max-width: 52rem; margin: 2rem auto; padding: 1.5rem; }
+.basement__eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; }
+.basement__disclosure { border: 1px solid currentColor; padding: 1rem 1.25rem; margin: 2rem 0; }
+.basement__disclosure h2 { margin-top: 0; }
+.basement__work { margin: 2.5rem 0; }
+.basement__figure { margin: 1.5rem 0; }
+.basement__figure svg { width: min(100%, 20rem); height: auto; display: block; }
+.basement__figure figcaption { font-size: 0.9rem; }
+.basement__exit { display: inline-block; padding: 0.75rem 1rem; border: 1px solid currentColor; }
+.basement__exit:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
