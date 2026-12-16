@@ -1,6 +1,7 @@
 ---
 permalink: /
 title: "About Me"
+description: "I am a second-year undergraduate studying mathematics at the University of California, Berkeley, with a CalTeach minor in progress."
 author_profile: true
 redirect_from:
   - /about/

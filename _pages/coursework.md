@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Coursework"
+description: "A curated view of selected completed, ongoing, and planned mathematics and STEM education coursework, directed reading, and independent study."
 permalink: /coursework/
 author_profile: true
 section_id: coursework
