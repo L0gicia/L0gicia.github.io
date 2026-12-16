@@ -2,6 +2,40 @@
 
 Use Ubuntu 24.04 (or a compatible Linux host), Ruby 3.2, Node 22, and Python 3.12, as recorded in `.ruby-version`, `.node-version`, and `.python-version`. `package-lock.json`, `Gemfile.lock`, and `requirements-cv.txt` pin dependency inputs; do not substitute `npm install` for `npm ci`. TeX Live and Poppler are system prerequisites for CV/PDF checks. With those runtimes and `pdflatex`, `pdftotext`, and `pdfinfo` installed, run `bash scripts/setup_local.sh` for Ruby, Python, Node, Playwright package, browser, and browser-library setup. Browser installation uses `--with-deps` and requires package-install privileges. The script checks prerequisite versions before installing dependencies and reports all missing or mismatched prerequisites together.
 
+For an unprivileged development environment, run `bash scripts/setup_local.sh --non-browser`. It reuses the same pinned runtimes and lockfiles and installs only Bundler, Python requirements, and npm packages; it does not check for TeX/Poppler or invoke browser/system package installation. This mode does not provide Linux browser libraries or browser engines and does not establish full local browser readiness. CV/PDF and strict Jekyll validation still need the documented TeX/Poppler tools; browser acceptance remains the full setup or hosted CI. The default setup remains the complete path.
+
+### Task-local launcher and npm cache recovery
+
+Use this only when the pinned Ruby runtime works but the generated `bundle` executable's shebang points to a missing interpreter. First activate the intended Ruby runtime as that environment normally requires. This creates a temporary launcher that selects the Bundler version recorded in `Gemfile.lock`, without editing the lockfile, generated launcher, saved environment, or repository configuration:
+
+```sh
+locked_bundler="$(awk '/^BUNDLED WITH$/ { getline; print $1 }' Gemfile.lock)"
+locked_ruby="$(command -v ruby)"
+test -n "$locked_bundler" && test -x "$locked_ruby"
+launcher_dir="$(mktemp -d)"
+export LOCKED_BUNDLER_VERSION="$locked_bundler"
+export LOCKED_RUBY="$locked_ruby"
+cat >"$launcher_dir/bundle" <<'SH'
+#!/bin/sh
+exec "$LOCKED_RUBY" -e 'gem "bundler", ENV.fetch("LOCKED_BUNDLER_VERSION"); load Gem.bin_path("bundler", "bundle")' -- "$@"
+SH
+chmod +x "$launcher_dir/bundle"
+PATH="$launcher_dir:$PATH"
+export PATH
+bundle --version
+bundle check
+```
+
+Proceed only if the reported Bundler version matches `BUNDLED WITH` and `bundle check` succeeds. This wrapper is task-local; it does not repair a saved environment or guarantee future tasks activate the same Ruby runtime. If Ruby itself cannot run, or the lockfile's Bundler version is not installed, stop and repair the runtime/bootstrap through the environment's normal owner-managed setup. Do not change the lockfile or substitute another Bundler version.
+
+If `npm ci` fails because its configured cache directory is unavailable or unwritable, retry once with a writable task-local cache while keeping the repository lockfile authoritative:
+
+```sh
+npm_config_cache="$(mktemp -d)/npm-cache" npm ci
+```
+
+This affects only that command's cache location. It does not change npm configuration or `package-lock.json`. If the retry still fails, retain the error and stop rather than switching to `npm install` or relaxing integrity checks.
+
 For manual setup, run `bundle install`, `python3 -m pip install -r requirements-cv.txt`, `npm ci`, and `npm run setup:browsers` after installing the pinned runtimes and TeX Live/Poppler. The hosted workflows use the same runtime families and lockfiles. The setup script does not change system package sources or install runtimes from third-party feeds.
 
 ## Command tiers
@@ -10,6 +44,8 @@ For manual setup, run `bundle install`, `python3 -m pip install -r requirements-
 |---|---|---|
 | `npm run setup:browsers` | Installs pinned Playwright engines and system libraries. | Requires a supported Linux host with package-install privileges. |
 | `npm run test:quick` | Runs academic/content synchronization and compiled-JavaScript consistency checks. | Does not build Jekyll or launch a browser. |
+| `npm run validate:non-browser` | Runs CV source/PDF checks, content/sync/schema/workflow pins, JS consistency, strict production Jekyll, routes/links, production fixture exclusion, and the non-browser synthetic-growth pipeline. | Requires pinned Ruby/Node/Python dependencies plus TeX Live and Poppler. It does not launch browsers or replace `validate:full`; browser acceptance still requires all four projects and hosted required checks. |
+| `npm run test:setup-modes` | Uses mocked executables to prove setup mode selection and command boundaries. | Narrow script-selection proof only; it does not install dependencies or validate the toolchain. |
 | `npm run test:smoke` | Builds the test site, then runs focused Chromium filter, no-JavaScript navigation and axe checks. | Requires Ruby/Bundler, npm dependencies and Chromium. This is a partial suite. |
 | `npm run test:accessibility` | Builds the test site and runs the primary-page WCAG 2.2 AA/axe assertions in Chromium. | Automated findings do not establish complete WCAG conformance or replace human review. |
 | `npm run test:all` | Runs the full browser suite against `_site-browser`, including Chromium, WebKit, Firefox and iPhone-sized WebKit. | Build `_site-browser` with the browser-test and styleguide configs first, and install every engine. Never skip a failing engine. The iPhone project is emulation. |
