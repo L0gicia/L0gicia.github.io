@@ -24,8 +24,8 @@
     "node": ">=22 <23"
   },
   "dependencies": {
-    "jquery": "^3.7.1",
-    "plotly.js-dist-min": "^3.6.0"
+    "jquery": "^4.1.0",
+    "plotly.js-dist-min": "^4.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",
