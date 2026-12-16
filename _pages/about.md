@@ -58,8 +58,9 @@ redirect_from:
 </div>
 
 <aside class="basement-entry" aria-label="A quiet corner">
-  <details id="basement-door">
-    <summary aria-controls="basement-invitation">A quiet corner</summary>
-    <p id="basement-invitation"><a href="{{ '/basement/' | relative_url }}">Enter The Codex Basement</a></p>
-  </details>
+  <button id="basement-door" type="button" aria-controls="basement-invitation" aria-expanded="false" aria-describedby="basement-hint" hidden>The quiet-corner door</button>
+  <span id="basement-hint">Click or tap three times to open.</span>
+  <span id="basement-status" class="visually-hidden" role="status" aria-live="polite"></span>
+  <div id="basement-invitation" hidden><a href="{{ '/basement/' | relative_url }}">Enter The Codex Basement</a></div>
+  <noscript><p><a href="{{ '/basement/' | relative_url }}">Enter The Codex Basement</a></p></noscript>
 </aside>

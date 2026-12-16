@@ -5,6 +5,7 @@ permalink: /basement/
 sitemap: false
 author_profile: false
 classes: basement-page
+title_in_content: true
 ---
 
 <article class="basement" aria-labelledby="basement-title">
