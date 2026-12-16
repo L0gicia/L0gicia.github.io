@@ -11,7 +11,7 @@
       schedule_url: "https://classes.berkeley.edu/content/2027-spring-math-236-001-lec-001"
 - category: "Upper-Division Mathematics"
   level: "upper-division"
-  status: "ongoing"
+  status: "completed"
   courses:
     - code: "MATH H104"
       cv: true
@@ -70,21 +70,18 @@
   status: "completed"
   courses:
     - code: "MATH 53"
-      cv: true
       name: "Multivariable Calculus"
       term: "Fall 2025"
       instructor: "James Sethian"
       section: "LEC 001"
       schedule_url: "https://classes.berkeley.edu/content/2025-fall-math-53-001-lec-001"
     - code: "MATH 54"
-      cv: true
       name: "Linear Algebra and Differential Equations"
       term: "Spring 2026"
       instructor: "Arun Sharma"
       section: "LEC 001"
       schedule_url: "https://classes.berkeley.edu/content/2026-spring-math-54-001-lec-001"
     - code: "MATH 55"
-      cv: true
       name: "Discrete Mathematics"
       term: "Spring 2026"
       instructor: "Nikhil Srivastava"
