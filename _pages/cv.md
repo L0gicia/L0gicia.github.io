@@ -93,21 +93,50 @@ redirect_from:
 
   <section class="academic-cv-section" id="coursework" aria-labelledby="cv-coursework-heading">
     <h2 id="cv-coursework-heading">Selected Mathematics Coursework</h2>
-    {% for group in academic.cv.coursework_groups %}
-      <article class="academic-cv-entry">
-        <p class="academic-card__eyebrow">{{ group.label | escape }}</p>
-        <p>
-          {% assign first_course = true %}
-          {% for block in site.data.coursework %}
-            {% if block.status == group.status and group.levels contains block.level %}
-              {% for course in block.courses %}
-                {% if course.cv %}{% unless first_course %}; {% endunless %}<strong>{{ course.code | escape }}</strong> ({{ course.name | escape }}){% assign first_course = false %}{% endif %}
-              {% endfor %}
-            {% endif %}
-          {% endfor %}
-        </p>
-      </article>
-    {% endfor %}
+    {% if academic.cv.coursework_mode == "subject" and academic.cv.coursework_subject_mode.enabled %}
+      {% assign subject_levels = academic.cv.coursework_subject_mode.level_order %}
+      {% for subject in academic.cv.coursework_subject_mode.subjects %}
+        {% assign subject_has_courses = false %}
+        {% for level in subject_levels %}{% for block in site.data.coursework %}{% if block.level == level %}{% for course in block.courses %}{% if course.cv and course.primary_mathematical_topic == subject.topic %}{% assign subject_has_courses = true %}{% endif %}{% endfor %}{% endif %}{% endfor %}{% endfor %}
+        {% if subject_has_courses %}
+          <article class="academic-cv-entry">
+            <p class="academic-card__eyebrow">{{ subject.label | escape }}</p>
+            {% for level in subject_levels %}{% for block in site.data.coursework %}{% if block.level == level %}{% for course in block.courses %}{% if course.cv and course.primary_mathematical_topic == subject.topic %}
+              {% assign course_status = course.status | default: block.status %}
+              <p><strong>{{ course.code | escape }}</strong> ({{ course.name | escape }}){% if course.term %} · {{ course.term | escape }}{% endif %} · {{ course_status | capitalize }}{% if course.mathematical_topics.size > 0 %}<br><span>Also associated with: {{ course.mathematical_topics | join: ", " | escape }}</span>{% endif %}</p>
+            {% endif %}{% endfor %}{% endif %}{% endfor %}{% endfor %}
+          </article>
+        {% endif %}
+      {% endfor %}
+      {% assign unassigned_has_courses = false %}
+      {% for level in subject_levels %}{% for block in site.data.coursework %}{% if block.level == level %}{% for course in block.courses %}{% if course.cv and course.primary_mathematical_topic == nil %}{% assign unassigned_has_courses = true %}{% endif %}{% endfor %}{% endif %}{% endfor %}{% endfor %}
+      {% if unassigned_has_courses %}
+        <article class="academic-cv-entry">
+          <p class="academic-card__eyebrow">Topic not assigned; review required</p>
+          {% for level in subject_levels %}{% for block in site.data.coursework %}{% if block.level == level %}{% for course in block.courses %}{% if course.cv and course.primary_mathematical_topic == nil %}
+            {% assign course_status = course.status | default: block.status %}
+            <p><strong>{{ course.code | escape }}</strong> ({{ course.name | escape }}){% if course.term %} · {{ course.term | escape }}{% endif %} · {{ course_status | capitalize }}</p>
+          {% endif %}{% endfor %}{% endif %}{% endfor %}{% endfor %}
+        </article>
+      {% endif %}
+    {% else %}
+      {% for group in academic.cv.coursework_groups %}
+        <article class="academic-cv-entry">
+          <p class="academic-card__eyebrow">{{ group.status | capitalize | escape }} · {{ group.label | escape }}</p>
+          <p>
+            {% assign first_course = true %}
+            {% for block in site.data.coursework %}
+              {% if group.levels contains block.level %}
+                {% for course in block.courses %}
+                  {% assign course_status = course.status | default: block.status %}
+                  {% if course.cv and course_status == group.status %}{% unless first_course %}; {% endunless %}<strong>{{ course.code | escape }}</strong> ({{ course.name | escape }}){% if course.term %} · {{ course.term | escape }}{% endif %} · {{ course_status | capitalize }}{% assign first_course = false %}{% endif %}
+                {% endfor %}
+              {% endif %}
+            {% endfor %}
+          </p>
+        </article>
+      {% endfor %}
+    {% endif %}
     <p>See the <a href="{{ '/coursework/' | relative_url }}">full coursework page</a> for STEM education courses, independent study, and directed reading.</p>
   </section>
 

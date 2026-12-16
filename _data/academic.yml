@@ -45,16 +45,27 @@ skills:
   summary: "LaTeX, Python, Java, MATLAB; mathematical problem writing and testing."
 
 cv:
+  coursework_mode: level_status
   coursework_groups:
-    - label: "Ongoing · Fall 2026"
-      status: "ongoing"
+    - status: ongoing
+      label: Upper-Division Mathematics
       levels: [upper-division]
-    - label: "Completed · Summer 2026 and Earlier"
-      status: "completed"
+    - status: completed
+      label: Mathematics
       levels: [upper-division, lower-division]
-    - label: "Planned · Spring 2027 · Graduate Mathematics"
-      status: "planned"
+    - status: planned
+      label: Graduate Mathematics
       levels: [graduate]
-    - label: "Planned · Spring 2027 · Upper-Division Mathematics"
-      status: "planned"
+    - status: planned
+      label: Upper-Division Mathematics
       levels: [upper-division]
+  coursework_subject_mode:
+    enabled: false
+    level_order: [graduate, upper-division, lower-division]
+    subjects:
+      - topic: Algebra and Number Theory
+        label: Algebra and Number Theory
+      - topic: Logic
+        label: Mathematical Logic
+      - topic: Analysis
+        label: Analysis

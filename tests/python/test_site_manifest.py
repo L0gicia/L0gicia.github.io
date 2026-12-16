@@ -58,10 +58,26 @@ class SourceManifestTests(unittest.TestCase):
             "total": 3,
             "by_level": {"graduate": 1, "upper-division": 2},
             "by_status": {"planned": 1, "completed": 2},
+            "cv_selected": [],
         })
         self.assertIn("/publications/work/", manifest["routes"])
         self.assertIn("/old-work/", manifest["redirect_routes"])
         self.assertEqual(validate_site(self.root, self.write_site(manifest["routes"]), manifest), [])
+
+    def test_cv_manifest_resolves_per_course_status_and_configured_selection(self):
+        (self.root / "_data/academic.yml").write_text(
+            "cv:\n  coursework_mode: level_status\n  coursework_groups:\n"
+            "    - status: ongoing\n      label: Graduate Mathematics\n      levels: [graduate]\n",
+            encoding="utf-8",
+        )
+        path = self.root / "_data/coursework.yml"
+        path.write_text(path.read_text().replace("      name: Synthetic Course\n      term: Fall 2030", "      name: Synthetic Course\n      term: Fall 2030\n      cv: true\n      status: ongoing"), encoding="utf-8")
+        manifest, errors = build_manifest(self.root)
+        self.assertEqual(errors, [])
+        self.assertEqual(manifest["coursework"]["cv_selected"], [{
+            "code": "EDUC 250B", "name": "Synthetic Course", "term": "Fall 2030",
+            "status": "ongoing", "level": "graduate", "primary_topic": "",
+        }])
 
     def test_missing_and_unexpected_generated_routes_are_both_rejected(self):
         manifest, errors = build_manifest(self.root)

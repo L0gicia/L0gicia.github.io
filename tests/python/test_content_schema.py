@@ -21,7 +21,7 @@ class StrictContentSchemaTests(unittest.TestCase):
         (self.root / "_data/coursework.yml").write_text(
             "- category: Graduate Mathematics\n  level: graduate\n  status: planned\n  courses:\n"
             "    - code: EDUC 250B\n      name: Synthetic Future Course\n      term: Fall 2030\n"
-            "      cv: true\n      mathematical_topics: [Logic, Analysis]\n",
+            "      cv: true\n      primary_mathematical_topic: Algebra and Number Theory\n      mathematical_topics: [Logic, Analysis]\n",
             encoding="utf-8",
         )
         (self.root / "_data/academic.yml").write_text("profile: {}\n", encoding="utf-8")
@@ -57,10 +57,10 @@ class StrictContentSchemaTests(unittest.TestCase):
 
     def test_course_unknown_field_and_unsupported_status_are_actionable(self):
         path = self.root / "_data/coursework.yml"
-        text = path.read_text(encoding="utf-8").replace("      cv: true", "      status: ongoing\n      mathematical_topic: Logic\n      cv: true")
+        text = path.read_text(encoding="utf-8").replace("      cv: true", "      status: invalid\n      mathematical_topic: Logic\n      cv: true")
         path.write_text(text, encoding="utf-8")
         errors = self.errors()
-        self.assertTrue(any("unknown field 'status'" in error for error in errors), errors)
+        self.assertTrue(any("status must be planned, ongoing, or completed" in error for error in errors), errors)
         self.assertTrue(any("unknown field 'mathematical_topic'" in error for error in errors), errors)
 
     def test_instructor_biography_display_requires_boolean_approval_flag(self):
@@ -79,6 +79,16 @@ class StrictContentSchemaTests(unittest.TestCase):
         self.assertTrue(any("unsupported level 'doctoral'" in error for error in errors), errors)
         self.assertTrue(any("cv must be true or false" in error for error in errors), errors)
         self.assertTrue(any("mathematical_topics must be" in error for error in errors), errors)
+
+    def test_unapproved_primary_topic_and_duplicate_primary_association_fail(self):
+        path = self.root / "_data/coursework.yml"
+        text = path.read_text(encoding="utf-8").replace("primary_mathematical_topic: Algebra and Number Theory", "primary_mathematical_topic: Unsupported")
+        path.write_text(text, encoding="utf-8")
+        errors = self.errors()
+        self.assertTrue(any("primary_mathematical_topic must be an explicitly approved value" in error for error in errors), errors)
+        path.write_text(path.read_text(encoding="utf-8").replace("primary_mathematical_topic: Unsupported", "primary_mathematical_topic: Logic"), encoding="utf-8")
+        errors = self.errors()
+        self.assertTrue(any("must not be repeated in secondary mathematical_topics" in error for error in errors), errors)
 
     def test_missing_active_page_duplicate_section_and_alias_shape_are_rejected(self):
         section_file = self.root / "_data/academic_sections.yml"

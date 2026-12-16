@@ -1,6 +1,12 @@
 # Phase 1–3 Implementation Handoff
 
-Updated 2026-12-15. This handoff records completion of the feasible implementation work in [PHASES_1_3_IMPLEMENTATION.md](PHASES_1_3_IMPLEMENTATION.md). Changes were merged through required repository protections and deployment artifacts were verified. The user authorized in-scope sequential PR merges. Privacy, dependency-review and repository-protection safeguards were preserved.
+Updated 2026-12-16. This handoff records completion of the feasible implementation work in [PHASES_1_3_IMPLEMENTATION.md](PHASES_1_3_IMPLEMENTATION.md). Changes were merged through required repository protections and deployment artifacts were verified. The user authorized in-scope sequential PR merges. Privacy, dependency-review and repository-protection safeguards were preserved.
+
+## Stage 1 — coursework and CV sustainability (2026-12-16)
+
+Implementation began from freshly fetched `origin/master` at `da6736586c933a61935083f23b05cf9cf65a75a0` on `codex/stage1-coursework-sustainability`, following the current Stage 1 assignment. The scoped spec is [STAGE1_COURSEWORK_CV.md](plans/STAGE1_COURSEWORK_CV.md). The existing level/status grouping remains active; fixed semester-dependent CV labels were removed. Selected entries resolve per-course status before category fallback and render their canonical term and status in web CV and generated LaTeX/tagged PDF. An inactive subject-mode schema/rendering path accepts approved primary and secondary taxonomy values; no existing course was classified.
+
+Local evidence so far: `npm run validate:content` passed; 11 focused Python schema/selection tests passed; production Jekyll generated `_site`; `npm run check:cv` passed with `Tagged: yes`; an isolated temporary Jekyll build passed with synthetic topics, secondary association, graduate-first ordering and explicit unassigned-topic handling, and its fixture codes were absent from production output. The normal `bundle exec` build is blocked by missing locked gems `faraday-retry-2.4.0` and `connection_pool-3.0.3`; direct use of installed Jekyll libraries built production and fixture outputs. Local Playwright is unavailable because the workspace lacks `playwright`/`@playwright/test`; the new browser assertion is pending hosted Chromium. PR, hosted checks, and live deployment evidence are pending. No fixtures or new topic classifications entered production data.
 
 ## Final implementation merges and deployment verification
 

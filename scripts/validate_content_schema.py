@@ -61,7 +61,7 @@ COLLECTION_KEYS = {
 }
 
 PAGE_KEYS = {"title", "layout", "permalink", "author_profile", "section_id", "title_in_content", "navigation_label", "home_eyebrow", "description", "mathjax", "modified", "redirect_from", "sitemap", "collection", "published", "excerpt", "header", "image", "classes"}
-COURSE_KEYS = {"code", "name", "term", "cv", "instructor", "section", "schedule_url", "schedule_note", "subtitle", "description", "instructor_bio", "show_instructor_bio", "url", "mathematical_topics"}
+COURSE_KEYS = {"code", "name", "term", "cv", "status", "instructor", "section", "schedule_url", "schedule_note", "subtitle", "description", "instructor_bio", "show_instructor_bio", "url", "mathematical_topics", "primary_mathematical_topic"}
 ACADEMIC_RECORD_STAGE_KEYS = {"stage", "status", "date", "venue", "identifier", "resources", "url"}
 RESOURCE_KEYS = {"label", "url", "primary"}
 
@@ -241,12 +241,18 @@ class Validator:
                 course_records.add(identity)
                 if "cv" in course and not isinstance(course["cv"], bool):
                     self.error(course_label, "cv must be true or false")
+                if "status" in course and (not isinstance(course["status"], str) or course["status"] not in COURSE_STATUSES):
+                    self.error(course_label, "status must be planned, ongoing, or completed")
                 if "show_instructor_bio" in course and not isinstance(course["show_instructor_bio"], bool):
                     self.error(course_label, "show_instructor_bio must be true or false; publication requires owner approval")
                 if "mathematical_topics" in course:
                     topics = course["mathematical_topics"]
                     if not isinstance(topics, list) or any(not isinstance(topic, str) or topic not in TOPICS for topic in topics) or len(set(topics)) != len(topics):
                         self.error(course_label, f"mathematical_topics must be a list of distinct supported values: {', '.join(sorted(TOPICS))}")
+                if "primary_mathematical_topic" in course and (not isinstance(course["primary_mathematical_topic"], str) or course["primary_mathematical_topic"] not in TOPICS):
+                    self.error(course_label, f"primary_mathematical_topic must be an explicitly approved value: {', '.join(sorted(TOPICS))}")
+                if isinstance(course.get("primary_mathematical_topic"), str) and course.get("primary_mathematical_topic") in (course.get("mathematical_topics") or []):
+                    self.error(course_label, "primary_mathematical_topic must not be repeated in secondary mathematical_topics")
                 if "schedule_url" in course:
                     parsed = urlsplit(str(course["schedule_url"]))
                     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
@@ -272,8 +278,10 @@ class Validator:
             "education": {"institution", "dates", "qualification", "details"},
             "service": {"title", "organization", "dates", "summary", "homepage", "cv"},
             "skills": {"summary"},
-            "cv": {"coursework_groups"},
+            "cv": {"coursework_mode", "coursework_groups", "coursework_subject_mode"},
             "coursework_groups": {"label", "status", "levels"},
+            "coursework_subject_mode": {"enabled", "level_order", "subjects"},
+            "coursework_subject": {"topic", "label"},
         }
         for key in ("profile", "homepage", "skills"):
             if key in data and self.keys(data[key], nested[key], f"{path} {key}"):
@@ -315,6 +323,9 @@ class Validator:
             if interests is not None and (not isinstance(interests, list) or any(not isinstance(item, str) for item in interests)):
                 self.error(f"{path} homepage", "interests must be a list of strings")
         if "cv" in data and self.keys(data["cv"], nested["cv"], f"{path} cv"):
+            cv_mode = data["cv"].get("coursework_mode", "level_status")
+            if not isinstance(cv_mode, str) or cv_mode not in {"level_status", "subject"}:
+                self.error(f"{path} cv", "coursework_mode must be level_status or subject")
             groups = data["cv"].get("coursework_groups", [])
             if not isinstance(groups, list):
                 self.error(f"{path} cv", "coursework_groups must be a list")
@@ -329,6 +340,46 @@ class Validator:
                         levels = group.get("levels")
                         if not isinstance(levels, list) or any(not isinstance(level, str) or level not in COURSE_LEVELS for level in levels):
                             self.error(label, f"levels must be a list of supported values: {', '.join(sorted(COURSE_LEVELS))}")
+            subject_mode = data["cv"].get("coursework_subject_mode")
+            if subject_mode is not None and self.keys(subject_mode, nested["coursework_subject_mode"], f"{path} cv coursework_subject_mode"):
+                if not isinstance(subject_mode.get("enabled"), bool):
+                    self.error(f"{path} cv coursework_subject_mode", "enabled must be true or false")
+                levels = subject_mode.get("level_order")
+                if not isinstance(levels, list) or not levels or any(not isinstance(level, str) or level not in COURSE_LEVELS for level in levels) or len(levels) != len(set(levels)):
+                    self.error(f"{path} cv coursework_subject_mode", "level_order must be a distinct ordered list of supported levels")
+                elif levels[:3] != ["graduate", "upper-division", "lower-division"]:
+                    self.error(f"{path} cv coursework_subject_mode", "level_order must begin graduate, upper-division, lower-division")
+                subjects = subject_mode.get("subjects")
+                expected = {"Algebra and Number Theory", "Logic", "Analysis"}
+                if not isinstance(subjects, list):
+                    self.error(f"{path} cv coursework_subject_mode", "subjects must be a list")
+                else:
+                    actual = set()
+                    for index, subject in enumerate(subjects, 1):
+                        label = f"{path} cv coursework_subject_mode subject {index}"
+                        if self.keys(subject, nested["coursework_subject"], label):
+                            topic = subject.get("topic")
+                            if not isinstance(topic, str) or topic not in expected:
+                                self.error(label, f"topic must be one of: {', '.join(sorted(expected))}")
+                            elif topic in actual:
+                                self.error(label, f"duplicate subject topic '{topic}'")
+                            else:
+                                actual.add(topic)
+                            if not isinstance(subject.get("label"), str) or not subject["label"].strip():
+                                self.error(label, "label must be a non-empty string")
+                    if actual != expected:
+                        self.error(f"{path} cv coursework_subject_mode", "subjects must configure Algebra and Number Theory, Logic, and Analysis exactly once")
+                if subject_mode.get("enabled") is True and cv_mode == "subject" and isinstance(levels, list):
+                    coursework = self.read_data("_data/coursework.yml")
+                    selected_levels = {
+                        block.get("level")
+                        for block in coursework or [] if isinstance(block, dict)
+                        for course in block.get("courses", []) or []
+                        if isinstance(course, dict) and course.get("cv") is True
+                    }
+                    missing_levels = selected_levels - set(levels)
+                    if missing_levels:
+                        self.error(f"{path} cv coursework_subject_mode", f"level_order omits CV-selected coursework levels: {', '.join(sorted(missing_levels))}")
 
     def validate_front_matter(self):
         section_data = self.read_data("_data/academic_sections.yml")
