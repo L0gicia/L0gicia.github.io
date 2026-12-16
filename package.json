@@ -54,6 +54,8 @@
     "test:visual": "playwright test --config playwright.visual.config.js",
     "capture:review": "node scripts/capture_review_matrix.js",
     "validate:full": "bash scripts/validate_full.sh",
+    "validate:non-browser": "bash scripts/validate_non_browser.sh",
+    "test:setup-modes": "bash tests/setup_local_modes.sh",
     "verify:live": "bash scripts/verify_live.sh",
     "audit:monthly": "python3 scripts/monthly_advisory.py",
     "generate:cv": "python3 scripts/generate_cv.py",

@@ -202,8 +202,10 @@ def exercise(root: Path, keep: bool = False) -> None:
         raise RuntimeError("synthetic PDF resource is missing from the isolated localhost acceptance build")
     if keep:
         print(f"Synthetic scenario copy retained at {root}")
-    else:
+    elif os.environ.get("RUN_SYNTHETIC_BROWSER") == "1":
         print("Synthetic academic growth passed strict schema, CV generation, strict Jekyll, exact route inventory, link/resource checks, local live verification, and browser rendering; all fixture bytes remain in the disposable copy and are never published.")
+    else:
+        print("Non-browser synthetic academic growth passed strict schema, CV generation, strict Jekyll, exact route inventory, link/resource checks, and local live verification; browser acceptance was not run, and all fixture bytes remain in the disposable copy and are never published.")
 
 
 def main() -> int:
