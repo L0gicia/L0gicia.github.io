@@ -25,6 +25,7 @@ test("Basement opens after three pointer activations and returns to the academic
   const entrance = page.getByRole("button", { name: "The quiet-corner door" });
   const invitation = page.locator("#basement-invitation");
   await expect(invitation).toBeHidden();
+  await entrance.scrollIntoViewIfNeeded();
   await clickControl(page, entrance, testInfo);
   await expect(invitation).toBeHidden();
   await expect(page.locator("#basement-status")).toHaveText("Two more clicks needed.");
