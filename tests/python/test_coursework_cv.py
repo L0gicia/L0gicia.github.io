@@ -6,7 +6,7 @@ from scripts.generate_cv import courses_by_subject, courses_for, render_coursewo
 def fixture():
     return [
         {"level": "graduate", "status": "planned", "courses": [
-            {"code": "MATH 501", "name": "Graduate Algebra", "term": "Fall 2030", "cv": True, "primary_mathematical_topic": "Algebra and Number Theory", "mathematical_topics": ["Logic"]},
+            {"code": "MATH 501", "name": "Graduate Algebra", "term": "Fall 2030", "cv": True, "primary_mathematical_topic": "Algebra and Number Theory", "mathematical_topics": ["Logic", "Analysis"]},
         ]},
         {"level": "upper-division", "status": "planned", "courses": [
             {"code": "MATH 120", "name": "Topic Course", "term": "Spring 2031", "cv": True, "status": "ongoing", "primary_mathematical_topic": "Analysis"},
@@ -53,7 +53,7 @@ class CourseworkCVContractTests(unittest.TestCase):
         self.assertEqual([c["code"] for c in unassigned], ["MATH 121"])
         rendered = render_coursework({"cv": {"coursework_mode": "subject", "coursework_subject_mode": mode}}, records, lambda url, label: label, "https://example.test")
         self.assertEqual(rendered.count("MATH 501"), 1)
-        self.assertIn("also associated with Logic", rendered)
+        self.assertIn("also associated with Logic, Analysis", rendered)
         self.assertIn("Topic not assigned; review required", rendered)
 
 
