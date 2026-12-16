@@ -2,6 +2,10 @@
 
 Updated 2026-12-16. This handoff records completion of the feasible implementation work in [PHASES_1_3_IMPLEMENTATION.md](PHASES_1_3_IMPLEMENTATION.md). Changes were merged through required repository protections and deployment artifacts were verified. The user authorized in-scope sequential PR merges. Privacy, dependency-review and repository-protection safeguards were preserved.
 
+## Stage 2 — development infrastructure (in progress)
+
+Started from freshly fetched `origin/master` `cbebc81d9e72b6ef5766a59e209fe227031eb94f` on `codex/stage2-dev-infrastructure`. GitHub CLI authentication is available. The baseline and current setup evidence are in [STAGE2_DEV_INFRASTRUCTURE.md](plans/STAGE2_DEV_INFRASTRUCTURE.md). Initial changes declare Ruby 3.2, Node 22, and Python 3.12 runtime families, add a local setup command that reports all missing/mismatched prerequisites before installing locked dependencies, and give deployment apt retrieval the bounded retries/timeouts already used by validation. No runtime, app dependency, package feed, academic, design, or CV-mode changes were made. Local `npm ci`, compiled-JavaScript consistency and 55 Python tests pass. Full local Ruby/Jekyll/PDF/browser checks remain unavailable because Ruby/Bundler are missing and Node is 24; exact-head hosted checks and deployment verification remain pending.
+
 ## Stage 1 — coursework and CV sustainability (2026-12-16)
 
 Implementation began from freshly fetched `origin/master` at `da6736586c933a61935083f23b05cf9cf65a75a0` on `codex/stage1-coursework-sustainability`. The scoped spec is [STAGE1_COURSEWORK_CV.md](plans/STAGE1_COURSEWORK_CV.md). PR [#63](https://github.com/L0gicia/L0gicia.github.io/pull/63) merged through normal protections as `91d8579d164436d26a5c16cf63193c62de4cf20f`. The existing level/status grouping remains active; fixed semester-dependent CV labels were removed. Selected entries resolve per-course status before category fallback and render their canonical term and status in web CV and generated LaTeX/tagged PDF. An inactive subject-mode schema/rendering path accepts approved primary and secondary taxonomy values; no existing course was classified.
