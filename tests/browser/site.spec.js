@@ -117,16 +117,35 @@ test("web CV coursework matches canonical selected status and term records", asy
   const section = page.locator("#coursework");
   const selected = sourceManifest.coursework.cv_selected;
   expect(selected.length).toBeGreaterThan(0);
+  const courseList = section.locator(".academic-cv-course-list");
+  const items = courseList.locator("li");
+  await expect(courseList).toHaveCount(2);
+  await expect(items).toHaveCount(selected.length);
+  await expect(section.locator(".academic-card__eyebrow")).toHaveText([
+    "Completed · Mathematics",
+    "Planned · Mathematics",
+  ]);
   const codeCounts = new Map();
   for (const course of selected) codeCounts.set(course.code, (codeCounts.get(course.code) || 0) + 1);
   for (const [code, count] of codeCounts) {
     const occurrences = section.getByText(code, { exact: true });
     expect(await occurrences.count()).toBe(count);
-    const lines = await Promise.all(Array.from({ length: count }, (_, index) => occurrences.nth(index).locator("xpath=..").innerText()));
+    const lines = await Promise.all(Array.from({ length: count }, (_, index) => occurrences.nth(index).locator("xpath=ancestor::li").innerText()));
     for (const course of selected.filter((record) => record.code === code)) {
-      const displayStatus = course.status ? course.status[0].toUpperCase() + course.status.slice(1) : "";
-      const signature = [course.name, course.term, displayStatus].filter(Boolean);
+      const signature = [course.name, course.term].filter(Boolean);
       expect(lines.some((line) => signature.every((value) => line.includes(value)))).toBe(true);
+    }
+  }
+  for (const item of await items.all()) {
+    await expect(item).not.toContainText(/\b(?:Completed|Planned|Ongoing)\b/);
+  }
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(courseList.first()).toHaveCSS("display", "block");
+    for (const item of await items.all()) {
+      await expect(item).toHaveCSS("overflow-wrap", "anywhere");
+      const dimensions = await item.evaluate((element) => ({ scrollWidth: element.scrollWidth, clientWidth: element.clientWidth }));
+      expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
     }
   }
 });
