@@ -48,17 +48,14 @@ cv:
   coursework_mode: level_status
   coursework_groups:
     - status: ongoing
-      label: Upper-Division Mathematics
-      levels: [upper-division]
+      label: Mathematics
+      levels: [graduate, upper-division]
     - status: completed
       label: Mathematics
       levels: [upper-division, lower-division]
     - status: planned
-      label: Graduate Mathematics
-      levels: [graduate]
-    - status: planned
-      label: Upper-Division Mathematics
-      levels: [upper-division]
+      label: Mathematics
+      levels: [graduate, upper-division]
   coursework_subject_mode:
     enabled: false
     level_order: [graduate, upper-division, lower-division]

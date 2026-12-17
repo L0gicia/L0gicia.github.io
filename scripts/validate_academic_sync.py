@@ -84,13 +84,16 @@ if 'where: "cv", true' not in web_cv or "site.data.coursework" not in web_cv:
 
 latex_path = ROOT / "files/cv.tex"
 latex = latex_path.read_text(encoding="utf-8") if latex_path.exists() else ""
+coursework_section = re.search(r"\\section\{Selected Mathematics Coursework\}(.*?)\\section\{Talks\}", latex, re.DOTALL)
+section_text = coursework_section.group(1) if coursework_section else ""
 latex_codes = {
     code.strip()
-    for code in re.findall(r"\\textbf\{([^{}]+)\}", latex)
-    if re.fullmatch(r"[A-Z][A-Z0-9-]*\s+[A-Z0-9]+", code.strip())
+    for code in re.findall(r"\\textbf\{([^{}]+)\}", section_text)
+    if re.fullmatch(r"(?:[A-Z][A-Z0-9-]*\s+)?[A-Z0-9]+", code.strip())
 }
-if selected_codes != latex_codes:
-    ERRORS.append(f"files/cv.tex: selected coursework codes differ from source data (data-only {sorted(selected_codes-latex_codes)}, CV-only {sorted(latex_codes-selected_codes)})")
+display_codes = {re.sub(r"^MATH\s+", "", code) for code in selected_codes}
+if display_codes != latex_codes:
+    ERRORS.append(f"files/cv.tex: selected coursework display codes differ from source data (data-only {sorted(display_codes-latex_codes)}, CV-only {sorted(latex_codes-display_codes)})")
 
 math_text = []
 for value in re.findall(r"\$[^$]+\$|\\\(.+?\\\)", latex, re.DOTALL):
