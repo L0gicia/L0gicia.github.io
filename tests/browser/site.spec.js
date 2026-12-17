@@ -69,6 +69,17 @@ test("public academic routes emit specific descriptions and truthful metadata", 
   }
 });
 
+test("Google Analytics loader and existing config appear once in the homepage head", async ({ page }) => {
+  await page.goto("/");
+  const loader = 'script[src="https://www.googletagmanager.com/gtag/js?id=G-RH2RTHY6RD"]';
+  await expect(page.locator(`head ${loader}`)).toHaveCount(1);
+  await expect(page.locator(`body ${loader}`)).toHaveCount(0);
+
+  const configCount = (scripts) => scripts.reduce((count, script) => count + (script.textContent.match(/gtag.{0,120}config.{0,80}G-RH2RTHY6RD/g) || []).length, 0);
+  expect(await page.locator("head script").evaluateAll(configCount)).toBe(1);
+  expect(await page.locator("body script").evaluateAll(configCount)).toBe(0);
+});
+
 test("Basement opens after three pointer activations and returns to the academic site", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
