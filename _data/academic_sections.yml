@@ -35,7 +35,7 @@
   presentation: publication-list
   nav_order: 6
 - id: mathematical-notes
-  active: false
+  active: true
   source: academic_records
   presentation: long-form
   nav_order: 7

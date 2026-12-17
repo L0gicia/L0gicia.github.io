@@ -14,6 +14,28 @@ const graduateCourseCount = sourceManifest.coursework.by_level.graduate || 0;
 const totalCourseCount = sourceManifest.coursework.total;
 const viewportWidths = [320, 375, 390, 430, 768, 925, 1024, 1180, 1280, 1440, 1920];
 
+test("Math Notes exposes the three approved PDFs and their canonical detail pages", async ({ page, request }) => {
+  await page.goto("/mathematical-notes/");
+  await expect(page.getByRole("heading", { name: "Mathematical Notes", exact: true })).toBeVisible();
+  const notes = [
+    ["h104", "MATH_H104_Notes.pdf"],
+    ["h113", "MATH_H113_Notes.pdf"],
+    ["125a", "MATH_125A_Notes.pdf"],
+  ];
+  for (const [slug, filename] of notes) {
+    const route = `/mathematical-notes/math-${slug}/`;
+    const item = page.locator(".academic-long-form-index li").filter({ has: page.locator(`h2 a[href='${route}']`) });
+    await expect(item).toHaveCount(1);
+    await expect(item.getByRole("link", { name: "Download PDF" })).toHaveAttribute("href", `/files/${filename}`);
+    const response = await request.get(`/files/${filename}`);
+    expect(response.ok()).toBe(true);
+    expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+    await page.goto(route);
+    await expect(page.locator(".academic-record-content").getByRole("link", { name: "Download PDF" })).toHaveAttribute("href", `/files/${filename}`);
+    await page.goto("/mathematical-notes/");
+  }
+});
+
 test("footer identifies the timestamp as the site build date", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".page__footer-copyright")).toContainText(/Site built on \d{4}-\d{2}-\d{2}/);

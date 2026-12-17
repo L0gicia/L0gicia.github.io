@@ -2,6 +2,10 @@
 
 Updated 2026-12-16. This handoff records completion of the feasible implementation work in [PHASES_1_3_IMPLEMENTATION.md](PHASES_1_3_IMPLEMENTATION.md). Changes were merged through required repository protections and deployment artifacts were verified. The user authorized in-scope sequential PR merges. Privacy, dependency-review and repository-protection safeguards were preserved.
 
+## Math Notes activation (2026-12-16)
+
+Owner approved public release of the three Fall 2026 personal lecture-note PDFs and activation of the existing `mathematical-notes` registry entry. The proposed `codex/activate-math-notes` branch uses the canonical `/mathematical-notes/` route, the Math Notes navigation label, the shared long-form index/record layout, and direct resource links. The supplied files opened in PDFKit (H104: 37 pages; H113: 45; 125A: 41) and contain their own unofficial-notes editorial disclosure. Their Git blob hashes match the local files; fingerprints are recorded in the PDF integrity manifest. No course/CV metadata or existing source PDFs were changed. A focused browser regression covers index and detail links and the PDF response. Direct local Git/Jekyll execution remains unavailable due to DNS; required hosted checks and post-merge deployment verification remain pending.
+
 ## Phase 5 — readiness review (complete; no-op)
 
 The review found existing curation and academic lifecycle guidance sufficient. No new content or lifecycle feature was warranted.
