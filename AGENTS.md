@@ -15,6 +15,7 @@
 
 ## CV, privacy and dependencies
 
+- The deferred CalTeach completion plan is in [docs/plans/CALTEACH_COMPLETION.md](docs/plans/CALTEACH_COMPLETION.md). Do not activate until the owner confirms completion and approves the public update; the plan itself grants no execution or merge authority.
 - Keep `_pages/cv.md`, `files/cv.tex` and `files/cv.pdf` synchronized. Recompile and visually inspect the PDF after authorized CV content changes; verify text, links and tags where applicable.
 - Do not add tracking, change analytics/cookies/local-storage behavior, add external integrations, expose secrets, or commit private/unpublished materials. Review actual third-party requests against existing privacy wording; correct descriptions only when practices are unchanged.
 - Preserve tracked lockfiles and pinned build inputs. Use `npm ci`; review dependency and licensing diffs. Do not make broad upgrades or add production dependencies without authorization. Do not claim byte-identical builds unless demonstrated.
