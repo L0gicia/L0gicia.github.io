@@ -107,6 +107,11 @@ def display_course_term(value: object) -> str:
     return f"{season} ’{match.group(2)[2:]}"
 
 
+def display_course_code(value: object) -> str:
+    """Omit the common math prefix in the selected coursework PDF only."""
+    return re.sub(r"^MATH\s+", "", str(value or ""))
+
+
 def courses_by_subject(subject_mode: dict, coursework: list[dict]) -> tuple[list[tuple[dict, list[dict]]], list[dict]]:
     """Place each selected course once by its approved primary topic."""
     topics = {item["topic"]: [] for item in subject_mode["subjects"]}
@@ -127,11 +132,11 @@ def courses_by_subject(subject_mode: dict, coursework: list[dict]) -> tuple[list
 
 
 def cv_course_text(course: dict, include_status: bool = True) -> str:
-    values = [display_course_term(course.get("term"))]
-    if include_status:
-        values.append(course.get("_status"))
-    context = [tex(value) for value in values if value]
-    return r"\textbf{" + tex(course["code"]) + r"} (" + tex(course["name"]) + ")" + (" [" + "; ".join(context) + "]" if context else "")
+    term = display_course_term(course.get("term"))
+    status = str(course.get("_status") or "") if include_status else ""
+    term_text = " (" + tex(term) + ")" if term else ""
+    status_text = " [" + tex(status) + "]" if status else ""
+    return r"\textbf{" + tex(display_course_code(course["code"])) + r"}: " + tex(course["name"]) + term_text + status_text
 
 
 def render_coursework(academic: dict, coursework: list[dict], link, site_url: str) -> str:

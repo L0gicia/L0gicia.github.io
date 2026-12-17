@@ -12,7 +12,7 @@ COLLECTION_REQUIREMENTS = {
 }.freeze
 COURSE_STATUSES = %w[planned ongoing completed].freeze
 WORK_STAGES = %w[project preprint publication].freeze
-CV_CODE_PATTERN = /\A[A-Z][A-Z0-9-]*\s+[A-Z0-9]+\z/
+CV_CODE_PATTERN = /\A(?:[A-Z][A-Z0-9-]*\s+)?[A-Z0-9]+\z/
 errors = []
 permalinks = {}
 pdf_references = {}
@@ -251,9 +251,10 @@ else
   coursework_section = latex_source[/\\section\{Selected Mathematics Coursework\}(.*?)\\section\{Talks\}/m, 1].to_s
   pdf_codes = coursework_section.scan(/\\textbf\{([^{}]+)\}/).flatten
     .select { |value| value.match?(CV_CODE_PATTERN) }
-    .map { |code| code.gsub(/\s+/, " ").strip }.uniq.sort
+    .map { |code| code.gsub(/\s+/, " ").strip.sub(/\AMATH\s+/, "") }.uniq.sort
   selected_codes = selected_course_codes.uniq.sort
-  errors << "CV selected course-code mismatch: source data #{selected_codes.join(', ')}; LaTeX #{pdf_codes.join(', ')}" unless selected_codes == pdf_codes
+  display_codes = selected_codes.map { |code| code.sub(/\AMATH\s+/, "") }.sort
+  errors << "CV selected course-code mismatch: source data display labels #{display_codes.join(', ')}; LaTeX #{pdf_codes.join(', ')}" unless display_codes == pdf_codes
   unknown = selected_codes - coursework_codes
   errors << "CV course codes absent from _data/coursework.yml: #{unknown.join(', ')}" unless unknown.empty?
 end
