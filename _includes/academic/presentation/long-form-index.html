@@ -5,6 +5,7 @@
       <li><h2><a href="{{ record.url | relative_url }}">{{ record.title | escape }}</a></h2>
         {% include academic/record-meta.html record=record %}
         {% if record.summary or record.excerpt %}<p>{{ record.summary | default: record.excerpt | markdownify | strip_html | strip_newlines | escape }}</p>{% endif %}
+        {% include academic/resources.html resources=record.resources title=record.title %}
       </li>
     {% endfor %}
   </ol>

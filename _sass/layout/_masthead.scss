@@ -144,7 +144,8 @@ html[data-theme="dark"] .masthead__theme-icon--moon { display: block; }
 .masthead__fallback-nav { display: none; }
 #site-nav-mobile-links { display: none; }
 
-@media (max-width: 1200px) {
+/* The masthead container widens at 1280px; below it, use the menu to avoid clipped links. */
+@media (max-width: 1279px) {
   html.no-js .masthead__fallback-nav {
     position: relative;
     display: block;
@@ -202,7 +203,8 @@ html[data-theme="dark"] .masthead__theme-icon--moon { display: block; }
   html.no-js .masthead__toolbar { display: none; }
 }
 
-@media (min-width: 1201px) {
+@media (min-width: 1280px) {
+  #site-nav:not(.greedy-nav--compact) .masthead__toolbar #site-nav-toggle.hidden { display: none; }
   #site-nav.greedy-nav--compact .visible-links > li:not(.persist) { display: none; }
   #site-nav.greedy-nav--compact .masthead__toolbar #site-nav-toggle.hidden { display: inline-flex; visibility: visible; }
   #site-nav.greedy-nav--compact #site-nav-mobile-links.hidden { display: none; visibility: hidden; }
@@ -269,7 +271,7 @@ html[data-theme="dark"] .masthead__theme-icon--moon { display: block; }
   /* No need to repeat pointer-events and cursor here */
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1279px) {
   #site-nav .visible-links > li:not(.persist) { display: none; }
   #site-nav .masthead__toolbar #site-nav-toggle.hidden { display: inline-flex; visibility: visible; }
   #site-nav #site-nav-mobile-links {

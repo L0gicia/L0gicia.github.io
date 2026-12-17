@@ -20,8 +20,8 @@ Optional `primary_mathematical_topic` accepts only an explicitly approved `Logic
 
 | Status | Capabilities | Owner action |
 | --- | --- | --- |
-| Active | Homepage, portfolio, talks, teaching, coursework, web/PDF CV; current level/status filters; six academic-record presentations; page-scoped MathJax; local social icons | Add only approved facts through canonical records and templates. |
-| Configurable but inactive | Publications, mathematical notes, teaching resources, problem writing, software, blog, awards/honors sections; `homepage` and `cv` record selection | Explicitly approve activation and content, then follow [FUTURE_SECTIONS.md](docs/FUTURE_SECTIONS.md). |
+| Active | Homepage, portfolio, talks, teaching, coursework, web/PDF CV, mathematical notes; current level/status filters; six academic-record presentations; page-scoped MathJax; local social icons | Add only approved facts through canonical records and templates. |
+| Configurable but inactive | Publications, teaching resources, problem writing, software, blog, awards/honors sections; `homepage` and `cv` record selection | Explicitly approve activation and content, then follow [FUTURE_SECTIONS.md](docs/FUTURE_SECTIONS.md). |
 | Schema-only | Course `term` and `mathematical_topics` metadata; academic-record lifecycle stage metadata | No term/topic browsing UI or DOI/citation synchronization is implied. Do not promise or publish a feature from metadata alone. |
 | Needs implementation and review | New presentation types, new collection sources, new site behavior, additional public asset/service | Propose a scoped implementation, document schema/template/accessibility behavior, add positive and negative tests, use protected PR checks. |
 | Deferred | CMS/database, universal migration of existing collections, automated academic metadata sync, speculative paid/external services | No work in this initiative; request a separate plan if a concrete need arises. |

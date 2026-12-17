@@ -8,7 +8,7 @@
 (function ($) {
   var $button = $('#site-nav-toggle');
   var $mobileLinks = $('#site-nav-mobile-links');
-  var menuLayout = window.matchMedia('(max-width: 1200px)');
+  var menuLayout = window.matchMedia('(max-width: 1279px)');
 
   function compactLayout() {
     return menuLayout.matches || $('#site-nav').hasClass('greedy-nav--compact');
