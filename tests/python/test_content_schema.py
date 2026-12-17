@@ -121,6 +121,19 @@ class StrictContentSchemaTests(unittest.TestCase):
         self.assertTrue(any("unknown field 'mathematcal'" in error for error in errors), errors)
         self.assertTrue(any("must reference an active registry section" in error for error in errors), errors)
 
+    def test_coursework_cross_reference_requires_code_and_term_together(self):
+        path = self.root / "_academic_records/synthetic.md"
+        path.write_text(path.read_text(encoding="utf-8").replace(
+            "work_id: synthetic-work", "work_id: synthetic-work\ncoursework_code: EDUC 250B"
+        ), encoding="utf-8")
+        errors = self.errors()
+        self.assertTrue(any("coursework_code and coursework_term must be provided together" in error for error in errors), errors)
+
+        path.write_text(path.read_text(encoding="utf-8").replace(
+            "coursework_code: EDUC 250B", "coursework_code: EDUC 250B\ncoursework_term: Fall 2030"
+        ), encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+
 
 if __name__ == "__main__":
     unittest.main()
