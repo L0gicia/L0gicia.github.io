@@ -718,7 +718,7 @@ html[data-theme="dark"] .academic-button--primary {
   text-align: right;
   font-size: 0.82rem;
 }
-.basement-entry button {
+.basement-entry button:not([hidden]) {
   display: grid;
   width: var(--control-target);
   height: var(--control-target);

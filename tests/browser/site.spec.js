@@ -126,6 +126,10 @@ test("keyboard opens Basement immediately and no-JavaScript exposes a direct fal
   const noJsContext = await browser.newContext({ javaScriptEnabled: false });
   const noJsPage = await noJsContext.newPage();
   await noJsPage.goto(page.url());
+  const noJsTrigger = noJsPage.locator("#basement-door");
+  await expect(noJsTrigger).toBeHidden();
+  await expect(noJsTrigger).toHaveAttribute("hidden", "");
+  expect(await noJsTrigger.evaluate((button) => getComputedStyle(button).display)).toBe("none");
   await expect(noJsPage.locator("noscript").getByRole("link", { name: "Enter The Codex Basement" })).toBeVisible();
   await noJsContext.close();
 });
