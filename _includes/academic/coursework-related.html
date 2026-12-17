@@ -1,0 +1,16 @@
+{% assign related_course_count = 0 %}
+{% for block in site.data.coursework %}
+  {% for course in block.courses %}
+    {% assign course_status = course.status | default: block.status %}
+    {% if course.code == include.code and course.term == include.term and course_status == "completed" %}
+      {% assign related_course_count = related_course_count | plus: 1 %}
+      {% assign related_course = course %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% if related_course_count == 1 %}
+  {% assign course_anchor = related_course.code | slugify | prepend: "coursework-" %}
+  {% assign course_term_anchor = related_course.term | slugify | prepend: "-" %}
+  {% assign course_anchor = course_anchor | append: course_term_anchor %}
+  <p class="academic-coursework-relation"><a href="{{ '/coursework/' | append: '#' | append: course_anchor | relative_url }}">Related coursework</a></p>
+{% endif %}

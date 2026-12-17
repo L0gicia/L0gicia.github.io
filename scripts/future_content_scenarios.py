@@ -105,6 +105,10 @@ def exercise(root: Path, keep: bool = False) -> None:
     synthetic_course = {"code": "FUTURE 501A", "name": "Synthetic Future Course", "term": "Synthetic Term", "cv": True, "mathematical_topics": ["Analysis", "Logic"]}
     for status, term in (("planned", "Synthetic Planned"), ("ongoing", "Synthetic Ongoing"), ("completed", "Synthetic Completed")):
         coursework.append({"category": f"Synthetic Scenario {status.title()}", "level": "graduate", "status": status, "courses": [{**synthetic_course, "term": term}]})
+    coursework.append({"category": "Synthetic Retake Scenario", "level": "upper-division", "status": "completed", "courses": [
+        {"code": "MATH H104", "name": "Synthetic Future Retake", "term": "Spring 2027"},
+        {"code": "MATH H113", "name": "Synthetic Same-Code Different Term", "term": "Spring 2027"},
+    ]})
     coursework_path.write_text(yaml.safe_dump(coursework, sort_keys=False, allow_unicode=True))
 
     # Existing CV coursework grouping selects graduate records in all three lifecycle states.
@@ -125,6 +129,8 @@ def exercise(root: Path, keep: bool = False) -> None:
         (root / "_academic_records" / f"{record_slug}.md").write_text(front_matter(record, "Synthetic-only lifecycle record.\n"))
     evolving = {"title": "Synthetic Evolving Work", "collection": "academic_records", "permalink": "/publications/synthetic-evolving-work/", "section_ids": ["publications", "mathematical-notes"], "record_type": "Synthetic lifecycle fixture", "date": "2026-06-04", "summary": "One synthetic work progressing through project, preprint, and publication stages.", "resources": [{"label": "Synthetic manuscript PDF", "url": "/files/synthetic-future.pdf", "primary": True}, {"label": "Synthetic code archive", "url": "/files/synthetic-future.pdf"}], "homepage": True, "cv": True, "mathematical": True, "mathjax": True, "work_id": "synthetic-evolving-work", "lifecycle": [{"stage": "project", "status": "completed", "date": "2026-01-15"}, {"stage": "preprint", "status": "completed", "date": "2026-03-10", "identifier": "synthetic:preprint"}, {"stage": "publication", "status": "completed", "date": "2026-06-04", "venue": "Synthetic Venue", "identifier": "synthetic:publication"}]}
     (root / "_academic_records/synthetic-evolving-work.md").write_text(front_matter(evolving, "Synthetic-only evolving work. Formula: $x^2 + 1$.\n"))
+    synthetic_retake_notes = {"title": "Synthetic MATH H104 Spring 2027 Notes", "collection": "academic_records", "permalink": "/mathematical-notes/synthetic-math-h104-spring-2027/", "section_ids": ["mathematical-notes"], "record_type": "Lecture notes", "context": "Synthetic · Spring 2027", "summary": "Isolated retake-link fixture.", "resources": [{"label": "Synthetic PDF", "url": "/files/synthetic-future.pdf", "primary": True}], "homepage": False, "cv": False, "work_id": "synthetic-math-h104-spring-2027-notes", "coursework_code": "MATH H104", "coursework_term": "Spring 2027", "mathematical": True}
+    (root / "_academic_records/synthetic-math-h104-spring-2027.md").write_text(front_matter(synthetic_retake_notes, "Synthetic-only notes used to verify course-and-term matching.\n"))
 
     run(["python3", "scripts/validate_content_schema.py"], root)
     run(["python3", "scripts/validate_pdf_integrity.py"], root)

@@ -50,6 +50,22 @@ test("@synthetic-growth isolated future sections, course lifecycle, and selected
   await expect(page.locator(".academic-resources a")).toHaveCount(2);
 
   await page.goto("/coursework/");
+  const duplicateCourseIds = await page.locator("[data-course-card][id]").evaluateAll((elements) => {
+    const ids = elements.map((element) => element.id);
+    return ids.filter((id, index) => ids.indexOf(id) !== index);
+  });
+  expect(duplicateCourseIds).toEqual([]);
+  const fall104 = page.locator("#coursework-math-h104-fall-2026");
+  const spring104 = page.locator("#coursework-math-h104-spring-2027");
+  const unlinked113 = page.locator("#coursework-math-h113-spring-2027");
+  await expect(fall104.getByRole("link", { name: "Lecture notes", exact: true })).toHaveAttribute("href", "/mathematical-notes/math-h104/");
+  await expect(spring104.getByRole("link", { name: "Lecture notes", exact: true })).toHaveAttribute("href", "/mathematical-notes/synthetic-math-h104-spring-2027/");
+  await expect(unlinked113.getByRole("link", { name: "Lecture notes", exact: true })).toHaveCount(0);
+  await expect(fall104).not.toHaveAttribute("id", await spring104.getAttribute("id"));
+  await page.goto("/mathematical-notes/synthetic-math-h104-spring-2027/");
+  await expect(page.getByRole("link", { name: "Related coursework", exact: true })).toHaveAttribute("href", "/coursework/#coursework-math-h104-spring-2027");
+
+  await page.goto("/coursework/");
   const synthetic = page.locator('[data-course-card]').filter({ hasText: "FUTURE 501A" });
   await expect(synthetic).toHaveCount(3);
   for (const status of ["planned", "ongoing", "completed"]) {
@@ -73,6 +89,15 @@ test("@synthetic-growth no-JavaScript future coursework and generated routes ret
   test.skip(!requiresIsolatedGrowthSite, "future growth assertions require the disposable synthetic site manifest");
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
+  await page.goto(new URL("/coursework/", baseURL).toString());
+  const retake = page.locator("#coursework-math-h104-spring-2027");
+  await expect(retake.getByRole("link", { name: "Lecture notes", exact: true })).toHaveAttribute("href", "/mathematical-notes/synthetic-math-h104-spring-2027/");
+  await page.goto(new URL("/mathematical-notes/synthetic-math-h104-spring-2027/", baseURL).toString());
+  const related = page.getByRole("link", { name: "Related coursework", exact: true });
+  await expect(related).toHaveAttribute("href", "/coursework/#coursework-math-h104-spring-2027");
+  await related.click();
+  await expect(page).toHaveURL(/\/coursework\/#coursework-math-h104-spring-2027$/);
+  await expect(page.locator("#coursework-math-h104-spring-2027")).toBeVisible();
   await page.goto(new URL("/coursework/", baseURL).toString());
   await expect(page.locator('[data-course-card]').filter({ hasText: "FUTURE 501A" })).toHaveCount(3);
   await page.goto(new URL("/publications/", baseURL).toString());

@@ -57,7 +57,7 @@ COLLECTION_KEYS = {
     "_portfolio": {"title", "collection", "completed_on", "completion_term", "cv", "cv_summary", "cv_title", "date", "excerpt", "homepage", "mentor", "paperurl", "permalink", "project_order", "project_type", "published", "tags", "talkurl", "academic_context", "redirect_from"},
     "_talks": {"collection", "context", "cv", "date", "excerpt", "location", "paperurl", "permalink", "slidesurl", "summary", "title", "type", "venue", "redirect_from"},
     "_teaching": {"collection", "course", "cv", "date", "grade_levels", "location", "mentor", "permalink", "role", "summary", "tags", "term", "title", "type", "venue", "redirect_from"},
-    "_academic_records": {"title", "collection", "permalink", "redirect_from", "section_ids", "record_type", "date", "status", "context", "venue", "completion_term", "summary", "tags", "resources", "homepage", "cv", "cv_title", "cv_summary", "work_id", "lifecycle", "mathematical", "mathjax", "excerpt", "published", "identifier", "paperurl", "pdfurl"},
+    "_academic_records": {"title", "collection", "permalink", "redirect_from", "section_ids", "record_type", "date", "status", "context", "venue", "completion_term", "summary", "tags", "resources", "homepage", "cv", "cv_title", "cv_summary", "work_id", "lifecycle", "mathematical", "mathjax", "excerpt", "published", "identifier", "paperurl", "pdfurl", "coursework_code", "coursework_term"},
 }
 
 PAGE_KEYS = {"title", "layout", "permalink", "author_profile", "section_id", "title_in_content", "navigation_label", "home_eyebrow", "description", "mathjax", "modified", "redirect_from", "sitemap", "collection", "published", "excerpt", "header", "image", "classes"}
@@ -408,6 +408,11 @@ class Validator:
                 for field in ("title", "permalink", "record_type", "summary", "context", "venue", "completion_term", "work_id", "cv_title", "cv_summary"):
                     if field in meta and meta[field] is not None and not isinstance(meta[field], str):
                         self.error(relative, f"{field} must be a string")
+                for field in ("coursework_code", "coursework_term"):
+                    if field in meta and (not isinstance(meta[field], str) or not meta[field].strip()):
+                        self.error(relative, f"{field} must be a non-empty string")
+                if ("coursework_code" in meta) != ("coursework_term" in meta):
+                    self.error(relative, "coursework_code and coursework_term must be provided together")
                 if "status" in meta and meta["status"] not in COURSE_STATUSES:
                     self.error(relative, "status must be planned, ongoing, or completed")
                 if "date" in meta:

@@ -14,6 +14,8 @@ resources:
 homepage: false
 cv: false
 work_id: "math-h104-notes-fall-2026"
+coursework_code: "MATH H104"
+coursework_term: "Fall 2026"
 mathematical: true
 ---
 

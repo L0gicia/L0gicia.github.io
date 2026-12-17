@@ -69,12 +69,36 @@ test("public academic routes emit specific descriptions and truthful metadata", 
   }
 });
 
+test("Google Analytics loader and existing config appear once in the homepage head", async ({ page }) => {
+  await page.goto("/");
+  const loader = 'script[src="https://www.googletagmanager.com/gtag/js?id=G-RH2RTHY6RD"]';
+  await expect(page.locator(`head ${loader}`)).toHaveCount(1);
+  await expect(page.locator(`body ${loader}`)).toHaveCount(0);
+
+  const configCount = (scripts) => scripts.reduce((count, script) => count + (script.textContent.match(/gtag.{0,120}config.{0,80}G-RH2RTHY6RD/g) || []).length, 0);
+  expect(await page.locator("head script").evaluateAll(configCount)).toBe(1);
+  expect(await page.locator("body script").evaluateAll(configCount)).toBe(0);
+});
+
 test("Basement opens after three pointer activations and returns to the academic site", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const entrance = page.getByRole("button", { name: "The quiet-corner door" });
+  const entrance = page.getByRole("button", { name: "Open the Basement entrance" });
   const invitation = page.locator("#basement-invitation");
   await expect(invitation).toBeHidden();
+  await expect(page.locator("#basement-hint")).toHaveCount(0);
+  await expect(entrance).toHaveText("");
+  await expect(entrance.locator("svg")).toHaveCount(1);
+  await expect(page.locator(".basement-entry")).not.toContainText(/quiet-corner|click or tap|basement entrance/i);
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 402, height: 874 }]) {
+    await page.setViewportSize(viewport);
+    const box = await entrance.boundingBox();
+    expect(box.width, `entrance width at ${viewport.width}px`).toBeGreaterThanOrEqual(44);
+    expect(box.height, `entrance height at ${viewport.width}px`).toBeGreaterThanOrEqual(44);
+    const iconBox = await entrance.locator("svg").boundingBox();
+    expect(iconBox.width).toBe(8);
+    expect(iconBox.height).toBe(8);
+  }
   await entrance.scrollIntoViewIfNeeded();
   await clickControl(page, entrance, testInfo);
   await expect(invitation).toBeHidden();
@@ -103,13 +127,20 @@ test("Basement opens after three pointer activations and returns to the academic
 
 test("keyboard opens Basement immediately and no-JavaScript exposes a direct fallback", async ({ browser, page }) => {
   await page.goto("/");
-  const trigger = page.getByRole("button", { name: "The quiet-corner door" });
+  const trigger = page.getByRole("button", { name: "Open the Basement entrance" });
   await trigger.focus();
+  const focusStyle = await trigger.evaluate((button) => ({ outlineStyle: getComputedStyle(button).outlineStyle, outlineWidth: getComputedStyle(button).outlineWidth }));
+  expect(focusStyle.outlineStyle).not.toBe("none");
+  expect(parseFloat(focusStyle.outlineWidth)).toBeGreaterThanOrEqual(3);
   await page.keyboard.press("Enter");
   await expect(page.locator("#basement-invitation")).toBeVisible();
   const noJsContext = await browser.newContext({ javaScriptEnabled: false });
   const noJsPage = await noJsContext.newPage();
   await noJsPage.goto(page.url());
+  const noJsTrigger = noJsPage.locator("#basement-door");
+  await expect(noJsTrigger).toBeHidden();
+  await expect(noJsTrigger).toHaveAttribute("hidden", "");
+  expect(await noJsTrigger.evaluate((button) => getComputedStyle(button).display)).toBe("none");
   await expect(noJsPage.locator("noscript").getByRole("link", { name: "Enter The Codex Basement" })).toBeVisible();
   await noJsContext.close();
 });
@@ -1062,6 +1093,58 @@ test("coursework schedule metadata and expandable course details render accessib
 
   await page.goto("/cv/");
   await expect(page.getByText("Monica Libell earned her PhD", { exact: false })).toHaveCount(0);
+});
+
+test("completed Fall 2026 courses and their lecture notes link to each other by course and term", async ({ page }) => {
+  const pairs = [
+    ["MATH H104", "Fall 2026", "/mathematical-notes/math-h104/"],
+    ["MATH H113", "Fall 2026", "/mathematical-notes/math-h113/"],
+    ["MATH 125A", "Fall 2026", "/mathematical-notes/math-125a/"]
+  ];
+  const anchorFor = (code, term) => `coursework-${code.toLowerCase().replaceAll(" ", "-")}-${term.toLowerCase().replaceAll(" ", "-")}`;
+
+  await page.goto("/coursework/");
+  const duplicateIds = await page.locator("[id]").evaluateAll((elements) => {
+    const ids = elements.map((element) => element.id);
+    return ids.filter((id, index) => ids.indexOf(id) !== index);
+  });
+  expect(duplicateIds).toEqual([]);
+
+  for (const [code, term, notesPath] of pairs) {
+    await page.goto("/coursework/");
+    const anchor = anchorFor(code, term);
+    const card = page.locator(`#${anchor}`);
+    await expect(card).toHaveCount(1);
+    await expect(card).toHaveAttribute("data-status", "completed");
+    await expect(card.locator(".course-row__details")).toContainText(term);
+    await expect(card.getByRole("link", { name: "Lecture notes", exact: true })).toHaveAttribute("href", notesPath);
+
+    await page.goto(notesPath);
+    await expect(page.getByRole("link", { name: "Related coursework", exact: true })).toHaveAttribute("href", `/coursework/#${anchor}`);
+  }
+});
+
+test("coursework and notes cross-links work without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  const pairs = [
+    ["coursework-math-h104-fall-2026", "/mathematical-notes/math-h104/"],
+    ["coursework-math-h113-fall-2026", "/mathematical-notes/math-h113/"],
+    ["coursework-math-125a-fall-2026", "/mathematical-notes/math-125a/"]
+  ];
+  for (const [anchor, notesPath] of pairs) {
+    await page.goto("/coursework/");
+    const lectureNotes = page.locator(`#${anchor}`).getByRole("link", { name: "Lecture notes", exact: true });
+    await expect(lectureNotes).toHaveAttribute("href", notesPath);
+    await lectureNotes.click();
+    await expect(page).toHaveURL(new RegExp(`${notesPath.replaceAll("/", "\\/")}$`));
+    const relatedCoursework = page.getByRole("link", { name: "Related coursework", exact: true });
+    await expect(relatedCoursework).toHaveAttribute("href", `/coursework/#${anchor}`);
+    await relatedCoursework.click();
+    await expect(page).toHaveURL(new RegExp(`\\/coursework\\/#${anchor}$`));
+    await expect(page.locator(`#${anchor}`)).toBeVisible();
+  }
+  await context.close();
 });
 
 test("keyboard users can reach and open navigation with visible focus", async ({ page }) => {
