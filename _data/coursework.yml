@@ -6,7 +6,7 @@
       cv: true
       name: "Metamathematics of Set Theory"
       term: "Spring 2027"
-      instructor: "Gabriel Goldberg"
+      instructor: "Gabriel T Goldberg"
       section: "LEC 001"
       schedule_url: "https://classes.berkeley.edu/content/2027-spring-math-236-001-lec-001"
 - category: "Upper-Division Mathematics"
@@ -107,7 +107,7 @@
       schedule_url: "https://classes.berkeley.edu/node/527519"
 - category: "STEM Education"
   level: "stem-education"
-  status: "ongoing"
+  status: "completed"
   courses:
     - code: "EDSTEM 131AC"
       name: "Classroom Interactions in Science and Mathematics: A Focus on Equity and Urban Schools"
