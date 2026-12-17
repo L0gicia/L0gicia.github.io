@@ -1,7 +1,8 @@
 {% include base_path %}
 {% assign active_nav_sections = site.data.academic_sections | where: "active", true %}
 {% assign compact_primary_nav = false %}
-{% if active_nav_sections.size > 5 %}{% assign compact_primary_nav = true %}{% endif %}
+{% comment %}The 1280px inline row fits up to six active sections alongside the home link and controls.{% endcomment %}
+{% if active_nav_sections.size > 6 %}{% assign compact_primary_nav = true %}{% endif %}
 {% for nav_section in active_nav_sections %}
   {% assign nav_page = site.pages | where: "section_id", nav_section.id | first %}
   {% if nav_page %}

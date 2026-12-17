@@ -425,9 +425,9 @@ test("JavaScript-disabled mobile navigation exposes every primary destination", 
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
   const page = await context.newPage();
   await page.goto("/");
-  for (const width of [320, 375, 768, 1024, 1180, 1280, 1920]) {
+  for (const width of [320, 375, 768, 1024, 1180, 1279, 1280, 1920]) {
     await page.setViewportSize({ width, height: 812 });
-    if (width <= 1200) {
+    if (width <= 1279) {
       const fallback = page.locator("#site-nav-fallback");
       await expect(fallback, `${width}px no-JavaScript menu`).toBeVisible();
       if (!(await fallback.getAttribute("open"))) await fallback.locator("summary").click();
@@ -715,11 +715,11 @@ test("mobile menu opens from a touch or pointer, exposes every primary page, and
 });
 
 test("navigation destinations stay reachable through page changes, resize, zoom, orientation, and history", async ({ page }) => {
-  const compactWidths = [320, 375, 768, 925, 1024, 1180];
+  const compactWidths = [320, 375, 768, 925, 1024, 1180, 1279];
   const inlineWidths = [1280, 1440, 1920];
   const checkDestinations = async (width) => {
     const menu = page.locator("#site-nav-toggle");
-    if (width <= 1200) {
+    if (width <= 1279) {
       await expect(menu, `${width}px navigation toggle`).toBeVisible();
       await menu.click();
       const links = page.locator("#site-nav-mobile-links a");
@@ -749,8 +749,8 @@ test("navigation destinations stay reachable through page changes, resize, zoom,
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     for (const route of ["/talks/", "/teaching/", "/portfolio/", "/coursework/", "/cv/"]) {
-      if (width <= 1200) await page.locator("#site-nav-toggle").click();
-      const selector = width <= 1200 ? "#site-nav-mobile-links" : "#site-nav .visible-links";
+      if (width <= 1279) await page.locator("#site-nav-toggle").click();
+      const selector = width <= 1279 ? "#site-nav-mobile-links" : "#site-nav .visible-links";
       await page.locator(`${selector} a[href$="${route}"]`).click();
       await expect(page).toHaveURL(new RegExp(`${route.replaceAll("/", "\\/")}$`));
       await checkDestinations(width);
@@ -769,6 +769,35 @@ test("navigation destinations stay reachable through page changes, resize, zoom,
     await page.goForward();
     await checkDestinations(width);
   }
+});
+
+test("1280px primary navigation fits on one row with every active destination", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const layout = await page.locator("#site-nav").evaluate((nav) => {
+    const list = nav.querySelector(".visible-links");
+    const items = [...list.children];
+    const rects = items.map((item) => item.getBoundingClientRect());
+    const toggle = nav.querySelector("#site-nav-toggle");
+    const toggleStyle = getComputedStyle(toggle);
+    return {
+      compact: nav.classList.contains("greedy-nav--compact"),
+      itemCount: items.length,
+      rows: [...new Set(rects.map((rect) => (rect.top + rect.height / 2).toFixed(2)))],
+      listClientWidth: list.clientWidth,
+      listScrollWidth: list.scrollWidth,
+      lastItemRight: rects.at(-1).right,
+      listRight: list.getBoundingClientRect().right,
+      menuToggleDisplay: toggleStyle.display,
+      menuToggleVisibility: toggleStyle.visibility,
+    };
+  });
+  expect(layout.compact).toBe(false);
+  expect(layout.itemCount).toBe(primaryRoutes.length + 1);
+  expect(layout.rows).toHaveLength(1);
+  expect(layout.listScrollWidth).toBeLessThanOrEqual(layout.listClientWidth);
+  expect(layout.lastItemRight).toBeLessThanOrEqual(layout.listRight);
+  expect(layout.menuToggleDisplay).toBe("none");
 });
 
 test("mobile CV section links retain 44px touch targets", async ({ page }) => {

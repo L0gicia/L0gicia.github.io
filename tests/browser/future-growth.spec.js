@@ -13,7 +13,7 @@ test("@synthetic-growth isolated future sections, course lifecycle, and selected
   test.setTimeout(90000);
   await page.goto("/");
   await expect(page.locator("#site-nav")).toHaveClass(/greedy-nav--compact/);
-  for (const width of [320, 375, 768, 1200, 1201, 1280, 1440, 1920]) {
+  for (const width of [320, 375, 768, 1200, 1201, 1279, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
