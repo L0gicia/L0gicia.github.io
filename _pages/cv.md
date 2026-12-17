@@ -134,17 +134,16 @@ redirect_from:
         {% if group_has_courses %}
           <article class="academic-cv-entry">
             <p class="academic-card__eyebrow">{{ group.status | capitalize | escape }} · {{ group.label | escape }}</p>
-            <p>
-              {% assign first_course = true %}
+            <ul class="academic-cv-course-list">
               {% for block in site.data.coursework %}
                 {% if group.levels contains block.level %}
                   {% for course in block.courses %}
                     {% assign course_status = course.status | default: block.status %}
-                    {% if course.cv and course_status == group.status %}{% unless first_course %}; {% endunless %}<strong>{{ course.code | escape }}</strong> ({{ course.name | escape }}){% if course.term %} · {{ course.term | escape }}{% endif %} · {{ course_status | capitalize }}{% assign first_course = false %}{% endif %}
+                    {% if course.cv and course_status == group.status %}<li><strong>{{ course.code | escape }}</strong> ({{ course.name | escape }}){% if course.term %} · {{ course.term | escape }}{% endif %}</li>{% endif %}
                   {% endfor %}
                 {% endif %}
               {% endfor %}
-            </p>
+            </ul>
           </article>
         {% endif %}
       {% endfor %}
