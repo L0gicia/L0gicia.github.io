@@ -14,6 +14,8 @@ resources:
 homepage: false
 cv: false
 work_id: "math-125a-notes-fall-2026"
+coursework_code: "MATH 125A"
+coursework_term: "Fall 2026"
 mathematical: true
 ---
 

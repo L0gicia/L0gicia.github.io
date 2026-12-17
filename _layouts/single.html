@@ -61,6 +61,9 @@ layout: default
           </dl>
         {% elsif page.collection == 'academic_records' %}
           {% include academic/detail-metadata.html %}
+          {% if page.record_type == "Lecture notes" and page.published != false and page.section_ids contains "mathematical-notes" and page.coursework_code and page.coursework_term %}
+            {% include academic/coursework-related.html code=page.coursework_code term=page.coursework_term %}
+          {% endif %}
         {% elsif page.venue and page.date %}
           <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.date %}

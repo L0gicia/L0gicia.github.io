@@ -1,5 +1,11 @@
 {% assign course = include.course %}
-<article class="course-row" data-course-card data-level="{{ include.level | escape }}" data-status="{{ include.status | escape }}">
+{% assign course_anchor = nil %}
+{% if course.code and course.term %}
+  {% assign course_anchor = course.code | slugify | prepend: "coursework-" %}
+  {% assign course_term_anchor = course.term | slugify | prepend: "-" %}
+  {% assign course_anchor = course_anchor | append: course_term_anchor %}
+{% endif %}
+<article class="course-row"{% if course_anchor %} id="{{ course_anchor | escape }}"{% endif %} data-course-card data-level="{{ include.level | escape }}" data-status="{{ include.status | escape }}">
   <div class="course-row__main">
     <h3 class="course-row__title">
       {% if course.code %}<span class="course-card__code">{{ course.code | escape }}:</span> {% endif %}
@@ -13,6 +19,14 @@
       {% if course.section %}<span>{{ course.section | escape }}</span>{% endif %}
       {% if course.schedule_url %}<a class="course-row__link" href="{{ course.schedule_url | escape }}">Official Course Listing</a>{% endif %}
       {% if course.url %}<a class="course-row__link" href="{{ course.url | relative_url }}">Related project</a>{% endif %}
+      {% assign matching_notes_count = 0 %}
+      {% for note in site.academic_records %}
+        {% if note.record_type == "Lecture notes" and note.published != false and note.section_ids contains "mathematical-notes" and note.coursework_code == course.code and note.coursework_term == course.term %}
+          {% assign matching_notes_count = matching_notes_count | plus: 1 %}
+          {% assign matching_notes_url = note.url %}
+        {% endif %}
+      {% endfor %}
+      {% if include.status == "completed" and matching_notes_count == 1 %}<a class="course-row__link" href="{{ matching_notes_url | relative_url }}">Lecture notes</a>{% endif %}
     </div>
     {% if course.schedule_note %}<p class="course-row__note">{{ course.schedule_note | escape }}</p>{% endif %}
     {% if course.description %}

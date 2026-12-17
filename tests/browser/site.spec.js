@@ -1088,6 +1088,58 @@ test("coursework schedule metadata and expandable course details render accessib
   await expect(page.getByText("Monica Libell earned her PhD", { exact: false })).toHaveCount(0);
 });
 
+test("completed Fall 2026 courses and their lecture notes link to each other by course and term", async ({ page }) => {
+  const pairs = [
+    ["MATH H104", "Fall 2026", "/mathematical-notes/math-h104/"],
+    ["MATH H113", "Fall 2026", "/mathematical-notes/math-h113/"],
+    ["MATH 125A", "Fall 2026", "/mathematical-notes/math-125a/"]
+  ];
+  const anchorFor = (code, term) => `coursework-${code.toLowerCase().replaceAll(" ", "-")}-${term.toLowerCase().replaceAll(" ", "-")}`;
+
+  await page.goto("/coursework/");
+  const duplicateIds = await page.locator("[id]").evaluateAll((elements) => {
+    const ids = elements.map((element) => element.id);
+    return ids.filter((id, index) => ids.indexOf(id) !== index);
+  });
+  expect(duplicateIds).toEqual([]);
+
+  for (const [code, term, notesPath] of pairs) {
+    await page.goto("/coursework/");
+    const anchor = anchorFor(code, term);
+    const card = page.locator(`#${anchor}`);
+    await expect(card).toHaveCount(1);
+    await expect(card).toHaveAttribute("data-status", "completed");
+    await expect(card.locator(".course-row__details")).toContainText(term);
+    await expect(card.getByRole("link", { name: "Lecture notes", exact: true })).toHaveAttribute("href", notesPath);
+
+    await page.goto(notesPath);
+    await expect(page.getByRole("link", { name: "Related coursework", exact: true })).toHaveAttribute("href", `/coursework/#${anchor}`);
+  }
+});
+
+test("coursework and notes cross-links work without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  const pairs = [
+    ["coursework-math-h104-fall-2026", "/mathematical-notes/math-h104/"],
+    ["coursework-math-h113-fall-2026", "/mathematical-notes/math-h113/"],
+    ["coursework-math-125a-fall-2026", "/mathematical-notes/math-125a/"]
+  ];
+  for (const [anchor, notesPath] of pairs) {
+    await page.goto("/coursework/");
+    const lectureNotes = page.locator(`#${anchor}`).getByRole("link", { name: "Lecture notes", exact: true });
+    await expect(lectureNotes).toHaveAttribute("href", notesPath);
+    await lectureNotes.click();
+    await expect(page).toHaveURL(new RegExp(`${notesPath.replaceAll("/", "\\/")}$`));
+    const relatedCoursework = page.getByRole("link", { name: "Related coursework", exact: true });
+    await expect(relatedCoursework).toHaveAttribute("href", `/coursework/#${anchor}`);
+    await relatedCoursework.click();
+    await expect(page).toHaveURL(new RegExp(`\\/coursework\\/#${anchor}$`));
+    await expect(page.locator(`#${anchor}`)).toBeVisible();
+  }
+  await context.close();
+});
+
 test("keyboard users can reach and open navigation with visible focus", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
