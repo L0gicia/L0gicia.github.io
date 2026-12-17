@@ -72,9 +72,22 @@ test("public academic routes emit specific descriptions and truthful metadata", 
 test("Basement opens after three pointer activations and returns to the academic site", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const entrance = page.getByRole("button", { name: "The quiet-corner door" });
+  const entrance = page.getByRole("button", { name: "Open the Basement entrance" });
   const invitation = page.locator("#basement-invitation");
   await expect(invitation).toBeHidden();
+  await expect(page.locator("#basement-hint")).toHaveCount(0);
+  await expect(entrance).toHaveText("");
+  await expect(entrance.locator("svg")).toHaveCount(1);
+  await expect(page.locator(".basement-entry")).not.toContainText(/quiet-corner|click or tap|basement entrance/i);
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 402, height: 874 }]) {
+    await page.setViewportSize(viewport);
+    const box = await entrance.boundingBox();
+    expect(box.width, `entrance width at ${viewport.width}px`).toBeGreaterThanOrEqual(44);
+    expect(box.height, `entrance height at ${viewport.width}px`).toBeGreaterThanOrEqual(44);
+    const iconBox = await entrance.locator("svg").boundingBox();
+    expect(iconBox.width).toBe(8);
+    expect(iconBox.height).toBe(8);
+  }
   await entrance.scrollIntoViewIfNeeded();
   await clickControl(page, entrance, testInfo);
   await expect(invitation).toBeHidden();
@@ -103,8 +116,11 @@ test("Basement opens after three pointer activations and returns to the academic
 
 test("keyboard opens Basement immediately and no-JavaScript exposes a direct fallback", async ({ browser, page }) => {
   await page.goto("/");
-  const trigger = page.getByRole("button", { name: "The quiet-corner door" });
+  const trigger = page.getByRole("button", { name: "Open the Basement entrance" });
   await trigger.focus();
+  const focusStyle = await trigger.evaluate((button) => ({ outlineStyle: getComputedStyle(button).outlineStyle, outlineWidth: getComputedStyle(button).outlineWidth }));
+  expect(focusStyle.outlineStyle).not.toBe("none");
+  expect(parseFloat(focusStyle.outlineWidth)).toBeGreaterThanOrEqual(3);
   await page.keyboard.press("Enter");
   await expect(page.locator("#basement-invitation")).toBeVisible();
   const noJsContext = await browser.newContext({ javaScriptEnabled: false });

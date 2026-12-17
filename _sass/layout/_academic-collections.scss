@@ -718,6 +718,18 @@ html[data-theme="dark"] .academic-button--primary {
   text-align: right;
   font-size: 0.82rem;
 }
-.basement-entry button { cursor: pointer; border: 1px solid currentColor; background: transparent; color: inherit; padding: 0.5rem; font: inherit; }
+.basement-entry button {
+  display: grid;
+  width: var(--control-target);
+  height: var(--control-target);
+  place-items: center;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.basement-entry button svg { display: block; width: 8px; height: 8px; fill: none; stroke: currentColor; stroke-width: 1; }
 .basement-entry button:focus-visible, .basement-entry a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .basement-entry p { margin: 0.25rem 0; }
