@@ -279,36 +279,43 @@ test("profile links use local SVG icons without the unused Academicons styleshee
   await expect(icons.first()).toHaveAttribute("height", "1em");
 });
 
-test("responsive routes have no overflow, duplicate IDs, or overlapping masthead controls", async ({ page }) => {
-  test.setTimeout(90000);
-  for (const width of viewportWidths) {
+for (const width of viewportWidths) {
+  test(`responsive routes have no overflow, duplicate IDs, or overlapping masthead controls at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const route of contentRoutes) {
-      await page.goto(route);
-      const result = await page.evaluate(() => {
-        const visible = (element) => !!element && !!(element.offsetWidth || element.offsetHeight || element.getClientRects().length);
-        const boxes = [
-          document.querySelector("#site-nav-toggle"),
-          document.querySelector("#profile-sidebar-toggle button"),
-          document.querySelector("#theme-toggle button")
-        ].filter(visible).map((element) => {
-          const rect = element.getBoundingClientRect();
-          return { id: element.id || element.parentElement.id, x: rect.x, y: rect.y, right: rect.right, bottom: rect.bottom };
+      await test.step(`load ${route} at ${width}px and check layout`, async () => {
+        const navigationStartedAt = Date.now();
+        const response = await page.goto(route);
+        const navigationDurationMs = Date.now() - navigationStartedAt;
+        test.info().annotations.push({
+          type: "responsive-route-navigation",
+          description: `${route} at ${width}px loaded in ${navigationDurationMs}ms (HTTP ${response?.status() ?? "no response"})`
         });
-        const duplicates = [...document.querySelectorAll("[id]")].map((el) => el.id).filter((id, i, all) => all.indexOf(id) !== i);
-        const overlap = [];
-        for (let i = 0; i < boxes.length; i += 1) for (let j = i + 1; j < boxes.length; j += 1) {
-          if (boxes[i].x < boxes[j].right && boxes[i].right > boxes[j].x && boxes[i].y < boxes[j].bottom && boxes[i].bottom > boxes[j].y) overlap.push([boxes[i].id, boxes[j].id]);
-        }
-        return { width: innerWidth, documentWidth: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth, duplicates, overlap };
+        const result = await page.evaluate(() => {
+          const visible = (element) => !!element && !!(element.offsetWidth || element.offsetHeight || element.getClientRects().length);
+          const boxes = [
+            document.querySelector("#site-nav-toggle"),
+            document.querySelector("#profile-sidebar-toggle button"),
+            document.querySelector("#theme-toggle button")
+          ].filter(visible).map((element) => {
+            const rect = element.getBoundingClientRect();
+            return { id: element.id || element.parentElement.id, x: rect.x, y: rect.y, right: rect.right, bottom: rect.bottom };
+          });
+          const duplicates = [...document.querySelectorAll("[id]")].map((el) => el.id).filter((id, i, all) => all.indexOf(id) !== i);
+          const overlap = [];
+          for (let i = 0; i < boxes.length; i += 1) for (let j = i + 1; j < boxes.length; j += 1) {
+            if (boxes[i].x < boxes[j].right && boxes[i].right > boxes[j].x && boxes[i].y < boxes[j].bottom && boxes[i].bottom > boxes[j].y) overlap.push([boxes[i].id, boxes[j].id]);
+          }
+          return { width: innerWidth, documentWidth: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth, duplicates, overlap };
+        });
+        expect(result.documentWidth, `${route} at ${width}px`).toBeLessThanOrEqual(result.width);
+        expect(result.bodyWidth, `${route} body at ${width}px`).toBeLessThanOrEqual(result.width);
+        expect(result.duplicates, `${route} duplicate IDs`).toEqual([]);
+        expect(result.overlap, `${route} masthead control overlap`).toEqual([]);
       });
-      expect(result.documentWidth, `${route} at ${width}px`).toBeLessThanOrEqual(result.width);
-      expect(result.bodyWidth, `${route} body at ${width}px`).toBeLessThanOrEqual(result.width);
-      expect(result.duplicates, `${route} duplicate IDs`).toEqual([]);
-      expect(result.overlap, `${route} masthead control overlap`).toEqual([]);
     }
-  }
-});
+  });
+}
 
 test("development styleguide exposes the documented component variants and synthetic fixture states", async ({ page }) => {
   await page.setViewportSize({ width: 1180, height: 900 });
