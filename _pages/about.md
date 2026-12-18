@@ -54,7 +54,7 @@ redirect_from:
 
   <section class="academic-home__personal" aria-labelledby="home-personal-heading">
     <h2 id="home-personal-heading">Other Interests</h2>
-    <p>{{ academic.homepage.personal_interests | escape }}</p>
+    <p>{{ academic.homepage.personal_interests | escape }}{% if site.author.linktree %} <a href="{{ site.author.linktree | escape }}" rel="noreferrer">Creative links</a>.{% endif %}</p>
   </section>
 </div>
 
