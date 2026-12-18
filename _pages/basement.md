@@ -36,8 +36,6 @@ title_in_content: true
       <figcaption>A staircase that keeps going, one modest step at a time.</figcaption>
     </figure>
   </section>
-  <p><a class="basement__exit" href="{{ '/' | relative_url }}">Return to the academic site</a></p>
-</article>
 
   <section class="basement__work" aria-labelledby="curiosities-title">
     <h2 id="curiosities-title">Three small mathematical oddities</h2>
@@ -47,3 +45,5 @@ title_in_content: true
       <li><strong>The disappearing minus sign.</strong> A mathematician lost a minus sign and found it again on the other side of the equation. It had moved, but insisted this was not a change of address.</li>
     </ul>
   </section>
+  <p><a class="basement__exit" href="{{ '/' | relative_url }}">Return to the academic site</a></p>
+</article>
