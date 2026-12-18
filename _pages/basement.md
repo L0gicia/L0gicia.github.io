@@ -38,3 +38,12 @@ title_in_content: true
   </section>
   <p><a class="basement__exit" href="{{ '/' | relative_url }}">Return to the academic site</a></p>
 </article>
+
+  <section class="basement__work" aria-labelledby="curiosities-title">
+    <h2 id="curiosities-title">Three small mathematical oddities</h2>
+    <ul>
+      <li><strong>The suspicious average.</strong> The average of the numbers from 1 to 100 is 50.5. The average of their page numbers in a book is “please stop writing in the margins.”</li>
+      <li><strong>A very patient proof.</strong> To prove that there are infinitely many primes, suppose you have listed them all. Multiply them together, add one, and watch the list acquire an awkward silence.</li>
+      <li><strong>The disappearing minus sign.</strong> A mathematician lost a minus sign and found it again on the other side of the equation. It had moved, but insisted this was not a change of address.</li>
+    </ul>
+  </section>
