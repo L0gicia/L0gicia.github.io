@@ -45,5 +45,13 @@ title_in_content: true
       <li><strong>The disappearing minus sign.</strong> A mathematician lost a minus sign and found it again on the other side of the equation. It had moved, but insisted this was not a change of address.</li>
     </ul>
   </section>
+
+  <section class="basement__work" aria-labelledby="night-audit-title">
+    <h2 id="night-audit-title">The night auditor at Hotel Infinity</h2>
+    <p>At midnight, the auditor finds a guest at the desk and every room occupied. The manager opens the ledger: “Send the guest in room <em>n</em> to room <em>n</em> + 1.” Room 1 is empty before the ink dries.</p>
+    <p>Then a bus arrives with guests numbered 1, 2, 3, and onward. “Original guest <em>n</em> goes to room 2<em>n</em>; bus guest <em>k</em> goes to room 2<em>k</em> − 1.” The old guests take the even rooms; the bus takes the odd ones. Each positive room number is exactly one of those, so the ledger has no collision and no blank line.</p>
+    <p>The auditor stamps the page FULL, pauses, and adds a footnote: “Full is a statement about the guests. It is not a statement about the doors.”</p>
+  </section>
+
   <p><a class="basement__exit" href="{{ '/' | relative_url }}">Return to the academic site</a></p>
 </article>
