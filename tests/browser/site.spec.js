@@ -14,13 +14,14 @@ const graduateCourseCount = sourceManifest.coursework.by_level.graduate || 0;
 const totalCourseCount = sourceManifest.coursework.total;
 const viewportWidths = [320, 375, 390, 430, 768, 925, 1024, 1180, 1280, 1440, 1920];
 
-test("Math Notes exposes the three approved PDFs and their canonical detail pages", async ({ page, request }) => {
+test("Math Notes exposes the four approved PDFs and their canonical detail pages", async ({ page, request }) => {
   await page.goto("/mathematical-notes/");
   await expect(page.getByRole("heading", { name: "Mathematical Notes", exact: true })).toBeVisible();
   const notes = [
     ["h104", "MATH_H104_Notes.pdf"],
     ["h113", "MATH_H113_Notes.pdf"],
     ["125a", "MATH_125A_Notes.pdf"],
+    ["128a", "MATH_128A_Notes.pdf"],
   ];
   for (const [slug, filename] of notes) {
     const route = `/mathematical-notes/math-${slug}/`;
@@ -1095,11 +1096,12 @@ test("coursework schedule metadata and expandable course details render accessib
   await expect(page.getByText("Monica Libell earned her PhD", { exact: false })).toHaveCount(0);
 });
 
-test("completed Fall 2026 courses and their lecture notes link to each other by course and term", async ({ page }) => {
+test("completed courses and their lecture notes link to each other by course and term", async ({ page }) => {
   const pairs = [
     ["MATH H104", "Fall 2026", "/mathematical-notes/math-h104/"],
     ["MATH H113", "Fall 2026", "/mathematical-notes/math-h113/"],
-    ["MATH 125A", "Fall 2026", "/mathematical-notes/math-125a/"]
+    ["MATH 125A", "Fall 2026", "/mathematical-notes/math-125a/"],
+    ["MATH 128A", "Summer 2026", "/mathematical-notes/math-128a/"]
   ];
   const anchorFor = (code, term) => `coursework-${code.toLowerCase().replaceAll(" ", "-")}-${term.toLowerCase().replaceAll(" ", "-")}`;
 
@@ -1130,7 +1132,8 @@ test("coursework and notes cross-links work without JavaScript", async ({ browse
   const pairs = [
     ["coursework-math-h104-fall-2026", "/mathematical-notes/math-h104/"],
     ["coursework-math-h113-fall-2026", "/mathematical-notes/math-h113/"],
-    ["coursework-math-125a-fall-2026", "/mathematical-notes/math-125a/"]
+    ["coursework-math-125a-fall-2026", "/mathematical-notes/math-125a/"],
+    ["coursework-math-128a-summer-2026", "/mathematical-notes/math-128a/"]
   ];
   for (const [anchor, notesPath] of pairs) {
     await page.goto("/coursework/");
