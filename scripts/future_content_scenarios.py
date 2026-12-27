@@ -97,7 +97,7 @@ def exercise(root: Path, keep: bool = False) -> None:
     # Retain the source-PDF inventory while adding only an isolated fixture.
     pdf_manifest = root / "scripts/pdf-integrity.json"
     integrity = json.loads(pdf_manifest.read_text())
-    integrity["generated"] = ["cv.pdf", "cv_application.pdf", "synthetic-future.pdf"]
+    integrity["generated"] = ["cv.pdf", "synthetic-future.pdf"]
     pdf_manifest.write_text(json.dumps(integrity, indent=2) + "\n")
 
     coursework_path = root / "_data/coursework.yml"
@@ -137,13 +137,13 @@ def exercise(root: Path, keep: bool = False) -> None:
     manifest_file = Path(tempfile.gettempdir()) / "future-content-site-manifest.json"
     run(["python3", "scripts/site_manifest.py", "--output", str(manifest_file)], root)
     cv_env = os.environ.copy()
-    run(["python3", "scripts/generate_cv.py"], root, cv_env)
+    run(["python3", "scripts/generate_cv.py", "--full"], root, cv_env)
     run(["python3", "scripts/validate_academic_sync.py"], root)
     tex = (root / "files/cv.tex").read_text()
     for expected in ("FUTURE 501A", "Synthetic CV Project", "Synthetic Future Talk", "Synthetic Teaching Role", "Synthetic Future Honor", "Synthetic Evolving Work", "Synthetic software record"):
         if expected not in tex:
             raise RuntimeError(f"generated LaTeX CV is missing synthetic scenario data: {expected}")
-    run(["python3", "scripts/build_cv_pdf.py", "--write"], root, cv_env)
+    run(["python3", "scripts/build_cv_pdf.py", "--write", "--full"], root, cv_env)
     pdf_text = subprocess.run(["pdftotext", "-layout", str(root / "files/cv.pdf"), "-"], cwd=root, check=True, capture_output=True, text=True).stdout
     if "FUTURE 501A" not in pdf_text or "Synthetic Future Talk" not in pdf_text or "Synthetic Evolving Work" not in pdf_text:
         raise RuntimeError("compiled synthetic PDF CV omitted future scenario facts")

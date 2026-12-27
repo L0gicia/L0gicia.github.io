@@ -19,7 +19,7 @@ redirect_from:
       <div>
         <p class="academic-card__eyebrow">Updated {{ academic.profile.cv_updated | escape }}</p>
         <h2 id="cv-download-heading">Downloadable Curriculum Vitae</h2>
-        <p>The PDF provides a print-ready copy of this web CV.</p>
+        <p>Download a concise, print-ready CV; the complete academic record is available below.</p>
       </div>
       <a class="academic-button academic-button--primary" href="{{ '/files/cv.pdf' | relative_url }}">Download PDF CV</a>
     </section>

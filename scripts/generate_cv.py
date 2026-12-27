@@ -196,7 +196,10 @@ def render_application_cv(academic: dict, config: dict, coursework: list[dict], 
         "PROJECTS": "\\section{Directed Reading and Academic Projects}\n" + "\n".join(project_entries),
         "COURSEWORK": "\\section{Selected Mathematics Coursework}\n" + r"\\".join(coursework_lines) + "\nSee the full coursework page at " + link("/coursework/", site_url.removeprefix("https://").removeprefix("http://") + "/coursework") + " for STEM education courses, independent study, and directed reading.",
         "HONORS": "\\section{Honors and Academic Activities}\n" + r"\\".join(tex(item) for item in academic["honors"]),
-        "TEACHING": "\\section{Teaching \\& Academic Service}\n" + tex(settings["teaching_summary"]),
+        "TEACHING": "\\section{Teaching \\& Academic Service}\n" + r"\\".join(
+            entry(tex(f"{item['title']}, {item['organization']}"), item["dates"], "", tex(item["summary"]))
+            for item in academic["service"] if item.get("cv") is True
+        ) + "\n" + tex(settings["teaching_summary"]),
         "SKILLS": "\\section{Technical Skills}\n" + tex(settings["technical_skills"]),
     }
     template = (ROOT / "scripts/templates/cv_application.tex.template").read_text(encoding="utf-8")
@@ -278,14 +281,14 @@ def render(academic: dict, config: dict, coursework: list[dict], projects: list[
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="fail if files/cv.tex differs from generated source")
-    parser.add_argument("--application", action="store_true", help="generate files/cv_application.tex from approved canonical records")
+    parser.add_argument("--full", action="store_true", help="generate the detailed web CV source for isolated scenario checks")
     args = parser.parse_args()
     academic = read_yaml(ROOT / "_data/academic.yml")
     config = read_yaml(ROOT / "_config.yml")
     coursework = read_yaml(ROOT / "_data/coursework.yml")
     projects, talks, teaching, records = read_collection("_portfolio"), read_collection("_talks"), read_collection("_teaching"), read_collection("_academic_records")
-    output = render_application_cv(academic, config, coursework, projects, teaching) if args.application else render(academic, config, coursework, projects, talks, teaching, records)
-    target = ROOT / ("files/cv_application.tex" if args.application else "files/cv.tex")
+    output = render(academic, config, coursework, projects, talks, teaching, records) if args.full else render_application_cv(academic, config, coursework, projects, teaching)
+    target = ROOT / "files/cv.tex"
     if args.check:
         if not target.exists() or target.read_text(encoding="utf-8") != output:
             raise SystemExit("files/cv.tex is out of date; run python3 scripts/generate_cv.py")

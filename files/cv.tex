@@ -1,11 +1,10 @@
 \DocumentMetadata{lang=en-US,testphase={phase-III}}
 \documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.68in]{geometry}
+\usepackage[margin=0.62in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb}
-\usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{array}
 \usepackage{needspace}
@@ -17,18 +16,17 @@
 \setlength{\parskip}{2pt}
 \pagestyle{empty}
 \titleformat{\section}{\large\bfseries\color{heading}}{}{0pt}{}[\vspace{-3pt}\titlerule]
-\titlespacing*{\section}{0pt}{8pt}{4pt}
-\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
 \newcommand{\cventry}[4]{%
-  \Needspace{7\baselineskip}%
+  \Needspace{5\baselineskip}%
   \begin{minipage}{\linewidth}%
-    \begin{tabular*}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.78\linewidth}@{\extracolsep{\fill}}r@{}}%
+    \begin{tabular*}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.76\linewidth}@{\extracolsep{\fill}}r@{}}%
       \textbf{#1} & \textit{#2}%
     \end{tabular*}\par
     \vspace{1pt}%
     {\itshape #3\par}%
     {\leftskip=1em #4\par}%
-  \end{minipage}\par\vspace{6pt}%
+  \end{minipage}\par\vspace{4pt}%
 }
 \begin{document}
 \begin{center}
@@ -44,25 +42,18 @@ Mathematics undergraduate, University of California, Berkeley\\[3pt]
 Number theory, model theory, set theory, and connections between number theory and mathematical logic.
 \section{Directed Reading and Academic Projects}
 \cventry{\href{\detokenize{https://l0gicia.github.io/portfolio/lie-algebras-decompositions/}}{Lie Algebras and Representation Theory}}{Fall 2026}{UC Berkeley Mathematics Directed Reading Program; Mentor: Sai Sanjeev Balakrishnan}{Studied finite-dimensional representations using Humphreys' text and completed the expository report Decompositions of $V_n \otimes V_m$ as Irreducible $\mathfrak{sl}(2,\mathbb{C})$ Modules. \href{\detokenize{https://l0gicia.github.io/files/David_Ni_Lie_Algebras_Decompositions_of_V_n_otimes_V_m_as_Irreducible_sl_2_C__Modules.pdf}}{Project PDF}.}
-\cventry{\href{\detokenize{https://l0gicia.github.io/portfolio/Education-130-Paper/}}{Effects of Group Dynamics on Student Conjectures}}{Summer 2026}{EDUC 130, UC Berkeley}{Summer 2026 mathematics education research project examining how undergraduate students share and revise conjectures about magic-square transformations during small-group discussion. \href{\detokenize{https://l0gicia.github.io/files/Education_130_Research_Paper.pdf}}{Project PDF}.}
-\cventry{\href{\detokenize{https://l0gicia.github.io/portfolio/collatz-non-trivial-cycles/}}{The Collatz Conjecture and Non Trivial Cycles}}{Spring 2025}{Senior Research Project, Montgomery Bell Academy}{Spring 2025 senior research project and literature review on the Collatz conjecture, with a focus on nontrivial cycles. \href{\detokenize{https://l0gicia.github.io/files/The_Collatz_Conjecture_and_Non_Trivial_Cycles.pdf}}{Project PDF}.}
+\cventry{\href{\detokenize{https://l0gicia.github.io/portfolio/Education-130-Paper/}}{Effects of Group Dynamics on Student Conjectures}}{Summer 2026}{EDUC 130, UC Berkeley}{Mathematics education research project examining how undergraduate students share and revise conjectures about magic-square transformations during small-group discussion. \href{\detokenize{https://l0gicia.github.io/files/Education_130_Research_Paper.pdf}}{Project PDF}.}
+\cventry{\href{\detokenize{https://l0gicia.github.io/portfolio/collatz-non-trivial-cycles/}}{The Collatz Conjecture and Non Trivial Cycles}}{Spring 2025}{Senior Research Project, Montgomery Bell Academy}{Literature review on the Collatz conjecture and nontrivial cycles; explored stopping times in Java. Presented at MBA, May 2025. \href{\detokenize{https://l0gicia.github.io/files/The_Collatz_Conjecture_and_Non_Trivial_Cycles.pdf}}{Project PDF}.}
 \section{Selected Mathematics Coursework}
-\textbf{Completed $\cdot$ Mathematics:} \textbf{H104}: Honors Introduction to Analysis (FA \textquoteright{}26), \textbf{H113}: Honors Introduction to Abstract Algebra (FA \textquoteright{}26), \textbf{125A}: Mathematical Logic (FA \textquoteright{}26), \textbf{128A}: Numerical Analysis (Su \textquoteright{}26).\\
-\textbf{Planned $\cdot$ Mathematics:} \textbf{236}: Metamathematics of Set Theory (SP \textquoteright{}27), \textbf{110}: Abstract Linear Algebra (SP \textquoteright{}27), \textbf{H185}: Honors Introduction to Complex Analysis (SP \textquoteright{}27).\\
+\textbf{Completed · Mathematics:} \textbf{H104}: Honors Introduction to Analysis (FA \textquoteright{}26), \textbf{H113}: Honors Introduction to Abstract Algebra (FA \textquoteright{}26), \textbf{125A}: Mathematical Logic (FA \textquoteright{}26), \textbf{128A}: Numerical Analysis (Su \textquoteright{}26).\\\textbf{Planned · Mathematics:} \textbf{236}: Metamathematics of Set Theory (SP \textquoteright{}27), \textbf{110}: Abstract Linear Algebra (SP \textquoteright{}27), \textbf{H185}: Honors Introduction to Complex Analysis (SP \textquoteright{}27).
 See the full coursework page at \href{\detokenize{https://l0gicia.github.io/coursework/}}{l0gicia.github.io/coursework} for STEM education courses, independent study, and directed reading.
-\section{Talks}
-\cventry{\href{\detokenize{https://l0gicia.github.io/talks/collatz-non-trivial-cycles/}}{The Collatz Conjecture and Non Trivial Cycles}}{May 4, 2025}{Montgomery Bell Academy}{A literature review of the Collatz conjecture, focusing on nontrivial cycles and results established in the mathematical literature.}
 \section{Honors and Academic Activities}
-Runner-up, UC Berkeley Integration Bee (2026).\\
-Participant, William Lowell Putnam Mathematical Competition (2025, 2026).
-\section{Teaching Experience}
-\cventry{\href{\detokenize{https://l0gicia.github.io/teaching/2026-fall-teaching-3/}}{Classroom Assistant $\cdot$ Westlake Middle School}}{Fall 2026}{CalTeach fieldwork for EDSTEM 131AC; Mentor: Owen Konsmo}{Assisted sixth-grade mathematics instruction using the Interactive Mathematics curriculum and implemented a lesson comparing shopping discounts.}
-\cventry{\href{\detokenize{https://l0gicia.github.io/teaching/2026-summer-teaching-2/}}{Teaching Assistant $\cdot$ Montgomery Bell Academy}}{Summer 2026}{CalTeach fieldwork for EDUC 130; Mentor: JoAnn Welch}{Supported the MATHCOUNTS camp and Algebra I and Algebra II remediation through supervision, instruction, grading, and assessment support.}
-\cventry{\href{\detokenize{https://l0gicia.github.io/teaching/2026-spring-teaching-1/}}{Mathematics Tutor $\cdot$ Berkeley High School}}{Spring 2026}{CalTeach fieldwork for EDSTEM 82T; Mentor: Spencer Pritchard}{Provided individual tutoring in Mathematics II and Mathematics III.}
-\section{Academic Service}
-\cventry{Problem Writer and Volunteer $\cdot$ Berkeley Math Tournament}{Fall 2025--present}{}{Write, revise, and test problems in calculus, discrete mathematics, and the Integration Bee.}
+Runner-up, UC Berkeley Integration Bee (2026).\\Participant, William Lowell Putnam Mathematical Competition (2025, 2026).
+\section{Teaching \& Academic Service}
+\cventry{Problem Writer and Volunteer, Berkeley Math Tournament}{Fall 2025--present}{}{Write, revise, and test problems in calculus, discrete mathematics, and the Integration Bee.}
+CalTeach: Westlake MS (Asst., FA \textquoteright{}26); Montgomery Bell (TA, SU \textquoteright{}26); Berkeley HS (Tutor, SP \textquoteright{}26).
 \section{Technical Skills}
-LaTeX, Python, Java, MATLAB; mathematical problem writing and testing.
+LaTeX, Java, MATLAB, Python (basic).
 \vfill
 {\footnotesize\color{gray} Last updated: December 2026\hfill\href{\detokenize{https://l0gicia.github.io/cv/}}{Web CV}}
 \end{document}

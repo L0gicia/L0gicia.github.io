@@ -248,7 +248,7 @@ if !File.file?(latex_path)
   errors << "files/cv.tex: generated CV source is missing"
 else
   latex_source = File.read(latex_path)
-  coursework_section = latex_source[/\\section\{Selected Mathematics Coursework\}(.*?)\\section\{Talks\}/m, 1].to_s
+  coursework_section = latex_source[/\\section\{Selected Mathematics Coursework\}(.*?)(?:\\section\{Talks\}|\\section\{Teaching \\& Academic Service\})/m, 1].to_s
   pdf_codes = coursework_section.scan(/\\textbf\{([^{}]+)\}/).flatten
     .select { |value| value.match?(CV_CODE_PATTERN) }
     .map { |code| code.gsub(/\s+/, " ").strip.sub(/\AMATH\s+/, "") }.uniq.sort

@@ -33,6 +33,8 @@ class Fixture:
             output = self.root / (route.lstrip("/") + ("index.html" if route.endswith("/") else ""))
             output.parent.mkdir(parents=True, exist_ok=True)
             links = "".join(f'<a href="/repo{target}">{target}</a>' for target in FIXTURE_ROUTES[1:6]) if route == "/" else ""
+            if route in ("/", "/cv/"):
+                links += '<a href="/repo/files/cv.pdf">Download PDF CV</a>'
             if route == "/":
                 links += '<img src="/repo/assets/image.png">'
             output.write_bytes(html_page(route, f"content {route}{links}"))
@@ -144,6 +146,12 @@ class DeploymentVerificationTests(unittest.TestCase):
         errors = self.verify_fixture()
         self.assertTrue(any("main.css: bytes differ" in value for value in errors))
         self.assertTrue(any("cv.pdf: PDF bytes differ" in value for value in errors))
+
+    def test_public_cv_download_must_target_generated_cv_pdf(self):
+        route = BASE + "/cv/"
+        self.fixture.live[route] = self.fixture.live[route].replace(b'href="/repo/files/cv.pdf"', b'href="/repo/files/archive/extra.pdf"')
+        errors = self.verify_fixture()
+        self.assertTrue(any("/cv/: public CV download does not target /files/cv.pdf" in value for value in errors), errors)
 
     def test_missing_asset_fails(self):
         del self.fixture.live[BASE + "/assets/js/main.min.js"]
