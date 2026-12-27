@@ -26,6 +26,9 @@ class ApplicationCvTests(unittest.TestCase):
     
     
     def test_pdf_is_single_letter_page_with_links_and_math(self):
+        for tool in ("pdfinfo", "pdftotext", "pdftohtml"):
+            if subprocess.run(["sh", "-c", f"command -v {tool}"], capture_output=True).returncode != 0:
+                self.skipTest("Poppler tools are installed by the later CV validation stage")
         pdf = ROOT / "files/cv_application.pdf"
         info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True).stdout
         assert re.search(r"^Pages:\s+1\s*$", info, re.MULTILINE)
