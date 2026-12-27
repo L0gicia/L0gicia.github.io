@@ -37,7 +37,7 @@ class PdfAnchors(HTMLParser):
 
 def check_pdf_structure(path: Path, tex: str) -> None:
     text = pdf_text(path)
-    headings = re.findall(r"\\section\{([^}]+)\}", tex)
+    headings = [heading.replace(r"\&", "&") for heading in re.findall(r"\\section\{([^}]+)\}", tex)]
     positions = [text.find(heading) for heading in headings]
     if not headings or any(position < 0 for position in positions) or positions != sorted(positions):
         raise SystemExit("PDF text extraction does not preserve all CV section headings in source order")
@@ -51,31 +51,52 @@ def check_pdf_structure(path: Path, tex: str) -> None:
         raise SystemExit(f"Generated PDF is missing {len(missing)} hyperlink annotation(s) from files/cv.tex")
 
 
+def check_application_cv(path: Path) -> None:
+    info = subprocess.run(["pdfinfo", str(path)], check=True, capture_output=True, text=True).stdout
+    if not re.search(r"^Pages:\s+1\s*$", info, re.MULTILINE):
+        raise SystemExit("Application CV must be exactly one page")
+    if not re.search(r"^Page size:\s+612 x 792 pts \(letter\)\s*$", info, re.MULTILINE):
+        raise SystemExit("Application CV must use US Letter dimensions")
+    if not is_tagged_pdf(path):
+        raise SystemExit("Application CV PDF is not tagged")
+    tex = (ROOT / "files/cv_application.tex").read_text(encoding="utf-8")
+    check_pdf_structure(path, tex)
+    text = pdf_text(path)
+    forbidden = ("MATH 236:", "MATH 110:", "MATH H185:")
+    if any(item in text for item in forbidden):
+        raise SystemExit("Application CV includes hidden backend-only planned graduate coursework")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true", help="replace files/cv.pdf with the freshly compiled PDF")
+    parser.add_argument("--application", action="store_true", help="build and check the condensed application CV artifact")
     args = parser.parse_args()
-    target = ROOT / "files/cv.pdf"
+    target = ROOT / ("files/cv_application.pdf" if args.application else "files/cv.pdf")
+    source = ROOT / ("files/cv_application.tex" if args.application else "files/cv.tex")
     with tempfile.TemporaryDirectory(prefix="cv-build-") as temporary:
         temp = Path(temporary)
         for _ in range(2):
             result = subprocess.run([
                 "pdflatex", "-interaction=nonstopmode", "-halt-on-error",
-                f"-output-directory={temp}", str(ROOT / "files/cv.tex"),
+                f"-output-directory={temp}", str(source),
             ], check=False, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             if result.returncode:
                 diagnostic = "\n".join(result.stdout.splitlines()[-45:])
                 raise SystemExit(f"LaTeX compilation failed (exit {result.returncode}):\n{diagnostic}")
-        generated = temp / "cv.pdf"
+        generated = temp / source.with_suffix(".pdf").name
         if not generated.exists():
             raise SystemExit("LaTeX did not produce a PDF")
         if not is_tagged_pdf(generated):
             raise SystemExit("Generated CV PDF is not tagged")
-        source_tex = (ROOT / "files/cv.tex").read_text(encoding="utf-8")
-        check_pdf_structure(generated, source_tex)
+        source_tex = source.read_text(encoding="utf-8")
+        if args.application:
+            check_application_cv(generated)
+        else:
+            check_pdf_structure(generated, source_tex)
         if args.write:
             shutil.copy2(generated, target)
-            print("Recompiled files/cv.pdf from generated LaTeX.")
+            print(f"Recompiled {target.relative_to(ROOT)} from generated LaTeX.")
         else:
             if not target.exists():
                 raise SystemExit("files/cv.pdf is missing; run python3 scripts/build_cv_pdf.py --write")

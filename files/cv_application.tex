@@ -1,0 +1,58 @@
+\DocumentMetadata{lang=en-US,testphase={phase-III}}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{heading}{HTML}{173B58}
+\hypersetup{colorlinks=true,urlcolor=heading,pdftitle={David Ni - Curriculum Vitae},pdfauthor={David Ni}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\pagestyle{empty}
+\titleformat{\section}{\large\bfseries\color{heading}}{}{0pt}{}[\vspace{-3pt}\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\newcommand{\cventry}[4]{%
+  \Needspace{5\baselineskip}%
+  \begin{minipage}{\linewidth}%
+    \begin{tabular*}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.76\linewidth}@{\extracolsep{\fill}}r@{}}%
+      \textbf{#1} & \textit{#2}%
+    \end{tabular*}\par
+    \vspace{1pt}%
+    {\itshape #3\par}%
+    {\leftskip=1em #4\par}%
+  \end{minipage}\par\vspace{4pt}%
+}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries David Ni}\\[3pt]
+Mathematics undergraduate, University of California, Berkeley\\[3pt]
+\href{\detokenize{mailto:david.ni29@berkeley.edu}}{david.ni29@berkeley.edu}\quad\textbar\quad\href{\detokenize{https://l0gicia.github.io/}}{l0gicia.github.io}
+\end{center}
+\vspace{-5pt}
+\section{Education}
+\cventry{University of California, Berkeley}{2025--present}{B.A. in Mathematics}{Expected May 2029; CalTeach minor in progress.}
+\cventry{Montgomery Bell Academy}{2025}{High School Diploma}{}
+\section{Mathematical Interests}
+Number theory, model theory, set theory, and connections between number theory and mathematical logic.
+\section{Directed Reading and Academic Projects}
+\cventry{\href{\detokenize{https://l0gicia.github.io/portfolio/lie-algebras-decompositions/}}{Lie Algebras and Representation Theory}}{Fall 2026}{UC Berkeley Mathematics Directed Reading Program; Mentor: Sai Sanjeev Balakrishnan}{Studied finite-dimensional representations using Humphreys' text and completed the expository report Decompositions of $V_n \otimes V_m$ as Irreducible $\mathfrak{sl}(2,\mathbb{C})$ Modules. \href{\detokenize{https://l0gicia.github.io/files/David_Ni_Lie_Algebras_Decompositions_of_V_n_otimes_V_m_as_Irreducible_sl_2_C__Modules.pdf}}{Project PDF}.}
+\cventry{\href{\detokenize{https://l0gicia.github.io/portfolio/Education-130-Paper/}}{Effects of Group Dynamics on Student Conjectures}}{Summer 2026}{EDUC 130, UC Berkeley}{Mathematics education research project examining how undergraduate students share and revise conjectures about magic-square transformations during small-group discussion. \href{\detokenize{https://l0gicia.github.io/files/Education_130_Research_Paper.pdf}}{Project PDF}.}
+\cventry{\href{\detokenize{https://l0gicia.github.io/portfolio/collatz-non-trivial-cycles/}}{The Collatz Conjecture and Non Trivial Cycles}}{Spring 2025}{Senior Research Project, Montgomery Bell Academy}{Literature review on the Collatz conjecture and nontrivial cycles; explored stopping times in Java. Presented at MBA, May 2025. \href{\detokenize{https://l0gicia.github.io/files/The_Collatz_Conjecture_and_Non_Trivial_Cycles.pdf}}{Project PDF}.}
+\section{Selected Mathematics Coursework}
+\textbf{Completed · Mathematics:} \textbf{H104}: Honors Introduction to Analysis (FA \textquoteright{}26), \textbf{H113}: Honors Introduction to Abstract Algebra (FA \textquoteright{}26), \textbf{125A}: Mathematical Logic (FA \textquoteright{}26), \textbf{128A}: Numerical Analysis (Su \textquoteright{}26).\\\textbf{Planned · Mathematics:} \textbf{236}: Metamathematics of Set Theory (SP \textquoteright{}27), \textbf{110}: Abstract Linear Algebra (SP \textquoteright{}27), \textbf{H185}: Honors Introduction to Complex Analysis (SP \textquoteright{}27).
+See the full coursework page at \href{\detokenize{https://l0gicia.github.io/coursework/}}{l0gicia.github.io/coursework} for STEM education courses, independent study, and directed reading.
+\section{Honors and Academic Activities}
+Runner-up, UC Berkeley Integration Bee (2026).\\Participant, William Lowell Putnam Mathematical Competition (2025, 2026).
+\section{Teaching \& Academic Service}
+CalTeach: Westlake MS (Asst., FA \textquoteright{}26); Montgomery Bell (TA, SU \textquoteright{}26); Berkeley HS (Tutor, SP \textquoteright{}26).
+\section{Technical Skills}
+LaTeX, Python, Java, MATLAB; mathematical problem writing and testing.
+\vfill
+{\footnotesize\color{gray} Last updated: December 2026\hfill\href{\detokenize{https://l0gicia.github.io/cv/}}{Web CV}}
+\end{document}

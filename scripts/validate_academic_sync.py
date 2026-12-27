@@ -95,6 +95,12 @@ display_codes = {re.sub(r"^MATH\s+", "", code) for code in selected_codes}
 if display_codes != latex_codes:
     ERRORS.append(f"files/cv.tex: selected coursework display codes differ from source data (data-only {sorted(display_codes-latex_codes)}, CV-only {sorted(latex_codes-display_codes)})")
 
+application_path = ROOT / "files/cv_application.tex"
+application_latex = application_path.read_text(encoding="utf-8") if application_path.exists() else ""
+for planned in ("MATH 236", "MATH 110", "MATH H185"):
+    if planned in application_latex:
+        ERRORS.append(f"files/cv_application.tex: backend-only planned coursework leaked into application CV ({planned})")
+
 math_text = []
 for value in re.findall(r"\$[^$]+\$|\\\(.+?\\\)", latex, re.DOTALL):
     math_text.append(value)

@@ -273,7 +273,7 @@ class Validator:
         if not self.keys(data, DATA_KEYS[path]["mapping"], path):
             return
         nested = {
-            "profile": {"headline", "cv_updated", "updated", "last_updated"},
+            "profile": {"headline", "cv_updated", "updated", "last_updated", "application_cv"},
             "homepage": {"eyebrow", "title", "introduction", "focus", "interests", "personal_interests"},
             "education": {"institution", "dates", "qualification", "details"},
             "service": {"title", "organization", "dates", "summary", "homepage", "cv"},
@@ -290,8 +290,26 @@ class Validator:
                         continue
                     if not isinstance(value, str):
                         self.error(f"{path} {key}", f"{field} must be a string")
-                    elif not value.strip():
-                        self.error(f"{path} {key}", f"{field} must not be empty")
+        profile = data.get("profile", {})
+        application_cv = profile.get("application_cv") if isinstance(profile, dict) else None
+        if application_cv is not None:
+            allowed_application_keys = {"enabled", "sections", "include_talks", "include_project_order", "include_teaching_terms", "technical_skills", "teaching_summary", "project_summaries"}
+            if self.keys(application_cv, allowed_application_keys, f"{path} profile application_cv"):
+                if application_cv.get("enabled") is not True:
+                    self.error(f"{path} profile application_cv", "enabled must be true")
+                if not isinstance(application_cv.get("sections"), list) or not isinstance(application_cv.get("include_project_order"), list):
+                    self.error(f"{path} profile application_cv", "sections and include_project_order must be lists")
+                if not isinstance(application_cv.get("include_teaching_terms"), list):
+                    self.error(f"{path} profile application_cv", "include_teaching_terms must be a list")
+                for field in ("technical_skills", "teaching_summary"):
+                    if not isinstance(application_cv.get(field), str):
+                        self.error(f"{path} profile application_cv", f"{field} must be a string")
+                summaries = application_cv.get("project_summaries", {})
+                if not isinstance(summaries, dict) or any(not isinstance(value, str) for value in summaries.values()):
+                    self.error(f"{path} profile application_cv", "project_summaries must map project order to strings")
+                for field in ("technical_skills", "teaching_summary"):
+                    if not str(application_cv.get(field, "")).strip():
+                        self.error(f"{path} profile application_cv", f"{field} must not be empty")
         for key in ("honors", "education", "service"):
             if key not in data:
                 continue

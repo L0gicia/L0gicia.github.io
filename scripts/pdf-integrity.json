@@ -10,7 +10,8 @@
     "The_Collatz_Conjecture_and_Non_Trivial_Cycles.pdf": "6608ce4a73c3341171907870cf59d4611793b35d0cff47650dc019c367572d7f"
   },
   "generated": [
-    "cv.pdf"
+    "cv.pdf",
+    "cv_application.pdf"
   ],
   "policy": "Source PDFs are immutable without explicit owner approval. The generated CV is verified from files/cv.tex by the CV build checks."
 }
