@@ -4,6 +4,17 @@
 profile:
   headline: "Mathematics undergraduate, University of California, Berkeley"
   cv_updated: "December 2026"
+  application_cv:
+    enabled: true
+    sections: [education, interests, projects, coursework, honors, teaching_service, skills]
+    include_talks: false
+    include_project_order: [1, 2, 3]
+    include_teaching_terms: ["Fall 2026", "Summer 2026", "Spring 2026"]
+    technical_skills: "LaTeX, Java, MATLAB, Python (basic)."
+    teaching_summary: "CalTeach: Westlake MS (Asst., FA ’26); Montgomery Bell (TA, SU ’26); Berkeley HS (Tutor, SP ’26)."
+    project_summaries:
+      2: "Mathematics education research project examining how undergraduate students share and revise conjectures about magic-square transformations during small-group discussion."
+      3: "Literature review on the Collatz conjecture and nontrivial cycles; explored stopping times in Java. Presented at MBA, May 2025."
 
 homepage:
   eyebrow: "Undergraduate Mathematics · UC Berkeley"

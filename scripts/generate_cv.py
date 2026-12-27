@@ -163,6 +163,55 @@ def render_coursework(academic: dict, coursework: list[dict], link, site_url: st
     return "\\section{Selected Mathematics Coursework}\n" + "\n".join(rows) + "\nSee the full coursework page at " + link("/coursework/", site_label) + " for STEM education courses, independent study, and directed reading."
 
 
+def render_application_cv(academic: dict, config: dict, coursework: list[dict], projects: list[dict], teaching: list[dict]) -> str:
+    """Render the owner's canonical condensed application presentation from approved records."""
+    from functools import partial
+    settings = academic["profile"]["application_cv"]
+    site_url = str(config["url"]).rstrip("/") + str(config.get("baseurl", "")).rstrip("/")
+    link = partial(href, site_url=site_url)
+    author = config["author"]
+    ordered_projects = sorted(projects, key=lambda item: item.get("project_order", 0))
+    wanted = settings["include_project_order"]
+    selected_projects = [item for order in wanted for item in ordered_projects if item.get("project_order") == order]
+    project_entries = []
+    for project in selected_projects:
+        summary = settings.get("project_summaries", {}).get(project.get("project_order"), project.get("cv_summary", project["excerpt"]))
+        project_entries.append(
+            entry(link(project["permalink"], project.get("cv_title", project["title"])), project["completion_term"],
+                  "; ".join(filter(None, [project.get("academic_context"), f"Mentor: {project['mentor']}" if project.get("mentor") else None])),
+                  tex(summary) + " " + link(project["paperurl"], "Project PDF") + ".")
+        )
+    selected_terms = settings["include_teaching_terms"]
+    selected_teaching = [item for term in selected_terms for item in sorted(teaching, key=date_key, reverse=True) if item.get("term") == term]
+    # Preserve the compact application layout: list only the three completed math courses plus existing planned entries.
+    completed = [item for block in coursework for item in block.get("courses", []) if item.get("cv") is True and item.get("status", block.get("status")) == "completed" and block.get("level") in {"upper-division", "lower-division"}]
+    planned = [item for block in coursework for item in block.get("courses", []) if item.get("cv") is True and item.get("status", block.get("status")) == "planned" and block.get("level") in {"graduate", "upper-division"}]
+    coursework_lines = []
+    for label, courses in (("Completed", completed), ("Planned", planned)):
+        if courses:
+            coursework_lines.append(r"\textbf{" + label + r" · Mathematics:} " + ", ".join(cv_course_text(course, include_status=False) for course in courses) + ".")
+    sections = {
+        "EDUCATION": "\\section{Education}\n" + "\n".join(entry(tex(item["institution"]), item["dates"], item["qualification"], tex(item.get("details", ""))) for item in academic["education"]),
+        "INTERESTS": "\\section{Mathematical Interests}\n" + tex(academic["interests_summary"]),
+        "PROJECTS": "\\section{Directed Reading and Academic Projects}\n" + "\n".join(project_entries),
+        "COURSEWORK": "\\section{Selected Mathematics Coursework}\n" + r"\\".join(coursework_lines) + "\nSee the full coursework page at " + link("/coursework/", site_url.removeprefix("https://").removeprefix("http://") + "/coursework") + " for STEM education courses, independent study, and directed reading.",
+        "HONORS": "\\section{Honors and Academic Activities}\n" + r"\\".join(tex(item) for item in academic["honors"]),
+        "TEACHING": "\\section{Teaching \\& Academic Service}\n" + r"\\".join(
+            entry(tex(f"{item['title']}, {item['organization']}"), item["dates"], "", tex(item["summary"]))
+            for item in academic["service"] if item.get("cv") is True
+        ) + "\n" + tex(settings["teaching_summary"]),
+        "SKILLS": "\\section{Technical Skills}\n" + tex(settings["technical_skills"]),
+    }
+    template = (ROOT / "scripts/templates/cv_application.tex.template").read_text(encoding="utf-8")
+    header = "\\\\[3pt]\n".join([r"{\LARGE\bfseries " + tex(author["name"]) + "}", tex(academic["profile"]["headline"]), link(f"mailto:{author['email']}", author["email"]) + r"\quad\textbar\quad" + link(site_url + "/", site_url.removeprefix("https://").removeprefix("http://"))])
+    template = template.replace("@@PDF_TITLE@@", tex(f"{author['name']} - Curriculum Vitae")).replace("@@AUTHOR@@", tex(author["name"]))
+    template = template.replace("@@HEADER@@", header)
+    for key, value in sections.items():
+        template = template.replace(f"@@{key}@@", value)
+    template = template.replace("@@FOOTER@@", r"{\footnotesize\color{gray} Last updated: " + tex(academic["profile"]["cv_updated"]) + r"\hfill" + link("/cv/", "Web CV") + "}")
+    return template
+
+
 def render(academic: dict, config: dict, coursework: list[dict], projects: list[dict], talks: list[dict], teaching: list[dict], academic_records: list[dict] | None = None) -> str:
     from functools import partial
     academic_records = sorted(academic_records or [], key=sortable_date, reverse=True)
@@ -232,11 +281,13 @@ def render(academic: dict, config: dict, coursework: list[dict], projects: list[
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="fail if files/cv.tex differs from generated source")
+    parser.add_argument("--full", action="store_true", help="generate the detailed web CV source for isolated scenario checks")
     args = parser.parse_args()
     academic = read_yaml(ROOT / "_data/academic.yml")
     config = read_yaml(ROOT / "_config.yml")
     coursework = read_yaml(ROOT / "_data/coursework.yml")
-    output = render(academic, config, coursework, read_collection("_portfolio"), read_collection("_talks"), read_collection("_teaching"), read_collection("_academic_records"))
+    projects, talks, teaching, records = read_collection("_portfolio"), read_collection("_talks"), read_collection("_teaching"), read_collection("_academic_records")
+    output = render(academic, config, coursework, projects, talks, teaching, records) if args.full else render_application_cv(academic, config, coursework, projects, teaching)
     target = ROOT / "files/cv.tex"
     if args.check:
         if not target.exists() or target.read_text(encoding="utf-8") != output:

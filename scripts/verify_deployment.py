@@ -112,6 +112,10 @@ def verify(root: Path, origin: str, sha: str, fetcher=fetch, source_root: Path |
             errors.append(f"{route}: unavailable or invalid ({type(error).__name__})")
 
     home = live_pages.get("/")
+    for route in ("/", "/cv/"):
+        page = live_pages.get(route)
+        if page is not None and not any(urllib.parse.urlsplit(link).path == base_path + "/files/cv.pdf" for link in page.links):
+            errors.append(f"{route}: public CV download does not target /files/cv.pdf")
     local_assets = set()
 
     def collect_asset(reference, source_url):

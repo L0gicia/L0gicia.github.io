@@ -84,7 +84,7 @@ if 'where: "cv", true' not in web_cv or "site.data.coursework" not in web_cv:
 
 latex_path = ROOT / "files/cv.tex"
 latex = latex_path.read_text(encoding="utf-8") if latex_path.exists() else ""
-coursework_section = re.search(r"\\section\{Selected Mathematics Coursework\}(.*?)\\section\{Talks\}", latex, re.DOTALL)
+coursework_section = re.search(r"\\section\{Selected Mathematics Coursework\}(.*?)(?:\\section\{Talks\}|\\section\{Teaching \\& Academic Service\})", latex, re.DOTALL)
 section_text = coursework_section.group(1) if coursework_section else ""
 latex_codes = {
     code.strip()
@@ -94,6 +94,11 @@ latex_codes = {
 display_codes = {re.sub(r"^MATH\s+", "", code) for code in selected_codes}
 if display_codes != latex_codes:
     ERRORS.append(f"files/cv.tex: selected coursework display codes differ from source data (data-only {sorted(display_codes-latex_codes)}, CV-only {sorted(latex_codes-display_codes)})")
+
+application_latex = latex
+for planned in ("MATH 236", "MATH 110", "MATH H185"):
+    if planned in application_latex:
+        ERRORS.append(f"files/cv.tex: backend-only planned coursework leaked into public downloadable CV ({planned})")
 
 math_text = []
 for value in re.findall(r"\$[^$]+\$|\\\(.+?\\\)", latex, re.DOTALL):
