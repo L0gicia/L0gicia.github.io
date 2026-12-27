@@ -97,7 +97,7 @@ def exercise(root: Path, keep: bool = False) -> None:
     # Retain the source-PDF inventory while adding only an isolated fixture.
     pdf_manifest = root / "scripts/pdf-integrity.json"
     integrity = json.loads(pdf_manifest.read_text())
-    integrity["generated"] = ["cv.pdf", "synthetic-future.pdf"]
+    integrity["generated"] = ["cv.pdf", "cv_application.pdf", "synthetic-future.pdf"]
     pdf_manifest.write_text(json.dumps(integrity, indent=2) + "\n")
 
     coursework_path = root / "_data/coursework.yml"
