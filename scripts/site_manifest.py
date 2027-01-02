@@ -195,6 +195,22 @@ def validate_site(root: Path, site: Path, manifest: dict | None = None) -> list[
         errors.append(f"{route}: generated HTML route has no canonical source or redirect")
     if "/__dev/style-guide/" in actual:
         errors.append("Development showcase route is present in the generated site")
+    # The owner approved this standalone research note, not an indexed listing.
+    note = "/notes/2027-01-01/"
+    pdf = "/files/unlisted/2027-01-01/collatz-review-note.pdf"
+    if note in expected:
+        page = site / note.lstrip("/") / "index.html"
+        if page.is_file() and '<meta name="robots" content="noindex, nofollow">' not in page.read_text(encoding="utf-8"):
+            errors.append("Unlisted note is missing its noindex directive")
+        for sitemap in (site / "sitemap.xml", site / "sitemap" / "index.html"):
+            if not sitemap.is_file():
+                errors.append(f"Cannot verify unlisted note exclusion: {sitemap.name} missing")
+            elif any(route in sitemap.read_text(encoding="utf-8") for route in (note, pdf)):
+                errors.append(f"Unlisted note or PDF appears in {sitemap.name}")
+        source_pdf = root / pdf.lstrip("/")
+        emitted_pdf = site / pdf.lstrip("/")
+        if not emitted_pdf.is_file() or emitted_pdf.read_bytes() != source_pdf.read_bytes():
+            errors.append("Unlisted note PDF missing or changed in generated site")
     return errors
 
 

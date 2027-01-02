@@ -258,6 +258,11 @@ collections:
 
 # These settings control how pages and collections are included in the site
 defaults:
+  # Owner-approved unlisted PDF (accessible by direct link, omitted from sitemap)
+  - scope:
+      path: "files/unlisted/2027-01-01"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""
